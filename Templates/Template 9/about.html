@@ -1,0 +1,828 @@
+<!-- ===================================== -->
+<!-- TEMPLATE 9 — CRIMSON AUTHORITY -->
+<!-- ABOUT.HTML -->
+<!-- ===================================== -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>About — Crimson Authority</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Inter',sans-serif;
+background:#ffffff;
+color:#111111;
+overflow-x:hidden;
+}
+
+h1,h2,h3,h4{
+font-family:'Space Grotesk',sans-serif;
+}
+
+.red{
+color:#D72638;
+}
+
+.red-bg{
+background:#D72638;
+}
+
+.red-text{
+background:linear-gradient(135deg,#D72638 0%,#ff5b6b 100%);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.btn-red{
+background:#D72638;
+color:white;
+transition:0.3s ease;
+}
+
+.btn-red:hover{
+background:#b71f30;
+}
+
+.grid-lines{
+background-image:
+linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+background-size:80px 80px;
+}
+
+.card{
+background:white;
+border:1px solid rgba(0,0,0,0.06);
+transition:0.4s ease;
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 20px 60px rgba(0,0,0,0.08);
+}
+
+.dark-card{
+background:#111111;
+border:1px solid rgba(255,255,255,0.06);
+}
+
+.call-panel{
+position:fixed;
+top:0;
+right:-100%;
+width:100%;
+max-width:520px;
+height:100vh;
+background:#0E0E0E;
+z-index:10001;
+transition:0.4s ease;
+overflow-y:auto;
+box-shadow:-10px 0 40px rgba(0,0,0,0.4);
+}
+
+.call-panel.active{
+right:0;
+}
+
+.call-overlay{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.7);
+z-index:10000;
+opacity:0;
+visibility:hidden;
+transition:0.3s ease;
+}
+
+.call-overlay.active{
+opacity:1;
+visibility:visible;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ===================================== -->
+<!-- OVERLAY -->
+<!-- ===================================== -->
+
+<div id="callOverlay" class="call-overlay"></div>
+
+<!-- ===================================== -->
+<!-- BOOK A CALL PANEL -->
+<!-- ===================================== -->
+
+<div id="callPanel" class="call-panel">
+
+<div class="p-8 text-white">
+
+<div class="flex items-center justify-between mb-10">
+
+<div>
+
+<h2 class="text-4xl font-bold mb-2">
+Book A Strategy Call
+</h2>
+
+<p class="text-gray-400">
+Let’s discuss your next level transformation.
+</p>
+
+</div>
+
+<button
+onclick="closeCallPanel()"
+class="w-12 h-12 rounded-full bg-white/10 text-2xl"
+>
+×
+</button>
+
+</div>
+
+<form id="bookCallForm" class="space-y-6">
+
+<input
+type="text"
+placeholder="Full Name"
+class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 outline-none text-white"
+/>
+
+<input
+type="email"
+placeholder="Email Address"
+class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 outline-none text-white"
+/>
+
+<input
+type="tel"
+placeholder="WhatsApp Number"
+class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 outline-none text-white"
+/>
+
+<textarea
+rows="5"
+placeholder="Tell us about your goals..."
+class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 outline-none text-white resize-none"
+></textarea>
+
+<button
+type="submit"
+class="w-full btn-red py-5 rounded-2xl font-bold text-lg"
+>
+Apply Now
+</button>
+
+</form>
+
+<div
+id="callSuccessMessage"
+class="hidden mt-6 bg-green-500/10 border border-green-500/20 text-green-400 rounded-2xl p-5"
+>
+
+✅ Your mentorship request has been submitted successfully.
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ===================================== -->
+<!-- HEADER -->
+<!-- ===================================== -->
+
+<header class="fixed top-0 left-0 w-full z-50 bg-white/90 backdrop-blur-xl border-b border-black/5">
+
+<div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+
+<h1 class="text-3xl font-bold red-text">
+MyPresento
+</h1>
+
+<nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-gray-700">
+
+<a href="index.html" class="hover:text-[#D72638] transition">Home</a>
+<a href="about.html" class="text-[#D72638]">About</a>
+<a href="programs.html" class="hover:text-[#D72638] transition">Programs</a>
+<a href="testimonials.html" class="hover:text-[#D72638] transition">Testimonials</a>
+<a href="contact.html" class="hover:text-[#D72638] transition">Contact</a>
+
+</nav>
+
+<button
+onclick="openCallPanel()"
+class="btn-red px-7 py-3 rounded-full font-semibold"
+>
+Apply For Mentorship
+</button>
+
+</div>
+
+</header>
+
+<!-- ===================================== -->
+<!-- HERO -->
+<!-- ===================================== -->
+
+<section class="relative pt-32 pb-16 overflow-hidden bg-[#0E0E0E] text-white">
+
+<div class="absolute inset-0 grid-lines opacity-20"></div>
+
+<div class="absolute top-0 right-0 w-[500px] h-[500px] bg-[#D72638]/20 blur-[140px] rounded-full"></div>
+
+<div class="max-w-7xl mx-auto px-6 relative z-10">
+
+<div class="max-w-4xl mb-16">
+
+<p class="uppercase tracking-[0.3em] text-red-400 text-sm mb-5 font-semibold">
+Premium Executive Mentorship
+</p>
+
+<h1 class="text-5xl lg:text-6xl leading-tight font-bold mb-6">
+
+Helping Professionals Build
+<span class="red-text">
+Confidence,
+</span>
+Authority & Emotional Intelligence
+
+</h1>
+
+<p class="text-xl text-gray-400 leading-relaxed max-w-3xl">
+
+Helping leaders, entrepreneurs, and professionals unlock clarity, confidence, emotional resilience, and transformational growth through executive mentorship systems.
+
+</p>
+
+</div>
+
+<div class="grid lg:grid-cols-2 gap-20 items-center">
+
+<!-- IMAGE -->
+
+<div class="relative">
+
+<img
+src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1200&auto=format&fit=crop"
+class="w-full h-[760px] object-cover rounded-[40px]"
+/>
+
+<div class="absolute -bottom-10 -left-10 bg-white rounded-[30px] p-8 shadow-2xl">
+
+<p class="text-gray-500 mb-2 text-sm">
+Trusted by professionals worldwide
+</p>
+
+<h3 class="text-2xl font-bold text-black">
+Executive Mentor
+</h3>
+
+</div>
+
+</div>
+
+<!-- CONTENT -->
+
+<div>
+
+<p class="uppercase tracking-[0.3em] text-red-400 text-sm mb-5 font-semibold">
+Executive Mentor
+</p>
+
+<h2 class="text-6xl leading-[1] font-bold mb-8">
+
+Empowering Professionals To Lead With Emotional Intelligence
+
+</h2>
+
+<p class="text-gray-400 text-lg leading-relaxed mb-6">
+
+I help ambitious professionals, entrepreneurs, and leaders overcome emotional overwhelm, self-doubt, confidence challenges, and leadership pressure.
+
+</p>
+
+<p class="text-gray-400 text-lg leading-relaxed mb-6">
+
+Through transformational mentoring frameworks and emotional intelligence systems, I guide individuals toward clarity, confidence, emotional resilience, communication mastery, and purposeful leadership.
+
+</p>
+
+<p class="text-gray-400 text-lg leading-relaxed mb-12">
+
+My mission is to help people rise beyond fear, overthinking, emotional stress, and internal limitations — and step into their highest level of confidence, clarity, and leadership presence.
+
+</p>
+
+<div class="grid grid-cols-2 gap-8">
+
+<div class="border-l-4 border-[#D72638] pl-5">
+
+<h3 class="text-5xl font-bold red-text mb-3">
+10K+
+</h3>
+
+<p class="uppercase tracking-wide text-sm text-gray-400">
+Lives Impacted
+</p>
+
+</div>
+
+<div class="border-l-4 border-[#D72638] pl-5">
+
+<h3 class="text-5xl font-bold red-text mb-3">
+250+
+</h3>
+
+<p class="uppercase tracking-wide text-sm text-gray-400">
+Workshops Conducted
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- JOURNEY -->
+<!-- ===================================== -->
+
+<section class="py-32 bg-white">
+
+<div class="max-w-7xl mx-auto px-6">
+
+<div class="text-center max-w-4xl mx-auto mb-20">
+
+<p class="red uppercase tracking-[0.3em] text-sm mb-5 font-semibold">
+My Journey
+</p>
+
+<h2 class="text-6xl leading-[1] font-bold">
+
+A Journey Of Growth,
+Healing & Leadership
+
+</h2>
+
+</div>
+
+<div class="space-y-10">
+
+<div class="card rounded-[35px] p-12 border-l-4 border-[#D72638]">
+
+<div class="grid lg:grid-cols-4 gap-10">
+
+<div>
+
+<h3 class="text-6xl font-bold red-text">
+2012
+</h3>
+
+</div>
+
+<div class="lg:col-span-3">
+
+<h3 class="text-4xl font-bold mb-6">
+The Beginning
+</h3>
+
+<p class="text-gray-600 text-lg leading-relaxed">
+
+Started mentoring individuals struggling with fear, anxiety, emotional overwhelm, and confidence challenges.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card rounded-[35px] p-12 border-l-4 border-[#D72638]">
+
+<div class="grid lg:grid-cols-4 gap-10">
+
+<div>
+
+<h3 class="text-6xl font-bold red-text">
+2018
+</h3>
+
+</div>
+
+<div class="lg:col-span-3">
+
+<h3 class="text-4xl font-bold mb-6">
+Executive Mentorship Expansion
+</h3>
+
+<p class="text-gray-600 text-lg leading-relaxed">
+
+Expanded into leadership coaching, executive transformation, emotional intelligence mentoring, and confidence mastery.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card rounded-[35px] p-12 border-l-4 border-[#D72638]">
+
+<div class="grid lg:grid-cols-4 gap-10">
+
+<div>
+
+<h3 class="text-6xl font-bold red-text">
+2026
+</h3>
+
+</div>
+
+<div class="lg:col-span-3">
+
+<h3 class="text-4xl font-bold mb-6">
+Global Impact
+</h3>
+
+<p class="text-gray-600 text-lg leading-relaxed">
+
+Helping thousands of professionals worldwide through transformational mentoring and premium coaching systems.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- AWARDS -->
+<!-- ===================================== -->
+
+<section class="py-32 bg-[#F8F8F8]">
+
+<div class="max-w-7xl mx-auto px-6">
+
+<div class="text-center mb-20">
+
+<p class="red uppercase tracking-[0.3em] text-sm mb-5 font-semibold">
+Recognition
+</p>
+
+<h2 class="text-6xl leading-[1] font-bold">
+
+Awards & Achievements
+
+</h2>
+
+</div>
+
+<div class="grid lg:grid-cols-3 gap-8">
+
+<div class="card rounded-[35px] p-12">
+
+<div class="text-7xl mb-10">
+🏆
+</div>
+
+<h3 class="text-4xl leading-[1.1] font-bold mb-8">
+Excellence In Leadership Coaching
+</h3>
+
+<p class="text-gray-600 leading-relaxed mb-8">
+
+Recognized for transformational leadership mentoring and executive coaching excellence.
+
+</p>
+
+<p class="red uppercase tracking-wide text-sm font-semibold">
+2024
+</p>
+
+</div>
+
+<div class="card rounded-[35px] p-12">
+
+<div class="text-7xl mb-10">
+🌍
+</div>
+
+<h3 class="text-4xl leading-[1.1] font-bold mb-8">
+Global Transformation Mentor
+</h3>
+
+<p class="text-gray-600 leading-relaxed mb-8">
+
+Honored for impacting professionals and entrepreneurs worldwide through transformational frameworks.
+
+</p>
+
+<p class="red uppercase tracking-wide text-sm font-semibold">
+2023
+</p>
+
+</div>
+
+<div class="card rounded-[35px] p-12">
+
+<div class="text-7xl mb-10">
+⭐
+</div>
+
+<h3 class="text-4xl leading-[1.1] font-bold mb-8">
+Emotional Intelligence Expert
+</h3>
+
+<p class="text-gray-600 leading-relaxed mb-8">
+
+Recognized for innovative emotional intelligence coaching and confidence transformation systems.
+
+</p>
+
+<p class="red uppercase tracking-wide text-sm font-semibold">
+2022
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- CERTIFICATIONS -->
+<!-- ===================================== -->
+
+<section class="py-32 bg-[#0E0E0E] text-white relative overflow-hidden">
+
+<div class="absolute inset-0 grid-lines opacity-10"></div>
+
+<div class="max-w-7xl mx-auto px-6 relative z-10">
+
+<div class="text-center mb-20">
+
+<p class="text-red-400 uppercase tracking-[0.3em] text-sm mb-5 font-semibold">
+Professional Certifications
+</p>
+
+<h2 class="text-6xl leading-[1] font-bold">
+
+Certifications & Expertise
+
+</h2>
+
+</div>
+
+<div class="grid lg:grid-cols-2 gap-8">
+
+<div class="dark-card rounded-[35px] p-10 border-l-4 border-[#D72638]">
+
+<h3 class="text-3xl font-bold mb-6">
+Certified NLP Practitioner
+</h3>
+
+<p class="text-gray-400 leading-relaxed text-lg">
+Advanced training in Neuro Linguistic Programming and transformational communication systems.
+</p>
+
+</div>
+
+<div class="dark-card rounded-[35px] p-10 border-l-4 border-[#D72638]">
+
+<h3 class="text-3xl font-bold mb-6">
+Emotional Intelligence Coach
+</h3>
+
+<p class="text-gray-400 leading-relaxed text-lg">
+Specialized expertise in emotional resilience, self-awareness, and leadership transformation.
+</p>
+
+</div>
+
+<div class="dark-card rounded-[35px] p-10 border-l-4 border-[#D72638]">
+
+<h3 class="text-3xl font-bold mb-6">
+Leadership Transformation Mentor
+</h3>
+
+<p class="text-gray-400 leading-relaxed text-lg">
+Executive coaching methodologies focused on confidence, clarity, and leadership presence.
+</p>
+
+</div>
+
+<div class="dark-card rounded-[35px] p-10 border-l-4 border-[#D72638]">
+
+<h3 class="text-3xl font-bold mb-6">
+Confidence & Mindset Specialist
+</h3>
+
+<p class="text-gray-400 leading-relaxed text-lg">
+Specialized systems for confidence rebuilding, emotional mastery, and mindset transformation.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- CTA -->
+<!-- ===================================== -->
+
+<section class="py-32 bg-white">
+
+<div class="max-w-7xl mx-auto px-6">
+
+<div class="bg-[#0E0E0E] text-white p-20 rounded-[50px] text-center relative overflow-hidden">
+
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-red-500/10 blur-[140px] rounded-full"></div>
+
+<div class="relative z-10">
+
+<p class="text-red-400 uppercase tracking-[0.3em] text-sm mb-6 font-semibold">
+Private Mentorship
+</p>
+
+<h2 class="text-6xl leading-[1] font-bold mb-10">
+
+Your Transformation
+Begins With One Decision
+
+</h2>
+
+<p class="text-gray-400 text-xl max-w-3xl mx-auto leading-relaxed mb-14">
+
+Step into confidence, emotional intelligence, clarity, and transformational leadership.
+
+</p>
+
+<button
+onclick="openCallPanel()"
+class="btn-red px-10 py-5 rounded-full font-semibold text-lg"
+>
+Apply For Mentorship
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- FOOTER -->
+<!-- ===================================== -->
+
+<footer class="bg-[#111111] text-white py-20">
+
+<div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-4 gap-14">
+
+<div>
+
+<h2 class="text-4xl font-bold red-text mb-5">
+MyPresento
+</h2>
+
+<p class="text-white/60 leading-relaxed">
+Premium transformational coaching websites for leaders, mentors, and executive coaches.
+</p>
+
+</div>
+
+<div>
+
+<h3 class="uppercase tracking-wide text-sm red mb-5">
+Quick Links
+</h3>
+
+<ul class="space-y-3 text-white/60">
+
+<li>Home</li>
+<li>About</li>
+<li>Programs</li>
+<li>Testimonials</li>
+
+</ul>
+
+</div>
+
+<div>
+
+<h3 class="uppercase tracking-wide text-sm red mb-5">
+Contact
+</h3>
+
+<ul class="space-y-3 text-white/60">
+
+<li>hello@coach.com</li>
+<li>+91 9876543210</li>
+<li>Kochi, Kerala</li>
+
+</ul>
+
+</div>
+
+<div>
+
+<h3 class="uppercase tracking-wide text-sm red mb-5">
+Follow
+</h3>
+
+<ul class="space-y-3 text-white/60">
+
+<li>Instagram</li>
+<li>LinkedIn</li>
+<li>YouTube</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="border-t border-white/10 mt-14 pt-8 text-center text-white/40 text-sm">
+
+© 2026 MyPresento. All rights reserved.
+
+</div>
+
+</footer>
+
+<!-- ===================================== -->
+<!-- SCRIPT -->
+<!-- ===================================== -->
+
+<script>
+
+const callPanel=document.getElementById('callPanel');
+const callOverlay=document.getElementById('callOverlay');
+
+function openCallPanel(){
+
+callPanel.classList.add('active');
+callOverlay.classList.add('active');
+
+document.body.style.overflow='hidden';
+
+}
+
+function closeCallPanel(){
+
+callPanel.classList.remove('active');
+callOverlay.classList.remove('active');
+
+document.body.style.overflow='auto';
+
+}
+
+callOverlay.addEventListener('click',closeCallPanel);
+
+</script>
+
+</body>
+
+</html>

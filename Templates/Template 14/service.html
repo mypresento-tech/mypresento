@@ -1,0 +1,894 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Services - MyPresento</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      :root {
+        --accent: #f3e308;
+        --light: #b8bfc1;
+        --steel: #6c8494;
+        --navy: #2c4c5c;
+
+        --bg: #f8f9fa;
+        --white: #ffffff;
+        --text: #111827;
+        --muted: #6b7280;
+      }
+
+      body {
+        font-family: "Manrope", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Space Grotesk", sans-serif;
+      }
+
+      .editorial-card {
+        background: white;
+        border: 1px solid rgba(44, 76, 92, 0.12);
+        box-shadow: 0 20px 60px rgba(44, 76, 92, 0.08);
+      }
+
+      .soft-border {
+        border: 1px solid rgba(44, 76, 92, 0.12);
+      }
+
+      .nordic-btn {
+        background: #2c4c5c;
+        color: white;
+        transition: 0.35s ease;
+      }
+
+      .nordic-btn:hover {
+        transform: translateY(-4px);
+      }
+
+      .accent-btn {
+        background: #f3e308;
+        color: #111827;
+        font-weight: 700;
+        transition: 0.35s ease;
+      }
+
+      .accent-btn:hover {
+        transform: translateY(-4px);
+      }
+
+      .section-label {
+        letter-spacing: 0.35em;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #2c4c5c;
+      }
+
+      .highlight {
+        background: #f3e308;
+        padding: 0 0.2em;
+      }
+
+      .editorial-grid {
+        background-image:
+          linear-gradient(rgba(44, 76, 92, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(44, 76, 92, 0.05) 1px, transparent 1px);
+        background-size: 80px 80px;
+      }
+
+      .hover-lift {
+        transition: 0.35s ease;
+      }
+
+      .hover-lift:hover {
+        transform: translateY(-8px);
+      }
+
+      .nav-link {
+        position: relative;
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -8px;
+        width: 0;
+        height: 2px;
+        background: #f3e308;
+        transition: 0.3s;
+      }
+
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
+      .hero-number {
+        font-size: 10rem;
+        font-weight: 800;
+        line-height: 1;
+        color: rgba(44, 76, 92, 0.06);
+        position: absolute;
+        right: 0;
+        bottom: -50px;
+      }
+
+      /* PANEL */
+
+      .register-panel {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        max-width: 520px;
+        height: 100vh;
+        background: white;
+        z-index: 10001;
+        transition: 0.4s ease;
+        overflow-y: auto;
+        box-shadow: -10px 0 40px rgba(0, 0, 0, 0.15);
+      }
+
+      .register-panel.active {
+        right: 0;
+      }
+
+      .register-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 10000;
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.3s ease;
+      }
+
+      .register-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ====================================== -->
+
+    <!-- OVERLAY -->
+
+    <!-- ====================================== -->
+
+    <div id="registerOverlay" class="register-overlay"></div>
+
+    <!-- ====================================== -->
+
+    <!-- BOOK CALL PANEL -->
+
+    <!-- ====================================== -->
+
+    <section id="registerPanel" class="register-panel">
+      <div class="p-8">
+        <div class="flex items-center justify-between mb-10">
+          <div>
+            <h2 class="text-4xl font-bold mb-2 text-[#111827]">
+              Book A Strategy Call
+            </h2>
+
+            <p class="text-slate-500">
+              Let's discuss your transformation goals.
+            </p>
+          </div>
+
+          <button
+            onclick="closeRegisterPanel()"
+            class="w-12 h-12 border border-slate-200 text-2xl text-[#2C4C5C] hover:bg-[#2C4C5C] hover:text-white transition"
+          >
+            ×
+          </button>
+        </div>
+
+        <form class="space-y-5">
+          <input
+            type="text"
+            placeholder="Full Name"
+            class="w-full border border-slate-300 px-5 py-4 outline-none"
+          />
+
+          <input
+            type="email"
+            placeholder="Email Address"
+            class="w-full border border-slate-300 px-5 py-4 outline-none"
+          />
+
+          <input
+            type="tel"
+            placeholder="WhatsApp Number"
+            class="w-full border border-slate-300 px-5 py-4 outline-none"
+          />
+
+          <textarea
+            rows="5"
+            placeholder="Tell us about your goals..."
+            class="w-full border border-slate-300 px-5 py-4 outline-none resize-none"
+          ></textarea>
+
+          <button
+            type="submit"
+            class="accent-btn w-full py-5 uppercase tracking-[3px] text-sm"
+          >
+            Apply Now
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ====================================== -->
+
+    <!-- HEADER -->
+
+    <!-- ====================================== -->
+
+    <header
+      class="fixed top-0 left-0 w-full bg-white/90 backdrop-blur-xl border-b border-slate-200 z-50"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between"
+      >
+        <h1 class="text-3xl font-bold text-[#2C4C5C]">MyPresento</h1>
+
+        <nav
+          class="hidden lg:flex items-center gap-10 text-[15px] font-semibold text-slate-700"
+        >
+          <a href="index.html" class="nav-link"> Home </a>
+
+          <a href="about.html" class="nav-link"> About </a>
+
+          <a href="services.html" class="text-[#2C4C5C] font-bold">
+            Services
+          </a>
+
+          <a href="programs.html" class="nav-link"> Programs </a>
+
+          <a href="testimonials.html" class="nav-link"> Testimonials </a>
+
+          <a href="contact.html" class="nav-link"> Contact </a>
+        </nav>
+
+        <button onclick="openRegisterPanel()" class="accent-btn px-7 py-3">
+          Book A Call
+        </button>
+      </div>
+    </header>
+
+    <!-- ====================================== -->
+
+    <!-- HERO -->
+
+    <!-- ====================================== -->
+
+    <section class="pt-44 pb-28 editorial-grid overflow-hidden relative">
+      <div class="max-w-6xl mx-auto px-6 text-center relative">
+        <div
+          class="inline-flex items-center gap-3 bg-white border border-slate-200 px-6 py-4 mb-10"
+        >
+          <div class="w-2 h-2 bg-[#F3E308]"></div>
+
+          <p
+            class="uppercase tracking-[4px] text-xs font-semibold text-[#2C4C5C]"
+          >
+            Premium Coaching Services
+          </p>
+        </div>
+
+        <h1
+          class="text-6xl lg:text-8xl font-bold leading-[0.95] mb-8 text-[#111827]"
+        >
+          Transformation
+
+          <span class="highlight"> Services </span>
+        </h1>
+
+        <p
+          class="text-xl text-slate-600 leading-relaxed max-w-3xl mx-auto mb-12"
+        >
+          Helping professionals, leaders, entrepreneurs, and individuals unlock
+          emotional intelligence, confidence, clarity, and transformational
+          growth.
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-5">
+          <button
+            onclick="openRegisterPanel()"
+            class="accent-btn px-8 py-5 uppercase tracking-wide text-sm"
+          >
+            Book A Call
+          </button>
+
+          <a
+            href="#services"
+            class="nordic-btn px-8 py-5 uppercase tracking-wide text-sm"
+          >
+            Explore Services
+          </a>
+        </div>
+
+        <div class="hero-number">14</div>
+      </div>
+    </section>
+    <!-- ====================================== -->
+
+    <!-- SERVICES SECTION -->
+
+    <!-- ====================================== -->
+
+    <section id="services" class="pb-32 bg-white overflow-hidden">
+      <div class="max-w-7xl mx-auto px-6">
+        <!-- TOP -->
+
+        <section class="text-center max-w-4xl mx-auto mb-24">
+          <p class="section-label mb-5">Transformation Services</p>
+
+          <h2
+            class="text-5xl lg:text-7xl font-bold leading-tight text-[#111827] mb-8"
+          >
+            Services That Create
+
+            <span class="highlight"> Real Transformation </span>
+          </h2>
+
+          <p class="text-xl text-slate-600 leading-relaxed">
+            Powerful coaching experiences designed for emotional healing,
+            leadership growth, confidence building, clarity, and transformation.
+          </p>
+        </section>
+
+        <!-- GRID -->
+
+        <section class="grid lg:grid-cols-2 gap-8">
+          <!-- ====================================== -->
+
+          <!-- CARD 1 -->
+
+          <!-- ====================================== -->
+
+          <div class="editorial-card p-10 hover-lift relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-2 bg-[#F3E308]"></div>
+
+            <div class="flex items-start justify-between gap-8 mb-10">
+              <div>
+                <div
+                  class="w-20 h-20 bg-[#F3E308] flex items-center justify-center text-4xl mb-8"
+                >
+                  🧠
+                </div>
+
+                <h3 class="text-4xl font-bold mb-5 text-[#111827]">
+                  Confidence Coaching
+                </h3>
+              </div>
+
+              <span
+                class="uppercase tracking-[3px] text-xs font-semibold text-[#2C4C5C]"
+              >
+                1:1 Coaching
+              </span>
+            </div>
+
+            <p class="text-slate-600 text-lg leading-relaxed mb-8">
+              Break free from self-doubt, fear, overthinking, emotional blocks,
+              and limiting beliefs to build deep inner confidence and clarity.
+            </p>
+
+            <div class="grid sm:grid-cols-2 gap-4 mb-10">
+              <div class="bg-[#EEF2F4] px-5 py-4">Self-confidence building</div>
+
+              <div class="bg-[#EEF2F4] px-5 py-4">Emotional resilience</div>
+
+              <div class="bg-[#EEF2F4] px-5 py-4">
+                Fear & overthinking support
+              </div>
+
+              <div class="bg-[#EEF2F4] px-5 py-4">Clarity & direction</div>
+            </div>
+
+            <button
+              onclick="openRegisterPanel()"
+              class="accent-btn px-8 py-4 uppercase tracking-[3px] text-sm"
+            >
+              Get Started
+            </button>
+          </div>
+
+          <!-- ====================================== -->
+
+          <!-- CARD 2 -->
+
+          <!-- ====================================== -->
+
+          <div class="editorial-card p-10 hover-lift relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-2 bg-[#6C8494]"></div>
+
+            <div class="flex items-start justify-between gap-8 mb-10">
+              <div>
+                <div
+                  class="w-20 h-20 bg-[#6C8494] text-white flex items-center justify-center text-4xl mb-8"
+                >
+                  👑
+                </div>
+
+                <h3 class="text-4xl font-bold mb-5 text-[#111827]">
+                  Leadership Mentorship
+                </h3>
+              </div>
+
+              <span
+                class="uppercase tracking-[3px] text-xs font-semibold text-[#6C8494]"
+              >
+                Executive Program
+              </span>
+            </div>
+
+            <p class="text-slate-600 text-lg leading-relaxed mb-8">
+              Executive mentoring for professionals, leaders, managers, and
+              entrepreneurs stepping into higher influence and authority.
+            </p>
+
+            <div class="grid sm:grid-cols-2 gap-4 mb-10">
+              <div class="bg-[#EEF2F4] px-5 py-4">Leadership presence</div>
+
+              <div class="bg-[#EEF2F4] px-5 py-4">Emotional intelligence</div>
+
+              <div class="bg-[#EEF2F4] px-5 py-4">Executive confidence</div>
+
+              <div class="bg-[#EEF2F4] px-5 py-4">Communication mastery</div>
+            </div>
+
+            <button
+              onclick="openRegisterPanel()"
+              class="accent-btn px-8 py-4 uppercase tracking-[3px] text-sm"
+            >
+              Get Started
+            </button>
+          </div>
+
+          <!-- ====================================== -->
+
+          <!-- CARD 3 -->
+
+          <!-- ====================================== -->
+
+          <div class="editorial-card p-10 hover-lift relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-2 bg-[#2C4C5C]"></div>
+
+            <div class="flex items-start justify-between gap-8 mb-10">
+              <div>
+                <div
+                  class="w-20 h-20 bg-[#2C4C5C] text-white flex items-center justify-center text-4xl mb-8"
+                >
+                  💖
+                </div>
+
+                <h3 class="text-4xl font-bold mb-5 text-[#111827]">
+                  Emotional Healing
+                </h3>
+              </div>
+
+              <span
+                class="uppercase tracking-[3px] text-xs font-semibold text-[#2C4C5C]"
+              >
+                Healing Sessions
+              </span>
+            </div>
+
+            <p class="text-slate-600 text-lg leading-relaxed mb-8">
+              Release emotional overwhelm, anxiety, stress, emotional pain, and
+              negative patterns through guided healing sessions.
+            </p>
+
+            <div class="grid sm:grid-cols-2 gap-4 mb-10">
+              <div class="bg-[#EEF2F4] px-5 py-4">EFT & healing methods</div>
+
+              <div class="bg-[#EEF2F4] px-5 py-4">Emotional release</div>
+
+              <div class="bg-[#EEF2F4] px-5 py-4">Inner peace restoration</div>
+
+              <div class="bg-[#EEF2F4] px-5 py-4">Mindset reset</div>
+            </div>
+
+            <button
+              onclick="openRegisterPanel()"
+              class="accent-btn px-8 py-4 uppercase tracking-[3px] text-sm"
+            >
+              Get Started
+            </button>
+          </div>
+
+          <!-- ====================================== -->
+
+          <!-- CARD 4 -->
+
+          <!-- ====================================== -->
+
+          <div class="editorial-card p-10 hover-lift relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-2 bg-[#F3E308]"></div>
+
+            <div class="flex items-start justify-between gap-8 mb-10">
+              <div>
+                <div
+                  class="w-20 h-20 bg-[#F3E308] flex items-center justify-center text-4xl mb-8"
+                >
+                  🚀
+                </div>
+
+                <h3 class="text-4xl font-bold mb-5 text-[#111827]">
+                  Career Clarity Coaching
+                </h3>
+              </div>
+
+              <span
+                class="uppercase tracking-[3px] text-xs font-semibold text-[#2C4C5C]"
+              >
+                Career Growth
+              </span>
+            </div>
+
+            <p class="text-slate-600 text-lg leading-relaxed mb-8">
+              Gain confidence and clarity about your career direction, business
+              goals, purpose, and next growth phase.
+            </p>
+
+            <div class="grid sm:grid-cols-2 gap-4 mb-10">
+              <div class="bg-[#EEF2F4] px-5 py-4">Career direction clarity</div>
+
+              <div class="bg-[#EEF2F4] px-5 py-4">Purpose alignment</div>
+
+              <div class="bg-[#EEF2F4] px-5 py-4">Decision-making support</div>
+
+              <div class="bg-[#EEF2F4] px-5 py-4">Transition confidence</div>
+            </div>
+
+            <button
+              onclick="openRegisterPanel()"
+              class="accent-btn px-8 py-4 uppercase tracking-[3px] text-sm"
+            >
+              Get Started
+            </button>
+          </div>
+        </section>
+      </div>
+    </section>
+    <!-- ====================================== -->
+
+    <!-- CTA SECTION -->
+
+    <!-- ====================================== -->
+
+    <section class="pb-32 bg-white overflow-hidden">
+      <div class="max-w-6xl mx-auto px-6">
+        <div
+          class="relative bg-[#2C4C5C] overflow-hidden p-16 lg:p-24 text-center text-white"
+        >
+          <!-- DECORATIVE SHAPES -->
+
+          <div
+            class="absolute top-0 right-0 w-80 h-80 bg-[#F3E308] opacity-10"
+          ></div>
+
+          <div
+            class="absolute bottom-0 left-0 w-64 h-64 bg-white opacity-5"
+          ></div>
+
+          <div class="relative z-10">
+            <p
+              class="uppercase tracking-[5px] text-sm mb-5 font-semibold text-[#F3E308]"
+            >
+              READY FOR CHANGE?
+            </p>
+
+            <h2 class="text-5xl lg:text-7xl leading-[1] font-bold mb-8">
+              Your Next Level Starts Today
+            </h2>
+
+            <p
+              class="text-xl text-white/80 leading-relaxed max-w-3xl mx-auto mb-12"
+            >
+              Take the first step toward confidence, emotional freedom,
+              leadership growth, and transformational clarity.
+            </p>
+
+            <button
+              onclick="openRegisterPanel()"
+              class="accent-btn px-10 py-5 uppercase tracking-wide text-sm"
+            >
+              Book A Strategy Call
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================== -->
+
+    <!-- FOOTER SECTION -->
+
+    <!-- ====================================== -->
+
+    <section class="bg-[#111827] py-24 overflow-hidden text-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <!-- GRID -->
+
+        <section
+          class="grid md:grid-cols-2 lg:grid-cols-4 gap-14 pb-16 border-b border-white/10"
+        >
+          <!-- BRAND -->
+
+          <div>
+            <h2 class="text-5xl font-bold text-[#F3E308] mb-6">MyPresento</h2>
+
+            <p class="text-white/70 leading-relaxed mb-8 text-lg">
+              Premium transformational coaching experiences designed for
+              emotional healing, leadership growth, confidence mastery, and deep
+              personal transformation.
+            </p>
+
+            <!-- SOCIALS -->
+
+            <div class="flex items-center gap-4">
+              <a
+                href="#"
+                class="w-12 h-12 border border-white/15 hover:bg-[#F3E308] hover:text-black transition duration-300 flex items-center justify-center"
+              >
+                f
+              </a>
+
+              <a
+                href="#"
+                class="w-12 h-12 border border-white/15 hover:bg-[#F3E308] hover:text-black transition duration-300 flex items-center justify-center"
+              >
+                in
+              </a>
+
+              <a
+                href="#"
+                class="w-12 h-12 border border-white/15 hover:bg-[#F3E308] hover:text-black transition duration-300 flex items-center justify-center"
+              >
+                ig
+              </a>
+
+              <a
+                href="#"
+                class="w-12 h-12 border border-white/15 hover:bg-[#F3E308] hover:text-black transition duration-300 flex items-center justify-center"
+              >
+                yt
+              </a>
+            </div>
+          </div>
+
+          <!-- LINKS -->
+
+          <div>
+            <h3 class="uppercase tracking-[3px] text-sm text-[#F3E308] mb-6">
+              Quick Links
+            </h3>
+
+            <ul class="space-y-4 text-white/70 text-lg">
+              <li>
+                <a href="index.html" class="hover:text-white transition">
+                  Home
+                </a>
+              </li>
+
+              <li>
+                <a href="about.html" class="hover:text-white transition">
+                  About
+                </a>
+              </li>
+
+              <li>
+                <a href="services.html" class="hover:text-white transition">
+                  Services
+                </a>
+              </li>
+
+              <li>
+                <a href="programs.html" class="hover:text-white transition">
+                  Programs
+                </a>
+              </li>
+
+              <li>
+                <a href="testimonials.html" class="hover:text-white transition">
+                  Testimonials
+                </a>
+              </li>
+
+              <li>
+                <a href="contact.html" class="hover:text-white transition">
+                  Contact
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- PROGRAMS -->
+
+          <div>
+            <h3 class="uppercase tracking-[3px] text-sm text-[#F3E308] mb-6">
+              Programs
+            </h3>
+
+            <ul class="space-y-4 text-white/70 text-lg">
+              <li
+                class="hover:text-white transition duration-300 cursor-pointer"
+              >
+                Break The LOOP Challenge
+              </li>
+
+              <li
+                class="hover:text-white transition duration-300 cursor-pointer"
+              >
+                Leadership Ascension
+              </li>
+
+              <li
+                class="hover:text-white transition duration-300 cursor-pointer"
+              >
+                Confidence Coaching
+              </li>
+
+              <li
+                class="hover:text-white transition duration-300 cursor-pointer"
+              >
+                Emotional Healing Sessions
+              </li>
+
+              <li
+                class="hover:text-white transition duration-300 cursor-pointer"
+              >
+                Career Clarity Coaching
+              </li>
+            </ul>
+          </div>
+
+          <!-- CONTACT -->
+
+          <div>
+            <h3 class="uppercase tracking-[3px] text-sm text-[#F3E308] mb-6">
+              Contact
+            </h3>
+
+            <div class="space-y-5 text-white/70 text-lg">
+              <div class="flex items-start gap-4">
+                <span class="text-[#F3E308] text-xl"> 📧 </span>
+
+                <div>
+                  <p class="text-white">hello@mypresento.com</p>
+
+                  <p class="text-white/50 text-sm">Email Support</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <span class="text-[#F3E308] text-xl"> 📞 </span>
+
+                <div>
+                  <p class="text-white">+91 9876543210</p>
+
+                  <p class="text-white/50 text-sm">WhatsApp Support</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <span class="text-[#F3E308] text-xl"> 📍 </span>
+
+                <div>
+                  <p class="text-white">Kochi, Kerala, India</p>
+
+                  <p class="text-white/50 text-sm">Offline & Online Programs</p>
+                </div>
+              </div>
+            </div>
+
+            <button
+              onclick="openRegisterPanel()"
+              class="accent-btn px-8 py-4 mt-8"
+            >
+              Book A Session
+            </button>
+          </div>
+        </section>
+
+        <!-- NEWSLETTER -->
+
+        <section class="py-12 border-b border-white/10">
+          <div
+            class="flex flex-col lg:flex-row items-center justify-between gap-10"
+          >
+            <div class="max-w-2xl">
+              <p
+                class="uppercase tracking-[0.3em] text-[#F3E308] text-sm font-semibold mb-4"
+              >
+                Stay Connected
+              </p>
+
+              <h3 class="text-4xl font-bold mb-4">
+                Get Updates About Upcoming Programs
+              </h3>
+
+              <p class="text-white/60 leading-relaxed">
+                Join our community and receive transformational insights,
+                leadership updates, and emotional healing content directly in
+                your inbox.
+              </p>
+            </div>
+
+            <form class="flex flex-col sm:flex-row gap-4 w-full lg:w-auto">
+              <input
+                type="email"
+                placeholder="Enter your email"
+                class="bg-white/10 border border-white/10 px-6 py-4 outline-none text-white placeholder:text-white/40 min-w-[300px]"
+              />
+
+              <button
+                type="submit"
+                class="accent-btn px-8 py-4 whitespace-nowrap"
+              >
+                Subscribe
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <!-- BOTTOM -->
+
+        <section
+          class="pt-10 flex flex-col lg:flex-row items-center justify-between gap-5 text-white/40 text-sm"
+        >
+          <p>© 2026 MyPresento. All rights reserved.</p>
+
+          <div class="flex flex-wrap items-center justify-center gap-8">
+            <a href="#" class="hover:text-white transition duration-300">
+              Privacy Policy
+            </a>
+
+            <a href="#" class="hover:text-white transition duration-300">
+              Terms & Conditions
+            </a>
+
+            <a href="#" class="hover:text-white transition duration-300">
+              Refund Policy
+            </a>
+
+            <a href="#" class="hover:text-white transition duration-300">
+              Cookie Policy
+            </a>
+          </div>
+        </section>
+      </div>
+    </section>
+  </body>
+</html>

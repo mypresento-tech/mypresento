@@ -1,0 +1,1273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>About - MyPresento</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: #f7f3ea;
+        color: #1f1f1f;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: "Playfair Display", serif;
+      }
+
+      :root {
+        --orange: #e76814;
+        --soft: #d8d4bc;
+        --darkred: #891a10;
+        --gold: #dc8236;
+        --red: #b8210f;
+        --brown: #714236;
+      }
+
+      .primary-gradient {
+        background: linear-gradient(135deg, var(--orange) 0%, var(--red) 100%);
+      }
+
+      .secondary-gradient {
+        background: linear-gradient(135deg, var(--gold) 0%, var(--orange) 100%);
+      }
+
+      .primary-text {
+        background: linear-gradient(135deg, var(--orange) 0%, var(--red) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .glass-card {
+        background: rgba(255, 255, 255, 0.68);
+        backdrop-filter: blur(14px);
+        border: 1px solid rgba(137, 26, 16, 0.08);
+        box-shadow: 0 10px 40px rgba(113, 66, 54, 0.08);
+      }
+
+      .premium-btn {
+        background: linear-gradient(135deg, var(--orange) 0%, var(--red) 100%);
+        transition: 0.35s ease;
+        box-shadow: 0 15px 35px rgba(184, 33, 15, 0.2);
+      }
+
+      .premium-btn:hover {
+        transform: translateY(-5px);
+      }
+
+      .hover-lift {
+        transition: 0.35s ease;
+      }
+
+      .hover-lift:hover {
+        transform: translateY(-6px);
+      }
+
+      .blur-circle {
+        position: absolute;
+        border-radius: 999px;
+        filter: blur(120px);
+        opacity: 0.28;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ====================================== -->
+    <!-- HEADER -->
+    <!-- ====================================== -->
+
+    <header
+      class="fixed top-0 left-0 w-full z-50 bg-[#F7F3EA]/80 backdrop-blur-2xl border-b border-[#891A10]/10"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between"
+      >
+        <!-- LOGO -->
+
+        <h1 class="text-3xl font-bold primary-text">MyPresento</h1>
+
+        <!-- MENU -->
+
+        <nav
+          class="hidden lg:flex items-center gap-10 text-[15px] font-medium text-[#714236]"
+        >
+          <a href="index.html" class="hover:text-[#B8210F] transition">
+            Home
+          </a>
+
+          <a href="about.html" class="text-[#B8210F] font-semibold"> About </a>
+
+          <a href="programs.html" class="hover:text-[#B8210F] transition">
+            Programs
+          </a>
+
+          <a href="testimonials.html" class="hover:text-[#B8210F] transition">
+            Testimonials
+          </a>
+
+          <a href="contact.html" class="hover:text-[#B8210F] transition">
+            Contact
+          </a>
+        </nav>
+
+        <!-- BUTTON -->
+
+        <button
+          onclick="openCallPanel()"
+          class="premium-btn text-white px-7 py-3 rounded-full font-semibold"
+        >
+          Apply For Mentorship
+        </button>
+      </div>
+    </header>
+
+    <!-- ====================================== -->
+    <!-- HERO SECTION -->
+    <!-- ====================================== -->
+
+    <section class="relative pt-40 pb-24 overflow-hidden bg-[#EFE8D7]">
+      <!-- BLURS -->
+
+      <div
+        class="blur-circle w-[500px] h-[500px] bg-[#DC8236] top-[-180px] left-[-120px]"
+      ></div>
+
+      <div
+        class="blur-circle w-[450px] h-[450px] bg-[#B8210F] bottom-[-180px] right-[-120px]"
+      ></div>
+
+      <div class="max-w-5xl mx-auto px-6 text-center relative z-10">
+        <!-- TAG -->
+
+        <div
+          class="inline-flex items-center gap-3 bg-[#891A10]/5 border border-[#891A10]/10 text-[#891A10] px-5 py-3 rounded-full mb-8"
+        >
+          <div class="w-2 h-2 rounded-full bg-[#B8210F]"></div>
+
+          <p class="uppercase tracking-[3px] text-xs font-semibold">
+            Premium Executive Mentorship
+          </p>
+        </div>
+
+        <!-- TITLE -->
+
+        <h1
+          class="text-6xl lg:text-7xl font-bold leading-tight mb-8 text-[#2A1A15]"
+        >
+          About
+          <span class="primary-text"> Me </span>
+        </h1>
+
+        <!-- DESCRIPTION -->
+
+        <p class="text-xl text-[#714236] leading-relaxed max-w-3xl mx-auto">
+          Helping professionals, leaders, and entrepreneurs unlock confidence,
+          emotional intelligence, leadership presence, and transformational
+          growth.
+        </p>
+      </div>
+    </section>
+
+    <!-- ====================================== -->
+    <!-- PROFILE SECTION -->
+    <!-- ====================================== -->
+
+    <section class="py-28 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-20 items-center">
+          <!-- IMAGE -->
+
+          <section class="relative">
+            <img
+              src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1200&auto=format&fit=crop"
+              class="rounded-[45px] w-full h-[720px] object-cover shadow-2xl"
+            />
+
+            <!-- FLOATING CARD -->
+
+            <div
+              class="absolute bottom-8 left-8 glass-card rounded-[30px] p-8 max-w-xs hover-lift"
+            >
+              <h3 class="text-4xl font-bold primary-text mb-3">10K+</h3>
+
+              <p class="text-[#714236] leading-relaxed">
+                Professionals transformed through mentorship experiences.
+              </p>
+            </div>
+          </section>
+
+          <!-- CONTENT -->
+
+          <section>
+            <p
+              class="uppercase tracking-[0.3em] text-[#891A10] text-sm font-semibold mb-5"
+            >
+              Executive Mentor
+            </p>
+
+            <h2
+              class="text-5xl lg:text-6xl font-bold leading-tight text-[#2A1A15] mb-8"
+            >
+              Empowering Professionals To Lead With Emotional Intelligence
+            </h2>
+
+            <p class="text-xl text-[#714236] leading-relaxed mb-6">
+              I help ambitious professionals, entrepreneurs, and leaders
+              overcome emotional overwhelm, self-doubt, confidence challenges,
+              and leadership pressure.
+            </p>
+
+            <p class="text-lg text-[#714236] leading-relaxed mb-6">
+              Through transformational mentoring frameworks and emotional
+              intelligence systems, I guide individuals toward clarity,
+              confidence, emotional resilience, communication mastery, and
+              purposeful leadership.
+            </p>
+
+            <p class="text-lg text-[#714236] leading-relaxed mb-10">
+              My mission is to help people rise beyond fear, overthinking,
+              emotional stress, and internal limitations.
+            </p>
+
+            <!-- STATS -->
+
+            <section class="grid grid-cols-2 gap-6">
+              <div class="glass-card rounded-[30px] p-8 hover-lift">
+                <h3 class="text-5xl font-bold primary-text mb-3">10K+</h3>
+
+                <p class="text-[#714236]">Lives Impacted</p>
+              </div>
+
+              <div class="glass-card rounded-[30px] p-8 hover-lift">
+                <h3 class="text-5xl font-bold primary-text mb-3">250+</h3>
+
+                <p class="text-[#714236]">Workshops Conducted</p>
+              </div>
+            </section>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================== -->
+    <!-- MY JOURNEY SECTION -->
+    <!-- ====================================== -->
+
+    <section class="py-28 bg-[#EFE8D7] relative overflow-hidden">
+      <!-- BLURS -->
+
+      <div
+        class="blur-circle w-[550px] h-[550px] bg-[#E76814] top-[-220px] right-[-150px]"
+      ></div>
+
+      <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <!-- TOP -->
+
+        <section class="text-center max-w-4xl mx-auto mb-20">
+          <p
+            class="uppercase tracking-[0.3em] text-[#891A10] text-sm font-semibold mb-5"
+          >
+            My Journey
+          </p>
+
+          <h2
+            class="text-5xl lg:text-6xl font-bold leading-tight text-[#2A1A15] mb-8"
+          >
+            A Journey Of
+            <span class="primary-text"> Growth & Leadership </span>
+          </h2>
+
+          <p class="text-xl text-[#714236] leading-relaxed">
+            From emotional healing and confidence rebuilding to leadership
+            transformation and global mentorship impact.
+          </p>
+        </section>
+
+        <!-- TIMELINE -->
+
+        <section class="space-y-8">
+          <!-- ITEM -->
+
+          <div class="glass-card rounded-[35px] p-10 hover-lift">
+            <div class="grid lg:grid-cols-4 gap-8">
+              <!-- YEAR -->
+
+              <div>
+                <h3 class="text-6xl font-bold primary-text">2012</h3>
+              </div>
+
+              <!-- CONTENT -->
+
+              <div class="lg:col-span-3">
+                <h3 class="text-3xl font-bold mb-5 text-[#2A1A15]">
+                  The Beginning
+                </h3>
+
+                <p class="text-[#714236] text-lg leading-relaxed">
+                  Started mentoring individuals struggling with emotional
+                  overwhelm, fear, anxiety, confidence issues, and mindset
+                  limitations.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- ITEM -->
+
+          <div class="glass-card rounded-[35px] p-10 hover-lift">
+            <div class="grid lg:grid-cols-4 gap-8">
+              <!-- YEAR -->
+
+              <div>
+                <h3 class="text-6xl font-bold primary-text">2018</h3>
+              </div>
+
+              <!-- CONTENT -->
+
+              <div class="lg:col-span-3">
+                <h3 class="text-3xl font-bold mb-5 text-[#2A1A15]">
+                  Executive Mentorship Expansion
+                </h3>
+
+                <p class="text-[#714236] text-lg leading-relaxed">
+                  Expanded into executive leadership coaching, transformational
+                  mentoring, emotional intelligence systems, and confidence
+                  mastery programs.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- ITEM -->
+
+          <div class="glass-card rounded-[35px] p-10 hover-lift">
+            <div class="grid lg:grid-cols-4 gap-8">
+              <!-- YEAR -->
+
+              <div>
+                <h3 class="text-6xl font-bold primary-text">2026</h3>
+              </div>
+
+              <!-- CONTENT -->
+
+              <div class="lg:col-span-3">
+                <h3 class="text-3xl font-bold mb-5 text-[#2A1A15]">
+                  Global Transformation Impact
+                </h3>
+
+                <p class="text-[#714236] text-lg leading-relaxed">
+                  Helping thousands of professionals and entrepreneurs worldwide
+                  through transformational mentoring experiences and emotional
+                  healing frameworks.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ====================================== -->
+    <!-- AWARDS SECTION -->
+    <!-- ====================================== -->
+
+    <section class="py-28 relative overflow-hidden">
+      <!-- BLURS -->
+
+      <div
+        class="blur-circle w-[500px] h-[500px] bg-[#891A10] bottom-[-220px] left-[-120px]"
+      ></div>
+
+      <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <!-- TOP -->
+
+        <section class="text-center max-w-4xl mx-auto mb-20">
+          <p
+            class="uppercase tracking-[0.3em] text-[#891A10] text-sm font-semibold mb-5"
+          >
+            Recognition
+          </p>
+
+          <h2
+            class="text-5xl lg:text-6xl font-bold leading-tight text-[#2A1A15] mb-8"
+          >
+            Awards &
+            <span class="primary-text"> Achievements </span>
+          </h2>
+
+          <p class="text-xl text-[#714236] leading-relaxed">
+            Recognized for transformational coaching, emotional intelligence
+            mentoring, and leadership development systems.
+          </p>
+        </section>
+
+        <!-- GRID -->
+
+        <section class="grid lg:grid-cols-3 gap-8">
+          <!-- CARD -->
+
+          <div class="glass-card rounded-[35px] p-10 hover-lift">
+            <div class="text-6xl mb-8">🏆</div>
+
+            <h3 class="text-3xl font-bold mb-5 text-[#2A1A15]">
+              Excellence In Leadership Coaching
+            </h3>
+
+            <p class="text-[#714236] leading-relaxed mb-6 text-lg">
+              Recognized for transformational executive mentoring and leadership
+              coaching excellence.
+            </p>
+
+            <p class="primary-text font-bold text-lg">2024</p>
+          </div>
+
+          <!-- CARD -->
+
+          <div class="glass-card rounded-[35px] p-10 hover-lift">
+            <div class="text-6xl mb-8">🌍</div>
+
+            <h3 class="text-3xl font-bold mb-5 text-[#2A1A15]">
+              Global Transformation Mentor
+            </h3>
+
+            <p class="text-[#714236] leading-relaxed mb-6 text-lg">
+              Honored for impacting professionals and entrepreneurs globally
+              through transformational mentoring systems.
+            </p>
+
+            <p class="primary-text font-bold text-lg">2023</p>
+          </div>
+
+          <!-- CARD -->
+
+          <div class="glass-card rounded-[35px] p-10 hover-lift">
+            <div class="text-6xl mb-8">⭐</div>
+
+            <h3 class="text-3xl font-bold mb-5 text-[#2A1A15]">
+              Emotional Intelligence Expert
+            </h3>
+
+            <p class="text-[#714236] leading-relaxed mb-6 text-lg">
+              Recognized for innovative emotional intelligence coaching and
+              confidence transformation frameworks.
+            </p>
+
+            <p class="primary-text font-bold text-lg">2022</p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ====================================== -->
+    <!-- CERTIFICATIONS SECTION -->
+    <!-- ====================================== -->
+
+    <section class="py-28 bg-[#EFE8D7] relative overflow-hidden">
+      <!-- BLURS -->
+
+      <div
+        class="blur-circle w-[550px] h-[550px] bg-[#DC8236] top-[-220px] right-[-120px]"
+      ></div>
+
+      <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <!-- TOP -->
+
+        <section class="text-center max-w-4xl mx-auto mb-20">
+          <p
+            class="uppercase tracking-[0.3em] text-[#891A10] text-sm font-semibold mb-5"
+          >
+            Professional Certifications
+          </p>
+
+          <h2
+            class="text-5xl lg:text-6xl font-bold leading-tight text-[#2A1A15] mb-8"
+          >
+            Certifications &
+            <span class="primary-text"> Expertise </span>
+          </h2>
+
+          <p class="text-xl text-[#714236] leading-relaxed">
+            Specialized expertise in leadership transformation, emotional
+            intelligence, confidence mastery, and mindset evolution.
+          </p>
+        </section>
+
+        <!-- GRID -->
+
+        <section class="grid lg:grid-cols-2 gap-8">
+          <!-- CARD -->
+
+          <div class="glass-card rounded-[35px] p-8 hover-lift">
+            <h3 class="text-3xl font-bold mb-5 text-[#2A1A15]">
+              Certified NLP Practitioner
+            </h3>
+
+            <p class="text-[#714236] leading-relaxed text-lg">
+              Advanced training in Neuro Linguistic Programming and
+              transformational communication systems.
+            </p>
+          </div>
+
+          <!-- CARD -->
+
+          <div class="glass-card rounded-[35px] p-8 hover-lift">
+            <h3 class="text-3xl font-bold mb-5 text-[#2A1A15]">
+              Emotional Intelligence Coach
+            </h3>
+
+            <p class="text-[#714236] leading-relaxed text-lg">
+              Specialized expertise in emotional resilience, leadership clarity,
+              and emotional mastery frameworks.
+            </p>
+          </div>
+
+          <!-- CARD -->
+
+          <div class="glass-card rounded-[35px] p-8 hover-lift">
+            <h3 class="text-3xl font-bold mb-5 text-[#2A1A15]">
+              Leadership Transformation Mentor
+            </h3>
+
+            <p class="text-[#714236] leading-relaxed text-lg">
+              Executive mentoring systems focused on confidence, clarity,
+              authority, and transformational leadership.
+            </p>
+          </div>
+
+          <!-- CARD -->
+
+          <div class="glass-card rounded-[35px] p-8 hover-lift">
+            <h3 class="text-3xl font-bold mb-5 text-[#2A1A15]">
+              Confidence & Mindset Specialist
+            </h3>
+
+            <p class="text-[#714236] leading-relaxed text-lg">
+              Deep transformational systems for confidence rebuilding, emotional
+              healing, and mindset transformation.
+            </p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ====================================== -->
+    <!-- CTA SECTION -->
+    <!-- ====================================== -->
+
+    <section class="py-28 relative overflow-hidden">
+      <!-- BLURS -->
+
+      <div
+        class="blur-circle w-[600px] h-[600px] bg-[#E76814] bottom-[-250px] left-[-180px]"
+      ></div>
+
+      <div class="max-w-6xl mx-auto px-6 relative z-10">
+        <div
+          class="relative overflow-hidden rounded-[50px] p-16 lg:p-24 bg-gradient-to-br from-[#891A10] to-[#B8210F] text-white text-center"
+        >
+          <!-- INNER BLURS -->
+
+          <div
+            class="absolute top-[-120px] left-[-120px] w-[350px] h-[350px] rounded-full bg-white/10 blur-3xl"
+          ></div>
+
+          <div
+            class="absolute bottom-[-140px] right-[-120px] w-[350px] h-[350px] rounded-full bg-[#DC8236]/20 blur-3xl"
+          ></div>
+
+          <div class="relative z-10">
+            <!-- TAG -->
+
+            <div
+              class="inline-flex items-center gap-3 bg-white/10 backdrop-blur-xl px-5 py-3 rounded-full mb-8 border border-white/10"
+            >
+              <div class="w-2 h-2 rounded-full bg-white"></div>
+
+              <p class="uppercase tracking-[4px] text-xs font-semibold">
+                Ready For Transformation?
+              </p>
+            </div>
+
+            <!-- TITLE -->
+
+            <h2 class="text-5xl lg:text-7xl font-bold leading-[1.05] mb-8">
+              Your Next Level Begins Today
+            </h2>
+
+            <!-- DESCRIPTION -->
+
+            <p
+              class="text-xl leading-relaxed text-white/90 max-w-3xl mx-auto mb-12"
+            >
+              Step into confidence, emotional intelligence, leadership growth,
+              and transformational clarity through premium mentorship
+              experiences.
+            </p>
+
+            <!-- BUTTONS -->
+
+            <div class="flex flex-wrap justify-center gap-5">
+              <button
+                onclick="openCallPanel()"
+                class="bg-white text-[#891A10] px-10 py-5 rounded-full uppercase tracking-[3px] text-sm font-semibold hover:scale-105 transition duration-300"
+              >
+                Book A Call
+              </button>
+
+              <a
+                href="programs.html"
+                class="border border-white/20 bg-white/10 backdrop-blur-xl px-10 py-5 rounded-full uppercase tracking-[3px] text-sm font-semibold hover:bg-white hover:text-[#891A10] transition duration-300"
+              >
+                Explore Programs
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================== -->
+    <!-- FOOTER SECTION -->
+    <!-- ====================================== -->
+
+    <section class="bg-[#2A1A15] py-24 relative overflow-hidden text-white">
+      <!-- BLURS -->
+
+      <div
+        class="blur-circle w-[500px] h-[500px] bg-[#891A10] top-[-220px] right-[-120px] opacity-20"
+      ></div>
+
+      <div
+        class="blur-circle w-[450px] h-[450px] bg-[#E76814] bottom-[-220px] left-[-120px] opacity-20"
+      ></div>
+
+      <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <!-- GRID -->
+
+        <section
+          class="grid md:grid-cols-2 lg:grid-cols-4 gap-14 pb-16 border-b border-white/10"
+        >
+          <!-- BRAND -->
+
+          <div>
+            <h2 class="text-4xl font-bold mb-6 text-[#DC8236]">MyPresento</h2>
+
+            <p class="text-white/70 leading-relaxed mb-8 text-lg">
+              Premium transformational mentoring experiences designed for
+              emotional healing, confidence mastery, executive leadership, and
+              deep personal growth.
+            </p>
+
+            <!-- SOCIALS -->
+
+            <div class="flex items-center gap-4">
+              <a
+                href="#"
+                class="w-12 h-12 rounded-full bg-white/10 hover:bg-[#E76814] transition duration-300 flex items-center justify-center text-lg"
+              >
+                f
+              </a>
+
+              <a
+                href="#"
+                class="w-12 h-12 rounded-full bg-white/10 hover:bg-[#E76814] transition duration-300 flex items-center justify-center text-lg"
+              >
+                in
+              </a>
+
+              <a
+                href="#"
+                class="w-12 h-12 rounded-full bg-white/10 hover:bg-[#E76814] transition duration-300 flex items-center justify-center text-lg"
+              >
+                ig
+              </a>
+
+              <a
+                href="#"
+                class="w-12 h-12 rounded-full bg-white/10 hover:bg-[#E76814] transition duration-300 flex items-center justify-center text-lg"
+              >
+                yt
+              </a>
+            </div>
+          </div>
+
+          <!-- LINKS -->
+
+          <div>
+            <h3 class="text-2xl font-bold mb-6">Quick Links</h3>
+
+            <ul class="space-y-4 text-white/70 text-lg">
+              <li>
+                <a href="index.html" class="hover:text-white transition">
+                  Home
+                </a>
+              </li>
+
+              <li>
+                <a href="about.html" class="hover:text-white transition">
+                  About
+                </a>
+              </li>
+
+              <li>
+                <a href="programs.html" class="hover:text-white transition">
+                  Programs
+                </a>
+              </li>
+
+              <li>
+                <a href="testimonials.html" class="hover:text-white transition">
+                  Testimonials
+                </a>
+              </li>
+
+              <li>
+                <a href="contact.html" class="hover:text-white transition">
+                  Contact
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- PROGRAMS -->
+
+          <div>
+            <h3 class="text-2xl font-bold mb-6">Signature Programs</h3>
+
+            <ul class="space-y-4 text-white/70 text-lg">
+              <li
+                class="hover:text-white transition duration-300 cursor-pointer"
+              >
+                Break The LOOP Challenge
+              </li>
+
+              <li
+                class="hover:text-white transition duration-300 cursor-pointer"
+              >
+                Leadership Ascension
+              </li>
+
+              <li
+                class="hover:text-white transition duration-300 cursor-pointer"
+              >
+                Emotional Healing Sessions
+              </li>
+
+              <li
+                class="hover:text-white transition duration-300 cursor-pointer"
+              >
+                Neuro Peace Restoration
+              </li>
+
+              <li
+                class="hover:text-white transition duration-300 cursor-pointer"
+              >
+                Private Mentorship
+              </li>
+            </ul>
+          </div>
+
+          <!-- CONTACT -->
+
+          <div>
+            <h3 class="text-2xl font-bold mb-6">Contact</h3>
+
+            <div class="space-y-5 text-white/70 text-lg">
+              <div class="flex items-start gap-4">
+                <span class="text-[#DC8236] text-xl"> 📧 </span>
+
+                <div>
+                  <p class="text-white">hello@mypresento.com</p>
+
+                  <p class="text-white/50 text-sm">Email Support</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <span class="text-[#DC8236] text-xl"> 📞 </span>
+
+                <div>
+                  <p class="text-white">+91 9876543210</p>
+
+                  <p class="text-white/50 text-sm">WhatsApp Support</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <span class="text-[#DC8236] text-xl"> 📍 </span>
+
+                <div>
+                  <p class="text-white">Kochi, Kerala, India</p>
+
+                  <p class="text-white/50 text-sm">Offline & Online Programs</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- BUTTON -->
+
+            <button
+              onclick="openCallPanel()"
+              class="secondary-gradient text-white px-8 py-4 rounded-full font-semibold mt-8 hover:scale-105 transition duration-300"
+            >
+              Book A Session
+            </button>
+          </div>
+        </section>
+
+        <!-- NEWSLETTER -->
+
+        <section class="py-12 border-b border-white/10">
+          <div
+            class="flex flex-col lg:flex-row items-center justify-between gap-10"
+          >
+            <div class="max-w-2xl">
+              <p
+                class="uppercase tracking-[0.3em] text-[#DC8236] text-sm font-semibold mb-4"
+              >
+                Stay Connected
+              </p>
+
+              <h3 class="text-4xl font-bold mb-4">
+                Get Updates About Upcoming Programs
+              </h3>
+
+              <p class="text-white/60 leading-relaxed">
+                Join our community and receive transformational insights,
+                emotional healing content, leadership updates, and mentorship
+                announcements directly in your inbox.
+              </p>
+            </div>
+
+            <!-- FORM -->
+
+            <form class="flex flex-col sm:flex-row gap-4 w-full lg:w-auto">
+              <input
+                type="email"
+                placeholder="Enter your email"
+                class="bg-white/10 border border-white/10 rounded-full px-6 py-4 outline-none text-white placeholder:text-white/40 min-w-[300px]"
+              />
+
+              <button
+                type="submit"
+                class="primary-gradient text-white px-8 py-4 rounded-full font-semibold whitespace-nowrap"
+              >
+                Subscribe
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <!-- BOTTOM -->
+
+        <section
+          class="pt-10 flex flex-col lg:flex-row items-center justify-between gap-5 text-white/40 text-sm"
+        >
+          <p>© 2026 MyPresento. All rights reserved.</p>
+
+          <div class="flex flex-wrap items-center justify-center gap-8">
+            <a href="#" class="hover:text-white transition duration-300">
+              Privacy Policy
+            </a>
+
+            <a href="#" class="hover:text-white transition duration-300">
+              Terms & Conditions
+            </a>
+
+            <a href="#" class="hover:text-white transition duration-300">
+              Refund Policy
+            </a>
+
+            <a href="#" class="hover:text-white transition duration-300">
+              Cookie Policy
+            </a>
+          </div>
+        </section>
+      </div>
+    </section>
+    <!-- ====================================== -->
+    <!-- BOOK CALL OVERLAY -->
+    <!-- ====================================== -->
+
+    <section>
+      <div
+        id="callOverlay"
+        class="fixed inset-0 bg-black/70 backdrop-blur-sm z-[9998] opacity-0 invisible transition duration-300"
+      ></div>
+    </section>
+
+    <!-- ====================================== -->
+    <!-- BOOK CALL PANEL -->
+    <!-- ====================================== -->
+
+    <section
+      id="callPanel"
+      class="fixed top-0 right-[-100%] w-full max-w-[520px] h-screen bg-[#F7F3EA] z-[9999] transition-all duration-500 overflow-y-auto shadow-2xl"
+    >
+      <!-- TOP -->
+
+      <section
+        class="sticky top-0 bg-[#F7F3EA]/90 backdrop-blur-xl border-b border-[#891A10]/10 px-8 py-6 flex items-center justify-between z-20"
+      >
+        <div>
+          <p
+            class="uppercase tracking-[0.3em] text-[#B8210F] text-xs font-semibold mb-2"
+          >
+            Premium Mentorship
+          </p>
+
+          <h2 class="text-4xl font-bold text-[#2A1A15]">Book A Call</h2>
+        </div>
+
+        <!-- CLOSE -->
+
+        <button
+          onclick="closeCallPanel()"
+          class="w-12 h-12 rounded-full bg-white shadow-lg text-2xl text-[#891A10] hover:bg-[#891A10] hover:text-white transition duration-300"
+        >
+          ×
+        </button>
+      </section>
+
+      <!-- BODY -->
+
+      <section class="p-8">
+        <!-- INTRO CARD -->
+
+        <div class="glass-card rounded-[35px] p-8 mb-8">
+          <div class="flex items-center gap-5 mb-6">
+            <div
+              class="w-20 h-20 rounded-3xl primary-gradient flex items-center justify-center text-white text-4xl"
+            >
+              ✨
+            </div>
+
+            <div>
+              <h3 class="text-3xl font-bold text-[#2A1A15]">Your Next Level</h3>
+
+              <p class="text-[#714236]">Starts With One Decision</p>
+            </div>
+          </div>
+
+          <p class="text-[#714236] leading-relaxed text-lg">
+            Step into emotional healing, confidence, clarity, leadership, and
+            transformational growth experiences.
+          </p>
+        </div>
+
+        <!-- FORM -->
+
+        <form id="bookCallForm" class="space-y-6">
+          <!-- NAME -->
+
+          <div>
+            <label class="block text-[#2A1A15] font-semibold mb-3">
+              Full Name
+            </label>
+
+            <input
+              type="text"
+              placeholder="Enter your full name"
+              class="w-full bg-white border border-[#891A10]/10 rounded-2xl px-6 py-5 outline-none focus:border-[#B8210F] transition"
+              required
+            />
+          </div>
+
+          <!-- EMAIL -->
+
+          <div>
+            <label class="block text-[#2A1A15] font-semibold mb-3">
+              Email Address
+            </label>
+
+            <input
+              type="email"
+              placeholder="Enter your email"
+              class="w-full bg-white border border-[#891A10]/10 rounded-2xl px-6 py-5 outline-none focus:border-[#B8210F] transition"
+              required
+            />
+          </div>
+
+          <!-- PHONE -->
+
+          <div>
+            <label class="block text-[#2A1A15] font-semibold mb-3">
+              WhatsApp Number
+            </label>
+
+            <input
+              type="tel"
+              placeholder="+91 9876543210"
+              class="w-full bg-white border border-[#891A10]/10 rounded-2xl px-6 py-5 outline-none focus:border-[#B8210F] transition"
+              required
+            />
+          </div>
+
+          <!-- PROGRAM -->
+
+          <div>
+            <label class="block text-[#2A1A15] font-semibold mb-3">
+              Interested Program
+            </label>
+
+            <select
+              class="w-full bg-white border border-[#891A10]/10 rounded-2xl px-6 py-5 outline-none focus:border-[#B8210F] transition"
+            >
+              <option>Break The LOOP Challenge</option>
+
+              <option>Leadership Ascension</option>
+
+              <option>Confidence Coaching</option>
+
+              <option>Private Mentorship</option>
+            </select>
+          </div>
+
+          <!-- MESSAGE -->
+
+          <div>
+            <label class="block text-[#2A1A15] font-semibold mb-3">
+              Your Message
+            </label>
+
+            <textarea
+              rows="6"
+              placeholder="Tell us about your goals..."
+              class="w-full bg-white border border-[#891A10]/10 rounded-2xl px-6 py-5 outline-none focus:border-[#B8210F] transition resize-none"
+            ></textarea>
+          </div>
+
+          <!-- BUTTON -->
+
+          <button
+            type="submit"
+            class="w-full premium-btn text-white py-5 rounded-full uppercase tracking-[3px] text-sm font-semibold"
+          >
+            Submit Request
+          </button>
+        </form>
+
+        <!-- SUCCESS -->
+
+        <div
+          id="callSuccessMessage"
+          class="hidden mt-8 bg-green-100 border border-green-200 text-green-700 rounded-[28px] p-6 leading-relaxed"
+        >
+          ✅ Your booking request has been submitted successfully.<br /><br />
+
+          Our team will contact you shortly through your WhatsApp number and
+          registered email address.
+        </div>
+      </section>
+    </section>
+
+    <!-- ====================================== -->
+    <!-- SIDE PANEL JAVASCRIPT -->
+    <!-- ====================================== -->
+
+    <section>
+      <script>
+        const callPanel = document.getElementById("callPanel");
+
+        const callOverlay = document.getElementById("callOverlay");
+
+        const bookCallForm = document.getElementById("bookCallForm");
+
+        const callSuccessMessage =
+          document.getElementById("callSuccessMessage");
+
+        // ======================================
+        // OPEN PANEL
+        // ======================================
+
+        function openCallPanel() {
+          callPanel.style.right = "0";
+
+          callOverlay.classList.remove("invisible");
+          callOverlay.classList.remove("opacity-0");
+
+          document.body.style.overflow = "hidden";
+        }
+
+        // ======================================
+        // CLOSE PANEL
+        // ======================================
+
+        function closeCallPanel() {
+          callPanel.style.right = "-100%";
+
+          callOverlay.classList.add("opacity-0");
+
+          setTimeout(() => {
+            callOverlay.classList.add("invisible");
+          }, 300);
+
+          document.body.style.overflow = "auto";
+        }
+
+        // ======================================
+        // OVERLAY CLOSE
+        // ======================================
+
+        callOverlay.addEventListener("click", closeCallPanel);
+
+        // ======================================
+        // FORM SUBMIT
+        // ======================================
+
+        bookCallForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          callSuccessMessage.classList.remove("hidden");
+
+          bookCallForm.reset();
+        });
+      </script>
+    </section>
+
+    <!-- ====================================== -->
+    <!-- JAVASCRIPT -->
+    <!-- ====================================== -->
+
+    <section>
+      <script>
+        // ======================================
+        // MOBILE MENU
+        // ======================================
+
+        const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+
+        const mobileMenu = document.getElementById("mobileMenu");
+
+        if (mobileMenuBtn) {
+          mobileMenuBtn.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+          });
+        }
+
+        // ======================================
+        // SMOOTH SCROLL LINKS
+        // ======================================
+
+        const navLinks = document.querySelectorAll('a[href^="#"]');
+
+        navLinks.forEach((link) => {
+          link.addEventListener("click", function (e) {
+            e.preventDefault();
+
+            const target = document.querySelector(this.getAttribute("href"));
+
+            if (target) {
+              target.scrollIntoView({
+                behavior: "smooth",
+              });
+            }
+          });
+        });
+
+        // ======================================
+        // HEADER BACKGROUND ON SCROLL
+        // ======================================
+
+        const header = document.querySelector("header");
+
+        window.addEventListener("scroll", () => {
+          if (window.scrollY > 40) {
+            header.classList.add("shadow-xl");
+          } else {
+            header.classList.remove("shadow-xl");
+          }
+        });
+
+        // ======================================
+        // REVEAL ANIMATION
+        // ======================================
+
+        const revealElements = document.querySelectorAll(".hover-lift");
+
+        const revealOnScroll = () => {
+          revealElements.forEach((el) => {
+            const windowHeight = window.innerHeight;
+
+            const revealTop = el.getBoundingClientRect().top;
+
+            if (revealTop < windowHeight - 80) {
+              el.classList.add("opacity-100", "translate-y-0");
+            }
+          });
+        };
+
+        window.addEventListener("scroll", revealOnScroll);
+
+        revealOnScroll();
+
+        // ======================================
+        // COUNTER ANIMATION
+        // ======================================
+
+        const counters = document.querySelectorAll("[data-count]");
+
+        counters.forEach((counter) => {
+          counter.innerText = "0";
+
+          const updateCounter = () => {
+            const target = +counter.getAttribute("data-count");
+
+            const current = +counter.innerText;
+
+            const increment = target / 80;
+
+            if (current < target) {
+              counter.innerText = `${Math.ceil(current + increment)}`;
+
+              setTimeout(updateCounter, 20);
+            } else {
+              counter.innerText = target;
+            }
+          };
+
+          updateCounter();
+        });
+
+        // ======================================
+        // BUTTON RIPPLE EFFECT
+        // ======================================
+
+        const buttons = document.querySelectorAll("button");
+
+        buttons.forEach((button) => {
+          button.addEventListener("mouseenter", () => {
+            button.classList.add("scale-[1.02]");
+          });
+
+          button.addEventListener("mouseleave", () => {
+            button.classList.remove("scale-[1.02]");
+          });
+        });
+      </script>
+    </section>
+  </body>
+</html>

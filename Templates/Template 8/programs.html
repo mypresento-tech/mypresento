@@ -1,0 +1,1007 @@
+<!-- ===================================== -->
+<!-- TEMPLATE 8 — ARCHITECTURAL LUXE -->
+<!-- COMPLETE PROGRAMS.HTML -->
+<!-- ===================================== -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Programs — Architectural Luxe</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#F5F3EE;
+font-family:'Inter',sans-serif;
+color:#202020;
+overflow-x:hidden;
+}
+
+h1,h2,h3,h4{
+font-family:'Cormorant Garamond',serif;
+}
+
+.gold{
+color:#D4A017;
+}
+
+.btn{
+background:#D4A017;
+color:white;
+transition:0.4s ease;
+}
+
+.btn:hover{
+background:#BC8E12;
+}
+
+.arch-card{
+background:white;
+transition:0.4s ease;
+}
+
+.arch-card:hover{
+transform:translateY(-6px);
+box-shadow:0 30px 70px rgba(0,0,0,0.08);
+}
+
+.arch-border{
+border:1px solid rgba(212,160,23,0.18);
+}
+
+.dark-section{
+background:#111;
+color:white;
+}
+
+.tab-btn.active{
+background:#D4A017;
+color:white;
+}
+
+.avatar-stack img{
+margin-left:-12px;
+border:3px solid #111;
+}
+
+.avatar-stack img:first-child{
+margin-left:0;
+}
+
+/* ===================================== */
+/* PANELS */
+/* ===================================== */
+
+.call-panel,
+.register-panel{
+position:fixed;
+top:0;
+right:-100%;
+width:100%;
+max-width:520px;
+height:100vh;
+background:#111;
+z-index:10001;
+transition:all 0.4s ease;
+overflow-y:auto;
+box-shadow:-10px 0 40px rgba(0,0,0,0.4);
+}
+
+.call-panel.active,
+.register-panel.active{
+right:0;
+}
+
+.call-overlay,
+.register-overlay{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.7);
+z-index:10000;
+opacity:0;
+visibility:hidden;
+transition:all 0.3s ease;
+}
+
+.call-overlay.active,
+.register-overlay.active{
+opacity:1;
+visibility:visible;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ===================================== -->
+<!-- OVERLAYS -->
+<!-- ===================================== -->
+
+<div id="callOverlay" class="call-overlay"></div>
+<div id="registerOverlay" class="register-overlay"></div>
+
+<!-- ===================================== -->
+<!-- BOOK A CALL PANEL -->
+<!-- ===================================== -->
+
+<div id="callPanel" class="call-panel">
+
+<div class="p-10 text-white">
+
+<div class="flex items-center justify-between mb-12">
+
+<div>
+
+<h2 class="text-5xl font-bold mb-3">
+Book A Private Session
+</h2>
+
+<p class="text-white/60 text-lg">
+Let’s discuss your next level transformation.
+</p>
+
+</div>
+
+<button
+onclick="closeCallPanel()"
+class="w-14 h-14 border border-white/10 text-3xl"
+>
+×
+</button>
+
+</div>
+
+<form id="bookCallForm" class="space-y-6">
+
+<div>
+
+<label class="block text-sm uppercase tracking-[3px] text-white/50 mb-3">
+Full Name
+</label>
+
+<input
+type="text"
+placeholder="Enter your full name"
+class="w-full bg-transparent border border-white/10 px-5 py-4 outline-none text-white"
+/>
+
+</div>
+
+<div>
+
+<label class="block text-sm uppercase tracking-[3px] text-white/50 mb-3">
+Email Address
+</label>
+
+<input
+type="email"
+placeholder="Enter your email"
+class="w-full bg-transparent border border-white/10 px-5 py-4 outline-none text-white"
+/>
+
+</div>
+
+<div>
+
+<label class="block text-sm uppercase tracking-[3px] text-white/50 mb-3">
+WhatsApp Number
+</label>
+
+<input
+type="tel"
+placeholder="+91 9876543210"
+class="w-full bg-transparent border border-white/10 px-5 py-4 outline-none text-white"
+/>
+
+</div>
+
+<div>
+
+<label class="block text-sm uppercase tracking-[3px] text-white/50 mb-3">
+Your Goal
+</label>
+
+<textarea
+rows="6"
+placeholder="Tell us about your transformation goals..."
+class="w-full bg-transparent border border-white/10 px-5 py-4 outline-none text-white resize-none"
+></textarea>
+
+</div>
+
+<button
+type="submit"
+class="btn px-10 py-5 uppercase tracking-[3px] text-sm font-semibold w-full"
+>
+Apply Now
+</button>
+
+</form>
+
+<div
+id="callSuccessMessage"
+class="hidden mt-6 border border-green-500/20 bg-green-500/10 text-green-400 p-5"
+>
+
+✅ Your mentorship request has been submitted successfully.
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ===================================== -->
+<!-- PROGRAM REGISTRATION PANEL -->
+<!-- ===================================== -->
+
+<div id="registerPanel" class="register-panel">
+
+<div class="p-10 text-white">
+
+<div class="flex items-center justify-between mb-12">
+
+<div>
+
+<h2 class="text-5xl font-bold mb-3">
+Program Registration
+</h2>
+
+<p class="text-white/60 text-lg">
+Reserve your premium seat for this transformational experience.
+</p>
+
+</div>
+
+<button
+onclick="closeRegisterPanel()"
+class="w-14 h-14 border border-white/10 text-3xl"
+>
+×
+</button>
+
+</div>
+
+<form id="registrationForm" class="space-y-6">
+
+<input
+type="text"
+placeholder="Full Name"
+class="w-full bg-transparent border border-white/10 px-5 py-4 outline-none text-white"
+/>
+
+<input
+type="email"
+placeholder="Email Address"
+class="w-full bg-transparent border border-white/10 px-5 py-4 outline-none text-white"
+/>
+
+<input
+type="tel"
+placeholder="WhatsApp Number"
+class="w-full bg-transparent border border-white/10 px-5 py-4 outline-none text-white"
+/>
+
+<input
+type="text"
+placeholder="Location"
+class="w-full bg-transparent border border-white/10 px-5 py-4 outline-none text-white"
+/>
+
+<input
+type="text"
+placeholder="Country"
+class="w-full bg-transparent border border-white/10 px-5 py-4 outline-none text-white"
+/>
+
+<input
+id="programNameField"
+type="text"
+readonly
+value="Break The LOOP Challenge"
+class="w-full bg-[#D4A017]/10 border border-[#D4A017]/20 px-5 py-4 text-[#D4A017] outline-none"
+/>
+
+<input
+type="text"
+placeholder="Profession / What You Do"
+class="w-full bg-transparent border border-white/10 px-5 py-4 outline-none text-white"
+/>
+
+<div class="border border-[#D4A017]/20 p-6">
+
+<p class="gold uppercase tracking-[3px] text-xs mb-4">
+Payment Link
+</p>
+
+<a
+href="#"
+class="btn inline-block px-8 py-4 uppercase tracking-wide text-sm font-semibold"
+>
+Complete Payment
+</a>
+
+</div>
+
+<select
+class="w-full bg-transparent border border-white/10 px-5 py-4 outline-none text-white"
+>
+
+<option class="bg-black">Google Pay</option>
+<option class="bg-black">PhonePe</option>
+<option class="bg-black">Paytm</option>
+<option class="bg-black">Bank Transfer</option>
+
+</select>
+
+<input
+type="file"
+class="w-full bg-transparent border border-white/10 px-5 py-4 text-gray-400"
+/>
+
+<button
+type="submit"
+class="btn px-10 py-5 uppercase tracking-[3px] text-sm font-semibold w-full"
+>
+Register Now
+</button>
+
+</form>
+
+<div
+id="registrationSuccess"
+class="hidden mt-6 border border-green-500/20 bg-green-500/10 text-green-400 p-5"
+>
+
+✅ Program registration completed successfully.
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ===================================== -->
+<!-- HEADER -->
+<!-- ===================================== -->
+
+<header class="fixed top-0 left-0 w-full bg-[#111]/90 backdrop-blur-lg text-white z-50">
+
+<div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+
+<h1 class="text-3xl font-bold">
+MyPresento
+</h1>
+
+<nav class="hidden lg:flex gap-8 uppercase tracking-wide text-sm">
+
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="programs.html" class="gold">Programs</a>
+<a href="testimonials.html">Testimonials</a>
+<a href="contact.html">Contact</a>
+
+</nav>
+
+<button
+onclick="openCallPanel()"
+class="btn px-6 py-3 uppercase tracking-wide text-sm font-semibold"
+>
+Book A Call
+</button>
+
+</div>
+
+</header>
+
+<!-- ===================================== -->
+<!-- HERO -->
+<!-- ===================================== -->
+
+<section class="relative pt-44 pb-32 bg-[#111] text-white overflow-hidden">
+
+<img
+src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=1800&auto=format&fit=crop"
+class="absolute inset-0 w-full h-full object-cover"
+/>
+
+<div class="absolute inset-0 bg-black/75"></div>
+
+<div class="max-w-6xl mx-auto px-6 text-center relative z-10">
+
+<p class="gold uppercase tracking-[5px] text-sm mb-6 font-semibold">
+Programs & Experiences
+</p>
+
+<h1 class="text-7xl lg:text-8xl leading-[0.95] font-bold mb-8">
+
+Premium
+Transformation
+Programs
+
+</h1>
+
+<p class="text-xl text-white/70 leading-relaxed max-w-3xl mx-auto">
+
+Explore transformational workshops, healing journeys, executive leadership mentoring, and emotional intelligence programs.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- PROGRAMS -->
+<!-- ===================================== -->
+
+<section class="py-32">
+
+<div class="max-w-7xl mx-auto px-6">
+
+<!-- TABS -->
+
+<div class="flex gap-5 mb-16 flex-wrap">
+
+<button
+id="upcomingTab"
+onclick="showPrograms('upcoming')"
+class="tab-btn active px-10 py-5 uppercase tracking-[3px] text-sm font-semibold border border-[#D4A017]"
+>
+Upcoming Programs
+</button>
+
+<button
+id="pastTab"
+onclick="showPrograms('past')"
+class="tab-btn px-10 py-5 uppercase tracking-[3px] text-sm font-semibold border border-[#D4A017]/20"
+>
+Past Programs
+</button>
+
+</div>
+
+<!-- UPCOMING -->
+
+<div id="upcomingPrograms" class="space-y-14">
+
+<!-- CARD 1 -->
+
+<div class="arch-card arch-border overflow-hidden">
+
+<div class="grid lg:grid-cols-3">
+
+<div>
+
+<img
+src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop"
+class="w-full h-full min-h-[420px] object-cover"
+/>
+
+</div>
+
+<div class="lg:col-span-2 p-12">
+
+<div class="flex flex-wrap items-center justify-between gap-5 mb-8">
+
+<div class="bg-red-500/10 border border-red-500/20 text-red-500 px-5 py-3 uppercase tracking-wide text-xs">
+🔥 Tickets Selling Fast
+</div>
+
+<button class="border border-[#D4A017]/20 px-5 py-3 uppercase tracking-wide text-xs">
+❤️ Recommend
+</button>
+
+</div>
+
+<h2 class="text-6xl leading-[1] font-bold mb-6">
+Break The LOOP Challenge
+</h2>
+
+<p class="text-[#666] text-lg leading-relaxed mb-10">
+A transformational challenge to overcome overthinking, emotional overwhelm, fear, self-doubt, and confidence struggles.
+</p>
+
+<div class="border border-[#D4A017]/15 p-8 mb-10 flex items-center justify-between flex-wrap gap-6">
+
+<div>
+
+<p class="uppercase tracking-[3px] text-xs text-[#777] mb-3">
+Recommended By
+</p>
+
+<h3 class="text-5xl font-bold gold">
+1,248 People
+</h3>
+
+</div>
+
+<div class="flex items-center avatar-stack">
+
+<img src="https://randomuser.me/api/portraits/women/21.jpg"
+class="w-14 h-14 rounded-full object-cover">
+
+<img src="https://randomuser.me/api/portraits/men/32.jpg"
+class="w-14 h-14 rounded-full object-cover">
+
+<img src="https://randomuser.me/api/portraits/women/55.jpg"
+class="w-14 h-14 rounded-full object-cover">
+
+</div>
+
+</div>
+
+<div class="grid md:grid-cols-2 gap-6 mb-10">
+
+<div class="border border-[#D4A017]/15 p-6">
+<p class="uppercase tracking-[3px] text-xs text-[#777] mb-3">Program Date</p>
+<h3 class="text-2xl font-bold">25 May 2026</h3>
+</div>
+
+<div class="border border-[#D4A017]/15 p-6">
+<p class="uppercase tracking-[3px] text-xs text-[#777] mb-3">Mode</p>
+<h3 class="text-2xl font-bold">Online Workshop</h3>
+</div>
+
+<div class="border border-[#D4A017]/15 p-6">
+<p class="uppercase tracking-[3px] text-xs text-[#777] mb-3">Original Price</p>
+<h3 class="text-2xl text-[#999] line-through">₹1999</h3>
+</div>
+
+<div class="border border-[#D4A017]/15 p-6">
+<p class="uppercase tracking-[3px] text-xs text-[#777] mb-3">Offer Price</p>
+<h3 class="text-4xl font-bold gold">₹499</h3>
+</div>
+
+</div>
+
+<div class="flex gap-5 flex-wrap">
+
+<button
+onclick="openRegisterPanel('Break The LOOP Challenge')"
+class="btn px-8 py-4 uppercase tracking-wide text-sm font-semibold"
+>
+Book Now
+</button>
+
+<a
+href="program-detail.html"
+class="border border-[#D4A017]/20 px-8 py-4 uppercase tracking-wide text-sm font-semibold"
+>
+View Details
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CARD 2 -->
+
+<div class="arch-card arch-border overflow-hidden">
+
+<div class="grid lg:grid-cols-3">
+
+<div>
+
+<img
+src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=1200&auto=format&fit=crop"
+class="w-full h-full min-h-[420px] object-cover"
+/>
+
+</div>
+
+<div class="lg:col-span-2 p-12">
+
+<div class="flex flex-wrap items-center justify-between gap-5 mb-8">
+
+<div class="bg-red-500/10 border border-red-500/20 text-red-500 px-5 py-3 uppercase tracking-wide text-xs">
+⚡ Limited Seats Available
+</div>
+
+<button class="border border-[#D4A017]/20 px-5 py-3 uppercase tracking-wide text-xs">
+❤️ Recommend
+</button>
+
+</div>
+
+<h2 class="text-6xl leading-[1] font-bold mb-6">
+Executive Confidence Mastery
+</h2>
+
+<p class="text-[#666] text-lg leading-relaxed mb-10">
+Build leadership confidence, emotional resilience, executive communication, and emotional intelligence mastery.
+</p>
+
+<div class="grid md:grid-cols-2 gap-6 mb-10">
+
+<div class="border border-[#D4A017]/15 p-6">
+<p class="uppercase tracking-[3px] text-xs text-[#777] mb-3">Program Date</p>
+<h3 class="text-2xl font-bold">14 June 2026</h3>
+</div>
+
+<div class="border border-[#D4A017]/15 p-6">
+<p class="uppercase tracking-[3px] text-xs text-[#777] mb-3">Venue</p>
+<h3 class="text-2xl font-bold">Kochi, Kerala</h3>
+</div>
+
+<div class="border border-[#D4A017]/15 p-6">
+<p class="uppercase tracking-[3px] text-xs text-[#777] mb-3">Original Price</p>
+<h3 class="text-2xl text-[#999] line-through">₹5999</h3>
+</div>
+
+<div class="border border-[#D4A017]/15 p-6">
+<p class="uppercase tracking-[3px] text-xs text-[#777] mb-3">Offer Price</p>
+<h3 class="text-4xl font-bold gold">₹2999</h3>
+</div>
+
+</div>
+
+<div class="flex gap-5 flex-wrap">
+
+<button
+onclick="openRegisterPanel('Executive Confidence Mastery')"
+class="btn px-8 py-4 uppercase tracking-wide text-sm font-semibold"
+>
+Book Now
+</button>
+
+<a
+href="program-detail.html"
+class="border border-[#D4A017]/20 px-8 py-4 uppercase tracking-wide text-sm font-semibold"
+>
+View Details
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- PAST PROGRAMS -->
+
+<div id="pastPrograms" class="space-y-14 hidden">
+
+<div class="arch-card arch-border overflow-hidden">
+
+<div class="grid lg:grid-cols-3">
+
+<div>
+
+<img
+src="https://images.unsplash.com/photo-1515169067868-5387ec356754?q=80&w=1200&auto=format&fit=crop"
+class="w-full h-full min-h-[420px] object-cover"
+/>
+
+</div>
+
+<div class="lg:col-span-2 p-12">
+
+<div class="flex flex-wrap items-center justify-between gap-5 mb-8">
+
+<div class="bg-green-500/10 border border-green-500/20 text-green-500 px-5 py-3 uppercase tracking-wide text-xs">
+✔ Successfully Completed
+</div>
+
+<div class="bg-[#111] text-white px-5 py-3 uppercase tracking-wide text-xs">
+⭐ 186 Reviews
+</div>
+
+</div>
+
+<h2 class="text-6xl leading-[1] font-bold mb-6">
+Emotional Healing Retreat
+</h2>
+
+<p class="text-[#666] text-lg leading-relaxed mb-10">
+A transformational emotional healing retreat focused on clarity, peace, emotional resilience, and confidence rebuilding.
+</p>
+
+<div class="border border-[#D4A017]/15 p-8 mb-10">
+
+<p class="uppercase tracking-[3px] text-xs text-[#777] mb-3">
+Recommended By
+</p>
+
+<h3 class="text-5xl font-bold gold mb-6">
+2,864 People
+</h3>
+
+<div class="flex items-center avatar-stack">
+
+<img src="https://randomuser.me/api/portraits/women/71.jpg"
+class="w-14 h-14 rounded-full object-cover">
+
+<img src="https://randomuser.me/api/portraits/men/44.jpg"
+class="w-14 h-14 rounded-full object-cover">
+
+<img src="https://randomuser.me/api/portraits/women/63.jpg"
+class="w-14 h-14 rounded-full object-cover">
+
+</div>
+
+</div>
+
+<div class="grid md:grid-cols-2 gap-6">
+
+<div class="border border-[#D4A017]/15 p-6">
+<p class="uppercase tracking-[3px] text-xs text-[#777] mb-3">Program Completed</p>
+<h3 class="text-2xl font-bold">February 2026</h3>
+</div>
+
+<div class="border border-[#D4A017]/15 p-6">
+<p class="uppercase tracking-[3px] text-xs text-[#777] mb-3">Participants</p>
+<h3 class="text-4xl font-bold gold">486+</h3>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- CTA -->
+<!-- ===================================== -->
+
+<section class="py-32 bg-[#111] text-white text-center">
+
+<div class="max-w-5xl mx-auto px-6">
+
+<p class="gold uppercase tracking-[5px] text-sm mb-5 font-semibold">
+Private Mentorship
+</p>
+
+<h2 class="text-7xl leading-[1] font-bold mb-8">
+
+Your Next Level
+Transformation
+Starts Here
+
+</h2>
+
+<p class="text-white/70 text-xl leading-relaxed mb-12 max-w-3xl mx-auto">
+
+Step into confidence, emotional mastery, executive leadership, and transformational clarity.
+
+</p>
+
+<button
+onclick="openCallPanel()"
+class="btn px-10 py-5 uppercase tracking-wide text-sm font-semibold"
+>
+Book A Call
+</button>
+
+</div>
+
+</section>
+
+<!-- ===================================== -->
+<!-- FOOTER -->
+<!-- ===================================== -->
+
+<footer class="bg-[#1A1A1A] text-white py-20 border-t border-white/10">
+
+<div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-4 gap-14">
+
+<div>
+
+<h2 class="text-5xl font-bold mb-5">
+MyPresento
+</h2>
+
+<p class="text-white/60 leading-relaxed">
+Premium transformational coaching websites for leaders, mentors, and executive coaches.
+</p>
+
+</div>
+
+<div>
+
+<h3 class="uppercase tracking-wide text-sm gold mb-5">
+Quick Links
+</h3>
+
+<ul class="space-y-3 text-white/60">
+<li>Home</li>
+<li>About</li>
+<li>Programs</li>
+<li>Testimonials</li>
+</ul>
+
+</div>
+
+<div>
+
+<h3 class="uppercase tracking-wide text-sm gold mb-5">
+Contact
+</h3>
+
+<ul class="space-y-3 text-white/60">
+<li>hello@coach.com</li>
+<li>+91 9876543210</li>
+<li>Kochi, Kerala</li>
+</ul>
+
+</div>
+
+<div>
+
+<h3 class="uppercase tracking-wide text-sm gold mb-5">
+Follow
+</h3>
+
+<ul class="space-y-3 text-white/60">
+<li>Instagram</li>
+<li>LinkedIn</li>
+<li>YouTube</li>
+</ul>
+
+</div>
+
+</div>
+
+<div class="border-t border-white/10 mt-14 pt-8 text-center text-white/40 text-sm">
+
+© 2026 MyPresento. All rights reserved.
+
+</div>
+
+</footer>
+
+<!-- ===================================== -->
+<!-- SCRIPT -->
+<!-- ===================================== -->
+
+<script>
+
+/* CALL PANEL */
+
+const callPanel=document.getElementById('callPanel');
+const callOverlay=document.getElementById('callOverlay');
+
+function openCallPanel(){
+
+callPanel.classList.add('active');
+callOverlay.classList.add('active');
+
+document.body.style.overflow='hidden';
+
+}
+
+function closeCallPanel(){
+
+callPanel.classList.remove('active');
+callOverlay.classList.remove('active');
+
+document.body.style.overflow='auto';
+
+}
+
+callOverlay.addEventListener('click',closeCallPanel);
+
+/* REGISTER PANEL */
+
+const registerPanel=document.getElementById('registerPanel');
+const registerOverlay=document.getElementById('registerOverlay');
+
+function openRegisterPanel(programName){
+
+document.getElementById('programNameField').value=programName;
+
+registerPanel.classList.add('active');
+registerOverlay.classList.add('active');
+
+document.body.style.overflow='hidden';
+
+}
+
+function closeRegisterPanel(){
+
+registerPanel.classList.remove('active');
+registerOverlay.classList.remove('active');
+
+document.body.style.overflow='auto';
+
+}
+
+registerOverlay.addEventListener('click',closeRegisterPanel);
+
+/* SUCCESS */
+
+const bookCallForm=document.getElementById('bookCallForm');
+const callSuccessMessage=document.getElementById('callSuccessMessage');
+
+bookCallForm.addEventListener('submit',function(e){
+
+e.preventDefault();
+
+callSuccessMessage.classList.remove('hidden');
+
+bookCallForm.reset();
+
+});
+
+const registrationForm=document.getElementById('registrationForm');
+const registrationSuccess=document.getElementById('registrationSuccess');
+
+registrationForm.addEventListener('submit',function(e){
+
+e.preventDefault();
+
+registrationSuccess.classList.remove('hidden');
+
+registrationForm.reset();
+
+});
+
+/* TABS */
+
+function showPrograms(type){
+
+const upcomingPrograms=document.getElementById('upcomingPrograms');
+const pastPrograms=document.getElementById('pastPrograms');
+
+const upcomingTab=document.getElementById('upcomingTab');
+const pastTab=document.getElementById('pastTab');
+
+if(type==='upcoming'){
+
+upcomingPrograms.classList.remove('hidden');
+pastPrograms.classList.add('hidden');
+
+upcomingTab.classList.add('active');
+pastTab.classList.remove('active');
+
+}
+
+else{
+
+pastPrograms.classList.remove('hidden');
+upcomingPrograms.classList.add('hidden');
+
+pastTab.classList.add('active');
+upcomingTab.classList.remove('active');
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>

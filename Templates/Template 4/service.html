@@ -1,0 +1,1027 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Services - MyPresento</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: #f7f3ea;
+        color: #2a1a15;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: "Playfair Display", serif;
+      }
+
+      :root {
+        --orange: #e76814;
+        --soft: #d8d4bc;
+        --darkred: #891a10;
+        --gold: #dc8236;
+        --red: #b8210f;
+        --brown: #714236;
+        --cream: #efe8d7;
+      }
+
+      /* ===================================== */
+      /* GRADIENTS */
+      /* ===================================== */
+
+      .primary-gradient {
+        background: linear-gradient(135deg, var(--orange) 0%, var(--red) 100%);
+      }
+
+      .secondary-gradient {
+        background: linear-gradient(135deg, var(--gold) 0%, var(--orange) 100%);
+      }
+
+      .primary-text {
+        background: linear-gradient(135deg, var(--orange) 0%, var(--red) 100%);
+
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      /* ===================================== */
+      /* BACKGROUNDS */
+      /* ===================================== */
+
+      .luxury-banner {
+        background: linear-gradient(
+          135deg,
+          rgba(231, 104, 20, 0.12),
+          rgba(137, 26, 16, 0.08)
+        );
+      }
+
+      .footer-bg {
+        background: linear-gradient(180deg, #2a1a15 0%, #1a120f 100%);
+      }
+
+      /* ===================================== */
+      /* GLOW */
+      /* ===================================== */
+
+      .premium-glow {
+        background: radial-gradient(
+          circle,
+          rgba(231, 104, 20, 0.18) 0%,
+          rgba(137, 26, 16, 0.1) 45%,
+          transparent 75%
+        );
+      }
+
+      /* ===================================== */
+      /* COMPONENTS */
+      /* ===================================== */
+
+      .glass-card {
+        background: rgba(255, 255, 255, 0.68);
+        backdrop-filter: blur(14px);
+
+        border: 1px solid rgba(137, 26, 16, 0.08);
+
+        box-shadow: 0 10px 40px rgba(113, 66, 54, 0.08);
+      }
+
+      .premium-border {
+        border: 1px solid rgba(137, 26, 16, 0.1);
+      }
+
+      .hover-glow {
+        transition: 0.4s ease;
+      }
+
+      .hover-glow:hover {
+        transform: translateY(-6px);
+
+        box-shadow: 0 25px 60px rgba(137, 26, 16, 0.12);
+      }
+
+      .premium-btn {
+        background: linear-gradient(135deg, var(--orange) 0%, var(--red) 100%);
+
+        color: white;
+
+        transition: 0.35s ease;
+
+        box-shadow: 0 15px 35px rgba(184, 33, 15, 0.18);
+      }
+
+      .premium-btn:hover {
+        transform: translateY(-4px);
+
+        box-shadow: 0 25px 50px rgba(184, 33, 15, 0.22);
+      }
+
+      /* ===================================== */
+      /* PANEL */
+      /* ===================================== */
+
+      .register-panel {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        max-width: 520px;
+        height: 100vh;
+        background: #f7f3ea;
+        z-index: 10001;
+        transition: all 0.4s ease;
+        overflow-y: auto;
+
+        box-shadow: -10px 0 40px rgba(0, 0, 0, 0.15);
+      }
+
+      .register-panel.active {
+        right: 0;
+      }
+
+      .register-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 10000;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+      }
+
+      .register-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      /* ===================================== */
+      /* BLUR */
+      /* ===================================== */
+
+      .blur-circle {
+        position: absolute;
+        border-radius: 999px;
+        filter: blur(120px);
+        opacity: 0.25;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ====================================== -->
+    <!-- OVERLAY -->
+    <!-- ====================================== -->
+
+    <section>
+      <div id="registerOverlay" class="register-overlay"></div>
+    </section>
+
+    <!-- ====================================== -->
+    <!-- PANEL -->
+    <!-- ====================================== -->
+
+    <section id="registerPanel" class="register-panel">
+      <div class="p-8">
+        <div class="flex items-center justify-between mb-10">
+          <div>
+            <h2 class="text-4xl font-bold mb-2 text-[#2A1A15]">
+              Book A Strategy Call
+            </h2>
+
+            <p class="text-[#714236]">
+              Let’s discuss your transformation goals.
+            </p>
+          </div>
+
+          <button
+            onclick="closeRegisterPanel()"
+            class="w-12 h-12 rounded-full bg-white text-[#891A10] text-2xl"
+          >
+            ✕
+          </button>
+        </div>
+
+        <form class="space-y-5">
+          <input
+            type="text"
+            placeholder="Full Name"
+            class="w-full bg-white border border-[#891A10]/10 px-5 py-4 outline-none rounded-2xl"
+          />
+
+          <input
+            type="email"
+            placeholder="Email Address"
+            class="w-full bg-white border border-[#891A10]/10 px-5 py-4 outline-none rounded-2xl"
+          />
+
+          <input
+            type="tel"
+            placeholder="WhatsApp Number"
+            class="w-full bg-white border border-[#891A10]/10 px-5 py-4 outline-none rounded-2xl"
+          />
+
+          <textarea
+            rows="5"
+            placeholder="Tell us about your goals..."
+            class="w-full bg-white border border-[#891A10]/10 px-5 py-4 outline-none resize-none rounded-2xl"
+          ></textarea>
+
+          <button
+            type="submit"
+            class="premium-btn w-full py-5 uppercase tracking-[3px] text-sm font-semibold rounded-full"
+          >
+            Apply Now
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ====================================== -->
+    <!-- HEADER -->
+    <!-- ====================================== -->
+
+    <header
+      class="fixed top-0 left-0 w-full bg-[#F7F3EA]/90 backdrop-blur-lg border-b border-[#891A10]/10 z-50"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between"
+      >
+        <h1 class="text-3xl font-bold primary-text">MyPresento</h1>
+
+        <nav
+          class="hidden lg:flex gap-8 uppercase tracking-wide text-sm text-[#714236]"
+        >
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html" class="text-[#B8210F] font-semibold"
+            >Services</a
+          >
+          <a href="programs.html">Programs</a>
+          <a href="testimonials.html">Testimonials</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+
+        <button
+          onclick="openRegisterPanel()"
+          class="premium-btn px-6 py-3 uppercase tracking-wide text-sm font-semibold rounded-full"
+        >
+          Book A Call
+        </button>
+      </div>
+    </header>
+
+    <!-- ====================================== -->
+    <!-- HERO -->
+    <!-- ====================================== -->
+
+    <section class="pt-44 pb-28 relative overflow-hidden">
+      <div
+        class="blur-circle w-[500px] h-[500px] bg-[#E76814] top-[-200px] left-[-200px]"
+      ></div>
+
+      <div
+        class="blur-circle w-[500px] h-[500px] bg-[#891A10] bottom-[-200px] right-[-200px]"
+      ></div>
+
+      <div class="max-w-6xl mx-auto px-6 text-center relative z-10">
+        <div
+          class="inline-flex items-center gap-3 glass-card premium-border px-5 py-3 mb-8 rounded-full"
+        >
+          <div class="w-2 h-2 rounded-full bg-[#B8210F]"></div>
+
+          <p
+            class="uppercase tracking-[4px] text-xs font-semibold text-[#891A10]"
+          >
+            Premium Coaching Services
+          </p>
+        </div>
+
+        <h1
+          class="text-6xl lg:text-8xl leading-[0.95] font-bold mb-8 text-[#2A1A15]"
+        >
+          Transformation
+          <span class="primary-text"> Services </span>
+        </h1>
+
+        <p
+          class="text-xl text-[#714236] leading-relaxed max-w-3xl mx-auto mb-12"
+        >
+          Helping professionals, leaders, entrepreneurs, and individuals unlock
+          emotional intelligence, confidence, clarity, and transformational
+          growth.
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-5">
+          <button
+            onclick="openRegisterPanel()"
+            class="premium-btn px-8 py-5 uppercase tracking-wide text-sm font-semibold rounded-full"
+          >
+            Book A Call
+          </button>
+
+          <a
+            href="#services"
+            class="glass-card px-8 py-5 uppercase tracking-wide text-sm font-semibold rounded-full hover:border-[#891A10] transition"
+          >
+            Explore Services
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================== -->
+    <!-- SERVICES SECTION -->
+    <!-- ====================================== -->
+
+    <section id="services" class="pb-32 relative overflow-hidden">
+      <div
+        class="blur-circle w-[500px] h-[500px] bg-[#DC8236] top-[100px] left-[-220px]"
+      ></div>
+
+      <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <!-- TOP -->
+
+        <section class="text-center max-w-4xl mx-auto mb-24">
+          <div
+            class="inline-flex items-center gap-3 glass-card premium-border px-5 py-3 mb-8 rounded-full"
+          >
+            <div class="w-2 h-2 rounded-full bg-[#B8210F]"></div>
+
+            <p
+              class="uppercase tracking-[4px] text-xs font-semibold text-[#891A10]"
+            >
+              Transformation Services
+            </p>
+          </div>
+
+          <h2
+            class="text-5xl lg:text-7xl leading-[1] font-bold mb-8 text-[#2A1A15]"
+          >
+            Services That Create
+            <span class="primary-text"> Real Transformation </span>
+          </h2>
+
+          <p class="text-[#714236] text-xl leading-relaxed">
+            Powerful coaching experiences designed for emotional healing,
+            leadership growth, confidence building, clarity, and transformation.
+          </p>
+        </section>
+
+        <!-- GRID -->
+
+        <section class="grid lg:grid-cols-2 gap-8">
+          <!-- CARD -->
+
+          <div class="glass-card premium-border p-10 rounded-[40px] hover-glow">
+            <div class="flex items-start justify-between gap-8 mb-10">
+              <div>
+                <div
+                  class="w-20 h-20 rounded-full primary-gradient flex items-center justify-center text-4xl text-white mb-8"
+                >
+                  🧠
+                </div>
+
+                <h3 class="text-4xl font-bold mb-5 text-[#2A1A15]">
+                  Confidence Coaching
+                </h3>
+              </div>
+
+              <span
+                class="text-[#891A10] uppercase tracking-[3px] text-xs font-semibold"
+              >
+                1:1 Coaching
+              </span>
+            </div>
+
+            <p class="text-[#714236] text-lg leading-relaxed mb-8">
+              Break free from self-doubt, fear, overthinking, emotional blocks,
+              and limiting beliefs to build deep inner confidence and clarity.
+            </p>
+
+            <div class="grid sm:grid-cols-2 gap-4 mb-10">
+              <div class="glass-card px-5 py-4 rounded-2xl">
+                Self-confidence building
+              </div>
+
+              <div class="glass-card px-5 py-4 rounded-2xl">
+                Emotional resilience
+              </div>
+
+              <div class="glass-card px-5 py-4 rounded-2xl">
+                Fear & overthinking support
+              </div>
+
+              <div class="glass-card px-5 py-4 rounded-2xl">
+                Clarity & direction
+              </div>
+            </div>
+
+            <button
+              onclick="openRegisterPanel()"
+              class="premium-btn px-8 py-4 uppercase tracking-[3px] text-sm font-semibold rounded-full"
+            >
+              Get Started
+            </button>
+          </div>
+
+          <!-- CARD -->
+
+          <div class="glass-card premium-border p-10 rounded-[40px] hover-glow">
+            <div class="flex items-start justify-between gap-8 mb-10">
+              <div>
+                <div
+                  class="w-20 h-20 rounded-full secondary-gradient flex items-center justify-center text-4xl text-white mb-8"
+                >
+                  👑
+                </div>
+
+                <h3 class="text-4xl font-bold mb-5 text-[#2A1A15]">
+                  Leadership Mentorship
+                </h3>
+              </div>
+
+              <span
+                class="text-[#DC8236] uppercase tracking-[3px] text-xs font-semibold"
+              >
+                Executive Program
+              </span>
+            </div>
+
+            <p class="text-[#714236] text-lg leading-relaxed mb-8">
+              Executive mentoring for professionals, leaders, managers, and
+              entrepreneurs stepping into higher influence and authority.
+            </p>
+
+            <div class="grid sm:grid-cols-2 gap-4 mb-10">
+              <div class="glass-card px-5 py-4 rounded-2xl">
+                Leadership presence
+              </div>
+
+              <div class="glass-card px-5 py-4 rounded-2xl">
+                Emotional intelligence
+              </div>
+
+              <div class="glass-card px-5 py-4 rounded-2xl">
+                Executive confidence
+              </div>
+
+              <div class="glass-card px-5 py-4 rounded-2xl">
+                Communication mastery
+              </div>
+            </div>
+
+            <button
+              onclick="openRegisterPanel()"
+              class="premium-btn px-8 py-4 uppercase tracking-[3px] text-sm font-semibold rounded-full"
+            >
+              Get Started
+            </button>
+          </div>
+
+          <!-- CARD -->
+
+          <div class="glass-card premium-border p-10 rounded-[40px] hover-glow">
+            <div class="flex items-start justify-between gap-8 mb-10">
+              <div>
+                <div
+                  class="w-20 h-20 rounded-full primary-gradient flex items-center justify-center text-4xl text-white mb-8"
+                >
+                  💖
+                </div>
+
+                <h3 class="text-4xl font-bold mb-5 text-[#2A1A15]">
+                  Emotional Healing
+                </h3>
+              </div>
+
+              <span
+                class="text-[#891A10] uppercase tracking-[3px] text-xs font-semibold"
+              >
+                Healing Sessions
+              </span>
+            </div>
+
+            <p class="text-[#714236] text-lg leading-relaxed mb-8">
+              Release emotional overwhelm, anxiety, stress, emotional pain, and
+              negative patterns through guided healing sessions.
+            </p>
+
+            <div class="grid sm:grid-cols-2 gap-4 mb-10">
+              <div class="glass-card px-5 py-4 rounded-2xl">
+                EFT & healing methods
+              </div>
+
+              <div class="glass-card px-5 py-4 rounded-2xl">
+                Emotional release
+              </div>
+
+              <div class="glass-card px-5 py-4 rounded-2xl">
+                Inner peace restoration
+              </div>
+
+              <div class="glass-card px-5 py-4 rounded-2xl">Mindset reset</div>
+            </div>
+
+            <button
+              onclick="openRegisterPanel()"
+              class="premium-btn px-8 py-4 uppercase tracking-[3px] text-sm font-semibold rounded-full"
+            >
+              Get Started
+            </button>
+          </div>
+
+          <!-- CARD -->
+
+          <div class="glass-card premium-border p-10 rounded-[40px] hover-glow">
+            <div class="flex items-start justify-between gap-8 mb-10">
+              <div>
+                <div
+                  class="w-20 h-20 rounded-full secondary-gradient flex items-center justify-center text-4xl text-white mb-8"
+                >
+                  🚀
+                </div>
+
+                <h3 class="text-4xl font-bold mb-5 text-[#2A1A15]">
+                  Career Clarity Coaching
+                </h3>
+              </div>
+
+              <span
+                class="text-[#DC8236] uppercase tracking-[3px] text-xs font-semibold"
+              >
+                Career Growth
+              </span>
+            </div>
+
+            <p class="text-[#714236] text-lg leading-relaxed mb-8">
+              Gain confidence and clarity about your career direction, business
+              goals, purpose, and next growth phase.
+            </p>
+
+            <div class="grid sm:grid-cols-2 gap-4 mb-10">
+              <div class="glass-card px-5 py-4 rounded-2xl">
+                Career direction clarity
+              </div>
+
+              <div class="glass-card px-5 py-4 rounded-2xl">
+                Purpose alignment
+              </div>
+
+              <div class="glass-card px-5 py-4 rounded-2xl">
+                Decision-making support
+              </div>
+
+              <div class="glass-card px-5 py-4 rounded-2xl">
+                Transition confidence
+              </div>
+            </div>
+
+            <button
+              onclick="openRegisterPanel()"
+              class="premium-btn px-8 py-4 uppercase tracking-[3px] text-sm font-semibold rounded-full"
+            >
+              Get Started
+            </button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ====================================== -->
+    <!-- CTA SECTION -->
+    <!-- ====================================== -->
+
+    <section class="pb-32 relative overflow-hidden">
+      <div
+        class="blur-circle w-[600px] h-[600px] bg-[#891A10] bottom-[-250px] right-[-180px]"
+      ></div>
+
+      <div class="max-w-6xl mx-auto px-6 relative z-10">
+        <div
+          class="luxury-banner glass-card rounded-[50px] p-20 text-center relative overflow-hidden"
+        >
+          <div
+            class="absolute top-[-100px] right-[-100px] w-[300px] h-[300px] premium-glow rounded-full blur-[100px]"
+          ></div>
+
+          <div class="relative z-10">
+            <p
+              class="uppercase tracking-[5px] text-sm mb-5 font-semibold text-[#891A10]"
+            >
+              READY FOR CHANGE?
+            </p>
+
+            <h2
+              class="text-6xl lg:text-7xl leading-[1] font-bold mb-8 text-[#2A1A15]"
+            >
+              Your Next Level Starts Today
+            </h2>
+
+            <p
+              class="text-xl text-[#714236] leading-relaxed max-w-3xl mx-auto mb-12"
+            >
+              Take the first step toward confidence, emotional freedom,
+              leadership growth, and transformational clarity.
+            </p>
+
+            <button
+              onclick="openRegisterPanel()"
+              class="premium-btn px-10 py-5 uppercase tracking-wide text-sm font-semibold rounded-full"
+            >
+              Book A Strategy Call
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<!-- ====================================== -->
+<!-- FOOTER SECTION -->
+<!-- ====================================== -->
+
+<section class="footer-bg border-t border-[#891A10]/10 py-24 relative overflow-hidden text-white">
+
+<!-- BLURS -->
+
+<div class="blur-circle w-[500px] h-[500px] bg-[#891A10] top-[-220px] right-[-120px] opacity-20"></div>
+
+<div class="blur-circle w-[450px] h-[450px] bg-[#E76814] bottom-[-220px] left-[-120px] opacity-20"></div>
+
+<div class="max-w-7xl mx-auto px-6 relative z-10">
+
+<!-- GRID -->
+
+<section class="grid md:grid-cols-2 lg:grid-cols-4 gap-14 pb-16 border-b border-white/10">
+
+<!-- BRAND -->
+
+<div>
+
+<h2 class="text-5xl font-bold primary-text mb-6">
+MyPresento
+</h2>
+
+<p class="text-white/70 leading-relaxed mb-8 text-lg">
+
+Premium transformational coaching experiences designed for emotional healing, leadership growth, confidence mastery, and deep personal transformation.
+
+</p>
+
+<!-- SOCIALS -->
+
+<div class="flex items-center gap-4">
+
+<a
+href="#"
+class="w-12 h-12 rounded-full bg-white/10 hover:bg-[#E76814] transition duration-300 flex items-center justify-center text-lg"
+>
+f
+</a>
+
+<a
+href="#"
+class="w-12 h-12 rounded-full bg-white/10 hover:bg-[#E76814] transition duration-300 flex items-center justify-center text-lg"
+>
+in
+</a>
+
+<a
+href="#"
+class="w-12 h-12 rounded-full bg-white/10 hover:bg-[#E76814] transition duration-300 flex items-center justify-center text-lg"
+>
+ig
+</a>
+
+<a
+href="#"
+class="w-12 h-12 rounded-full bg-white/10 hover:bg-[#E76814] transition duration-300 flex items-center justify-center text-lg"
+>
+yt
+</a>
+
+</div>
+
+</div>
+
+<!-- LINKS -->
+
+<div>
+
+<h3 class="uppercase tracking-[3px] text-sm text-[#DC8236] mb-6">
+Quick Links
+</h3>
+
+<ul class="space-y-4 text-white/70 text-lg">
+
+<li>
+<a href="index.html" class="hover:text-white transition">
+Home
+</a>
+</li>
+
+<li>
+<a href="about.html" class="hover:text-white transition">
+About
+</a>
+</li>
+
+<li>
+<a href="services.html" class="hover:text-white transition">
+Services
+</a>
+</li>
+
+<li>
+<a href="programs.html" class="hover:text-white transition">
+Programs
+</a>
+</li>
+
+<li>
+<a href="testimonials.html" class="hover:text-white transition">
+Testimonials
+</a>
+</li>
+
+<li>
+<a href="contact.html" class="hover:text-white transition">
+Contact
+</a>
+</li>
+
+</ul>
+
+</div>
+
+<!-- PROGRAMS -->
+
+<div>
+
+<h3 class="uppercase tracking-[3px] text-sm text-[#DC8236] mb-6">
+Programs
+</h3>
+
+<ul class="space-y-4 text-white/70 text-lg">
+
+<li class="hover:text-white transition duration-300 cursor-pointer">
+Break The LOOP Challenge
+</li>
+
+<li class="hover:text-white transition duration-300 cursor-pointer">
+Leadership Ascension
+</li>
+
+<li class="hover:text-white transition duration-300 cursor-pointer">
+Confidence Coaching
+</li>
+
+<li class="hover:text-white transition duration-300 cursor-pointer">
+Emotional Healing Sessions
+</li>
+
+<li class="hover:text-white transition duration-300 cursor-pointer">
+Career Clarity Coaching
+</li>
+
+</ul>
+
+</div>
+
+<!-- CONTACT -->
+
+<div>
+
+<h3 class="uppercase tracking-[3px] text-sm text-[#DC8236] mb-6">
+Contact
+</h3>
+
+<div class="space-y-5 text-white/70 text-lg">
+
+<div class="flex items-start gap-4">
+
+<span class="text-[#DC8236] text-xl">
+📧
+</span>
+
+<div>
+
+<p class="text-white">
+hello@mypresento.com
+</p>
+
+<p class="text-white/50 text-sm">
+Email Support
+</p>
+
+</div>
+
+</div>
+
+<div class="flex items-start gap-4">
+
+<span class="text-[#DC8236] text-xl">
+📞
+</span>
+
+<div>
+
+<p class="text-white">
++91 9876543210
+</p>
+
+<p class="text-white/50 text-sm">
+WhatsApp Support
+</p>
+
+</div>
+
+</div>
+
+<div class="flex items-start gap-4">
+
+<span class="text-[#DC8236] text-xl">
+📍
+</span>
+
+<div>
+
+<p class="text-white">
+Kochi, Kerala, India
+</p>
+
+<p class="text-white/50 text-sm">
+Offline & Online Programs
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- BUTTON -->
+
+<button
+onclick="openRegisterPanel()"
+class="secondary-gradient text-white px-8 py-4 rounded-full font-semibold mt-8 hover:scale-105 transition duration-300"
+>
+Book A Session
+</button>
+
+</div>
+
+</section>
+
+<!-- NEWSLETTER -->
+
+<section class="py-12 border-b border-white/10">
+
+<div class="flex flex-col lg:flex-row items-center justify-between gap-10">
+
+<div class="max-w-2xl">
+
+<p class="uppercase tracking-[0.3em] text-[#DC8236] text-sm font-semibold mb-4">
+Stay Connected
+</p>
+
+<h3 class="text-4xl font-bold mb-4">
+Get Updates About Upcoming Programs
+</h3>
+
+<p class="text-white/60 leading-relaxed">
+
+Join our community and receive transformational insights, leadership updates, and emotional healing content directly in your inbox.
+
+</p>
+
+</div>
+
+<!-- FORM -->
+
+<form class="flex flex-col sm:flex-row gap-4 w-full lg:w-auto">
+
+<input
+type="email"
+placeholder="Enter your email"
+class="bg-white/10 border border-white/10 rounded-full px-6 py-4 outline-none text-white placeholder:text-white/40 min-w-[300px]"
+/>
+
+<button
+type="submit"
+class="premium-btn px-8 py-4 rounded-full font-semibold whitespace-nowrap"
+>
+Subscribe
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+<!-- BOTTOM -->
+
+<section class="pt-10 flex flex-col lg:flex-row items-center justify-between gap-5 text-white/40 text-sm">
+
+<p>
+© 2026 MyPresento. All rights reserved.
+</p>
+
+<div class="flex flex-wrap items-center justify-center gap-8">
+
+<a href="#" class="hover:text-white transition duration-300">
+Privacy Policy
+</a>
+
+<a href="#" class="hover:text-white transition duration-300">
+Terms & Conditions
+</a>
+
+<a href="#" class="hover:text-white transition duration-300">
+Refund Policy
+</a>
+
+<a href="#" class="hover:text-white transition duration-300">
+Cookie Policy
+</a>
+
+</div>
+
+</section>
+
+</div>
+
+</section>
+
+<!-- ====================================== -->
+<!-- JAVASCRIPT -->
+<!-- ====================================== -->
+
+<section>
+
+<script>
+
+const panel =
+document.getElementById('registerPanel');
+
+const overlay =
+document.getElementById('registerOverlay');
+
+function openRegisterPanel(){
+
+panel.classList.add('active');
+
+overlay.classList.add('active');
+
+document.body.style.overflow='hidden';
+
+}
+
+function closeRegisterPanel(){
+
+panel.classList.remove('active');
+
+overlay.classList.remove('active');
+
+document.body.style.overflow='auto';
+
+}
+
+overlay.addEventListener(
+'click',
+closeRegisterPanel
+);
+
+</script>
+
+</section>
+
+</body>
+
+</html>
+
+
+  </body>
+</html>

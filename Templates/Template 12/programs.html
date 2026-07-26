@@ -1,0 +1,705 @@
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Programs - Template 12</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background: #f7fbff;
+        color: #0f172a;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: "Outfit", sans-serif;
+      }
+
+      .primary-gradient {
+        background: linear-gradient(135deg, #2563eb 0%, #10b981 100%);
+      }
+
+      .primary-text {
+        background: linear-gradient(135deg, #2563eb 0%, #10b981 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .glass-card {
+        background: rgba(255, 255, 255, 0.78);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(37, 99, 235, 0.08);
+      }
+
+      .premium-btn {
+        background: linear-gradient(135deg, #2563eb 0%, #10b981 100%);
+        transition: 0.3s ease;
+      }
+
+      .premium-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 15px 40px rgba(37, 99, 235, 0.22);
+      }
+
+      .hover-card {
+        transition: 0.4s ease;
+      }
+
+      .hover-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 60px rgba(37, 99, 235, 0.12);
+      }
+
+      .tab-btn.active {
+        background: linear-gradient(135deg, #2563eb 0%, #10b981 100%);
+        color: white;
+      }
+
+      .avatar-stack img {
+        margin-left: -12px;
+        border: 3px solid white;
+      }
+
+      .avatar-stack img:first-child {
+        margin-left: 0;
+      }
+
+      /* PANEL */
+
+      .register-panel {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        max-width: 520px;
+        height: 100vh;
+        overflow-y: auto;
+        z-index: 10001;
+        transition: 0.4s ease;
+        background: linear-gradient(180deg, #081225 0%, #07101f 100%);
+        box-shadow: -10px 0 40px rgba(0, 0, 0, 0.35);
+      }
+
+      .register-panel.active {
+        right: 0;
+      }
+
+      .register-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        z-index: 10000;
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.3s ease;
+      }
+
+      .register-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- OVERLAY -->
+
+    <div id="registerOverlay" class="register-overlay"></div>
+
+    <!-- ====================================== -->
+    <!-- REGISTER PANEL -->
+    <!-- ====================================== -->
+
+    <div id="registerPanel" class="register-panel">
+      <div class="p-8">
+        <!-- TOP -->
+
+        <div class="flex items-start justify-between mb-10">
+          <div>
+            <h2 class="text-5xl font-bold text-white mb-2 leading-none">
+              Register Program
+            </h2>
+
+            <p class="text-slate-400 text-lg">
+              Complete your registration to reserve your seat.
+            </p>
+          </div>
+
+          <button
+            onclick="closeRegisterPanel()"
+            class="w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 transition text-white text-2xl flex items-center justify-center"
+          >
+            ×
+          </button>
+        </div>
+
+        <!-- FORM -->
+
+        <form id="registrationForm" class="space-y-5">
+          <!-- NAME -->
+
+          <input
+            type="text"
+            placeholder="Full Name"
+            class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-5 text-white placeholder:text-slate-500 outline-none focus:border-yellow-400"
+            required
+          />
+
+          <!-- EMAIL -->
+
+          <input
+            type="email"
+            placeholder="Email Address"
+            class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-5 text-white placeholder:text-slate-500 outline-none focus:border-yellow-400"
+            required
+          />
+
+          <!-- PHONE -->
+
+          <input
+            type="tel"
+            placeholder="WhatsApp Number"
+            class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-5 text-white placeholder:text-slate-500 outline-none focus:border-yellow-400"
+            required
+          />
+
+          <!-- LOCATION -->
+
+          <input
+            type="text"
+            placeholder="Location"
+            class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-5 text-white placeholder:text-slate-500 outline-none focus:border-yellow-400"
+          />
+
+          <!-- COUNTRY -->
+
+          <input
+            type="text"
+            placeholder="Country"
+            class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-5 text-white placeholder:text-slate-500 outline-none focus:border-yellow-400"
+          />
+
+          <!-- PROGRAM -->
+
+          <input
+            id="programNameField"
+            type="text"
+            readonly
+            value="Break The LOOP Challenge"
+            class="w-full bg-yellow-400/10 border border-yellow-400/30 rounded-2xl px-5 py-5 text-yellow-400 font-semibold outline-none"
+          />
+
+          <!-- WORK -->
+
+          <input
+            type="text"
+            placeholder="What do you do?"
+            class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-5 text-white placeholder:text-slate-500 outline-none focus:border-yellow-400"
+          />
+
+          <!-- PAYMENT -->
+
+          <div class="bg-white/5 border border-white/10 rounded-3xl p-6">
+            <p class="text-yellow-400 font-bold text-lg mb-5">
+              Complete Payment
+            </p>
+
+            <a
+              href="#"
+              class="inline-flex items-center justify-center bg-yellow-400 hover:bg-yellow-300 transition text-black font-bold px-7 py-4 rounded-full"
+            >
+              Pay Now
+            </a>
+          </div>
+
+          <!-- FILE -->
+
+          <div class="relative">
+            <input
+              type="file"
+              class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-5 text-slate-400 outline-none"
+            />
+          </div>
+
+          <!-- PAYMENT MODE -->
+
+          <select
+            class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-5 text-white outline-none focus:border-yellow-400"
+          >
+            <option class="text-black">Google Pay</option>
+            <option class="text-black">PhonePe</option>
+            <option class="text-black">Paytm</option>
+            <option class="text-black">Bank Transfer</option>
+          </select>
+
+          <!-- BUTTON -->
+
+          <button
+            type="submit"
+            class="w-full bg-yellow-400 hover:bg-yellow-300 transition text-black font-bold py-5 rounded-2xl text-lg"
+          >
+            Register Now
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- HEADER -->
+
+    <header
+      class="fixed top-0 left-0 w-full z-50 bg-white/80 backdrop-blur-xl border-b border-slate-100"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between"
+      >
+        <h1 class="text-3xl font-bold primary-text">MyPresento</h1>
+
+        <button
+          onclick="openRegisterPanel('Private Mentorship')"
+          class="premium-btn text-white px-6 py-3 rounded-full font-semibold"
+        >
+          Book A Call
+        </button>
+      </div>
+    </header>
+
+    <!-- HERO -->
+
+    <section class="pt-40 pb-24 text-center">
+      <div class="max-w-5xl mx-auto px-6">
+        <p
+          class="uppercase tracking-[0.3em] text-blue-600 text-sm mb-5 font-semibold"
+        >
+          Programs & Workshops
+        </p>
+
+        <h1 class="text-6xl font-bold mb-8 text-slate-900">
+          Premium
+          <span class="primary-text"> Transformational </span>
+          Experiences
+        </h1>
+
+        <p class="text-xl text-slate-500 leading-relaxed max-w-3xl mx-auto">
+          Explore transformational workshops, healing journeys, leadership
+          programs, and confidence-building experiences.
+        </p>
+      </div>
+    </section>
+
+    <!-- PROGRAMS -->
+
+    <section class="pb-24">
+      <div class="max-w-7xl mx-auto px-6">
+        <!-- TABS -->
+
+        <div class="flex gap-5 mb-16">
+          <button
+            id="upcomingTab"
+            onclick="showPrograms('upcoming')"
+            class="tab-btn active px-8 py-4 rounded-2xl font-semibold"
+          >
+            Upcoming Programs
+          </button>
+
+          <button
+            id="pastTab"
+            onclick="showPrograms('past')"
+            class="tab-btn glass-card px-8 py-4 rounded-2xl font-semibold"
+          >
+            Past Programs
+          </button>
+        </div>
+
+        <!-- ====================================== -->
+        <!-- UPCOMING PROGRAMS -->
+        <!-- ====================================== -->
+
+        <div id="upcomingPrograms" class="space-y-10">
+          <!-- PROGRAM 1 -->
+
+          <div
+            class="glass-card rounded-[40px] overflow-hidden relative hover-card"
+          >
+            <!-- RECOMMEND BUTTON -->
+            <button
+              class="absolute top-6 right-6 bg-pink-50 border border-pink-100 text-pink-600 px-5 py-3 rounded-2xl font-semibold z-10"
+            >
+              ❤️ Recommend
+            </button>
+
+            <div class="grid lg:grid-cols-3">
+              <!-- IMAGE -->
+
+              <div>
+                <img
+                  src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop"
+                  class="w-full h-full object-cover min-h-[420px]"
+                />
+              </div>
+
+              <!-- CONTENT -->
+
+              <div class="lg:col-span-2 p-10">
+                <!-- BADGE -->
+
+                <div
+                  class="inline-flex items-center bg-red-50 border border-red-100 text-red-600 px-5 py-2 rounded-full text-sm font-semibold mb-6"
+                >
+                  🔥 Tickets Are Selling Fast
+                </div>
+
+                <!-- TITLE -->
+
+                <h2 class="text-4xl font-bold mb-4 text-slate-900">
+                  Break The LOOP Challenge
+                </h2>
+
+                <!-- DESCRIPTION -->
+
+                <p class="text-slate-500 text-lg leading-relaxed mb-8">
+                  A transformational challenge to overcome emotional loops,
+                  overthinking, self-doubt, emotional overwhelm, and confidence
+                  struggles.
+                </p>
+
+                <!-- REVIEW + RECOMMEND -->
+
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                  <!-- RECOMMENDED -->
+
+                  <div class="glass-card rounded-3xl p-6">
+                    <p class="text-sm text-slate-500 mb-1">Recommended By</p>
+
+                    <h3 class="font-bold primary-text text-3xl mb-5">
+                      1,248 People
+                    </h3>
+
+                    <div class="flex items-center avatar-stack">
+                      <img
+                        src="https://randomuser.me/api/portraits/women/21.jpg"
+                        class="w-12 h-12 rounded-full object-cover"
+                      />
+
+                      <img
+                        src="https://randomuser.me/api/portraits/men/32.jpg"
+                        class="w-12 h-12 rounded-full object-cover"
+                      />
+
+                      <img
+                        src="https://randomuser.me/api/portraits/women/55.jpg"
+                        class="w-12 h-12 rounded-full object-cover"
+                      />
+                    </div>
+                  </div>
+
+                  <!-- REVIEWS -->
+
+                  <div class="glass-card rounded-3xl p-6">
+                    <p class="text-sm text-slate-500 mb-1">Reviews</p>
+
+                    <h3 class="font-bold text-3xl text-emerald-600 mb-4">
+                      ⭐ 4.9 / 5
+                    </h3>
+
+                    <p class="text-slate-500">
+                      Based on 864+ participant reviews
+                    </p>
+                  </div>
+                </div>
+
+                <!-- DETAILS -->
+
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                  <div class="glass-card rounded-2xl p-5">
+                    <p class="text-sm text-slate-500 mb-1">Program Date</p>
+
+                    <h3 class="font-semibold text-lg text-slate-900">
+                      25 May 2026
+                    </h3>
+                  </div>
+
+                  <div class="glass-card rounded-2xl p-5">
+                    <p class="text-sm text-slate-500 mb-1">Mode</p>
+
+                    <h3 class="font-semibold text-lg text-slate-900">
+                      Online Workshop
+                    </h3>
+                  </div>
+
+                  <div class="glass-card rounded-2xl p-5">
+                    <p class="text-sm text-slate-500 mb-1">Ticket Price</p>
+
+                    <h3
+                      class="font-semibold text-lg text-slate-400 line-through"
+                    >
+                      ₹1999
+                    </h3>
+                  </div>
+
+                  <div class="glass-card rounded-2xl p-5">
+                    <p class="text-sm text-slate-500 mb-1">Offer Price</p>
+
+                    <h3 class="font-bold text-3xl primary-text">₹499</h3>
+                  </div>
+                </div>
+
+                <!-- FEATURES -->
+
+                <div class="grid md:grid-cols-2 gap-4 mb-10">
+                  <div class="glass-card rounded-2xl px-5 py-4">
+                    ✅ Daily Live Sessions
+                  </div>
+
+                  <div class="glass-card rounded-2xl px-5 py-4">
+                    ✅ WhatsApp Support Group
+                  </div>
+
+                  <div class="glass-card rounded-2xl px-5 py-4">
+                    ✅ Workbook & Journal
+                  </div>
+
+                  <div class="glass-card rounded-2xl px-5 py-4">
+                    ✅ Session Recordings
+                  </div>
+                </div>
+
+                <!-- BUTTONS -->
+
+                <div class="flex flex-wrap gap-4">
+                  <button
+                    onclick="openRegisterPanel('Break The LOOP Challenge')"
+                    class="premium-btn text-white px-8 py-4 rounded-2xl font-bold"
+                  >
+                    Book Now
+                  </button>
+
+                  <a
+                    href="program-detail.html"
+                    class="border border-slate-200 px-8 py-4 rounded-2xl font-semibold hover:border-blue-500 transition"
+                  >
+                    View Details
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ====================================== -->
+        <!-- PAST PROGRAMS -->
+        <!-- ====================================== -->
+
+        <div id="pastPrograms" class="space-y-10 hidden">
+          <!-- PROGRAM -->
+
+          <div
+            class="glass-card rounded-[40px] overflow-hidden relative hover-card"
+          >
+            <!-- REVIEW -->
+            <button
+              class="absolute top-6 right-6 bg-green-50 border border-green-100 text-green-600 px-5 py-3 rounded-2xl font-semibold z-10"
+            >
+              ⭐ 324 Reviews
+            </button>
+
+            <div class="grid lg:grid-cols-3">
+              <!-- IMAGE -->
+
+              <div>
+                <img
+                  src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop"
+                  class="w-full h-full object-cover min-h-[420px]"
+                />
+              </div>
+
+              <!-- CONTENT -->
+
+              <div class="lg:col-span-2 p-10">
+                <!-- BADGE -->
+
+                <div
+                  class="inline-flex items-center bg-green-50 border border-green-100 text-green-600 px-5 py-2 rounded-full text-sm font-semibold mb-6"
+                >
+                  ✔ Successfully Completed
+                </div>
+
+                <!-- TITLE -->
+
+                <h2 class="text-4xl font-bold mb-4 text-slate-900">
+                  Leadership Ascension Summit
+                </h2>
+
+                <!-- DESCRIPTION -->
+
+                <p class="text-slate-500 text-lg leading-relaxed mb-8">
+                  A transformational leadership summit helping professionals
+                  build executive confidence, emotional mastery, communication,
+                  and leadership presence.
+                </p>
+
+                <!-- REVIEW SECTION -->
+
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                  <!-- PARTICIPANTS -->
+
+                  <div class="glass-card rounded-3xl p-6">
+                    <p class="text-sm text-slate-500 mb-1">Participants</p>
+
+                    <h3 class="font-bold primary-text text-3xl mb-5">720+</h3>
+
+                    <div class="flex items-center avatar-stack">
+                      <img
+                        src="https://randomuser.me/api/portraits/men/18.jpg"
+                        class="w-12 h-12 rounded-full object-cover"
+                      />
+
+                      <img
+                        src="https://randomuser.me/api/portraits/women/36.jpg"
+                        class="w-12 h-12 rounded-full object-cover"
+                      />
+
+                      <img
+                        src="https://randomuser.me/api/portraits/men/55.jpg"
+                        class="w-12 h-12 rounded-full object-cover"
+                      />
+                    </div>
+                  </div>
+
+                  <!-- REVIEWS -->
+
+                  <div class="glass-card rounded-3xl p-6">
+                    <p class="text-sm text-slate-500 mb-1">Average Rating</p>
+
+                    <h3 class="font-bold text-3xl text-emerald-600 mb-4">
+                      ⭐ 4.8 / 5
+                    </h3>
+
+                    <p class="text-slate-500">Based on 324 verified reviews</p>
+                  </div>
+                </div>
+
+                <!-- DETAILS -->
+
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                  <div class="glass-card rounded-2xl p-5">
+                    <p class="text-sm text-slate-500 mb-1">Program Completed</p>
+
+                    <h3 class="font-semibold text-lg text-slate-900">
+                      December 2025
+                    </h3>
+                  </div>
+
+                  <div class="glass-card rounded-2xl p-5">
+                    <p class="text-sm text-slate-500 mb-1">Program Type</p>
+
+                    <h3 class="font-semibold text-lg text-slate-900">
+                      Leadership Workshop
+                    </h3>
+                  </div>
+                </div>
+
+                <!-- FEATURES -->
+
+                <div class="grid md:grid-cols-2 gap-4">
+                  <div class="glass-card rounded-2xl px-5 py-4">
+                    ✅ Executive Leadership Training
+                  </div>
+
+                  <div class="glass-card rounded-2xl px-5 py-4">
+                    ✅ Emotional Intelligence Systems
+                  </div>
+
+                  <div class="glass-card rounded-2xl px-5 py-4">
+                    ✅ Communication Mastery
+                  </div>
+
+                  <div class="glass-card rounded-2xl px-5 py-4">
+                    ✅ Confidence Building Frameworks
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer class="border-t border-slate-100 py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-6 text-center">
+        <h2 class="text-4xl font-bold primary-text mb-5">MyPresento</h2>
+
+        <p class="text-slate-500 max-w-2xl mx-auto leading-relaxed">
+          Premium transformational coaching websites for executive coaches,
+          mentors, leadership trainers, and transformational experts.
+        </p>
+      </div>
+    </footer>
+
+    <!-- SCRIPT -->
+
+    <script>
+      const registerPanel = document.getElementById("registerPanel");
+      const registerOverlay = document.getElementById("registerOverlay");
+
+      function openRegisterPanel(programName) {
+        document.getElementById("programNameField").value = programName;
+
+        registerPanel.classList.add("active");
+        registerOverlay.classList.add("active");
+
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeRegisterPanel() {
+        registerPanel.classList.remove("active");
+        registerOverlay.classList.remove("active");
+
+        document.body.style.overflow = "auto";
+      }
+
+      registerOverlay.addEventListener("click", closeRegisterPanel);
+
+      function showPrograms(type) {
+        const upcomingPrograms = document.getElementById("upcomingPrograms");
+        const pastPrograms = document.getElementById("pastPrograms");
+
+        const upcomingTab = document.getElementById("upcomingTab");
+        const pastTab = document.getElementById("pastTab");
+
+        if (type === "upcoming") {
+          upcomingPrograms.classList.remove("hidden");
+          pastPrograms.classList.add("hidden");
+
+          upcomingTab.classList.add("active");
+          pastTab.classList.remove("active");
+        } else {
+          pastPrograms.classList.remove("hidden");
+          upcomingPrograms.classList.add("hidden");
+
+          pastTab.classList.add("active");
+          upcomingTab.classList.remove("active");
+        }
+      }
+    </script>
+  </body>
+</html>
+```

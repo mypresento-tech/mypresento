@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyPresento | Professional Websites for Coaches & Experts</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        scroll-behavior: smooth;
+      }
+
+      .hero-bg {
+        background:
+          radial-gradient(circle at top left, #2563eb22, transparent 40%),
+          radial-gradient(circle at bottom right, #14b8a622, transparent 40%),
+          #ffffff;
+      }
+
+      .glass {
+        backdrop-filter: blur(20px);
+        background: rgba(255, 255, 255, 0.75);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+      }
+
+      .feature-card {
+        transition: 0.35s;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.08);
+      }
+
+      .gradient-text {
+        background: linear-gradient(90deg, #2563eb, #14b8a6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+    </style>
+  </head>
+  <body class="text-gray-800">
+    <!-- NAVBAR -->
+
+    <nav
+      class="fixed top-0 w-full bg-white/80 backdrop-blur-lg border-b border-gray-100 z-50"
+    >
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="flex justify-between items-center h-20">
+          <div>
+            <h2 class="text-2xl font-extrabold text-blue-600">MyPresento</h2>
+          </div>
+
+          <div class="hidden md:flex items-center gap-10">
+            <a href="#" class="hover:text-blue-600">Home</a>
+
+            <a href="#features" class="hover:text-blue-600">Features</a>
+
+            <a href="#templates" class="hover:text-blue-600">Templates</a>
+
+            <a href="#pricing" class="hover:text-blue-600">Pricing</a>
+
+            <a href="#contact" class="hover:text-blue-600">Contact</a>
+          </div>
+
+          <a
+            href="#templates"
+            class="hidden md:block bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-full font-semibold transition"
+          >
+            Explore Templates
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+
+    <section class="hero-bg pt-40 pb-24">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+          <div>
+            <span
+              class="bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm font-semibold"
+            >
+              Professional Websites Made Simple
+            </span>
+
+            <h1 class="text-6xl font-extrabold mt-8 leading-tight">
+              Transform Your
+
+              <span class="gradient-text"> Expertise </span>
+
+              Into A Powerful Online Presence
+            </h1>
+
+            <p class="text-xl text-gray-600 mt-8 leading-9">
+              Build a beautiful, mobile-friendly website designed specifically
+              for Coaches, Trainers, Consultants, Therapists, Speakers and
+              Experts. No coding. No design headaches. Just choose a template
+              and launch your professional brand.
+            </p>
+
+            <div class="flex flex-wrap gap-5 mt-10">
+              <a
+                href="#templates"
+                class="bg-blue-600 text-white px-8 py-4 rounded-full font-semibold hover:bg-blue-700 transition"
+              >
+                Explore Templates
+              </a>
+
+              <a
+                href="mailto:appmypresento@gmail.com"
+                class="border border-gray-300 px-8 py-4 rounded-full hover:bg-gray-100 transition"
+              >
+                Contact Us
+              </a>
+            </div>
+
+            <div class="grid grid-cols-3 gap-6 mt-16">
+              <div>
+                <h2 class="text-4xl font-bold text-blue-600">15+</h2>
+
+                <p class="text-gray-600 mt-2">Premium Templates</p>
+              </div>
+
+              <div>
+                <h2 class="text-4xl font-bold text-blue-600">7 Days</h2>
+
+                <p class="text-gray-600 mt-2">Delivery</p>
+              </div>
+
+              <div>
+                <h2 class="text-4xl font-bold text-blue-600">100%</h2>
+
+                <p class="text-gray-600 mt-2">Responsive</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="glass rounded-3xl p-10 shadow-2xl">
+              <img
+                src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=900&q=80"
+                class="rounded-2xl"
+              />
+
+              <div class="mt-8">
+                <h3 class="text-2xl font-bold">Premium Website Templates</h3>
+
+                <p class="text-gray-600 mt-3">
+                  Professionally designed websites crafted for modern coaches,
+                  consultants and service professionals.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY -->
+
+    <section class="py-24">
+      <div class="max-w-6xl mx-auto px-6 text-center">
+        <span class="text-blue-600 font-semibold uppercase tracking-widest">
+          Why MyPresento
+        </span>
+
+        <h2 class="text-5xl font-bold mt-6">
+          Your Website. Your Brand. Your Identity.
+        </h2>
+
+        <p class="text-gray-600 max-w-3xl mx-auto mt-8 text-lg leading-8">
+          Your website is often the first impression people have of your
+          business. MyPresento helps professionals create an online presence
+          that builds trust, attracts clients and showcases expertise
+          beautifully.
+        </p>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+
+    <section id="features" class="pb-28">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div class="feature-card p-8 rounded-3xl border">
+            <div class="text-5xl">🎨</div>
+
+            <h3 class="text-2xl font-bold mt-6">Premium Templates</h3>
+
+            <p class="text-gray-600 mt-4">
+              Beautifully designed templates built specifically for coaches,
+              consultants, trainers and experts.
+            </p>
+          </div>
+
+          <div class="feature-card p-8 rounded-3xl border">
+            <div class="text-5xl">📱</div>
+
+            <h3 class="text-2xl font-bold mt-6">Mobile Responsive</h3>
+
+            <p class="text-gray-600 mt-4">
+              Every website looks perfect across desktops, tablets and
+              smartphones.
+            </p>
+          </div>
+
+          <div class="feature-card p-8 rounded-3xl border">
+            <div class="text-5xl">⚡</div>
+
+            <h3 class="text-2xl font-bold mt-6">Fast Delivery</h3>
+
+            <p class="text-gray-600 mt-4">
+              Launch your professional website quickly with our streamlined
+              process.
+            </p>
+          </div>
+
+          <div class="feature-card p-8 rounded-3xl border">
+            <div class="text-5xl">🔍</div>
+
+            <h3 class="text-2xl font-bold mt-6">SEO Ready</h3>
+
+            <p class="text-gray-600 mt-4">
+              Optimized structure to help improve search visibility.
+            </p>
+          </div>
+
+          <div class="feature-card p-8 rounded-3xl border">
+            <div class="text-5xl">🛠️</div>
+
+            <h3 class="text-2xl font-bold mt-6">Easy Customization</h3>
+
+            <p class="text-gray-600 mt-4">
+              Personalize colors, content, branding and services effortlessly.
+            </p>
+          </div>
+
+          <div class="feature-card p-8 rounded-3xl border">
+            <div class="text-5xl">💰</div>
+
+            <h3 class="text-2xl font-bold mt-6">Affordable Pricing</h3>
+
+            <p class="text-gray-600 mt-4">
+              Professional websites without expensive agency costs.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- HOW IT WORKS -->
+
+    <section class="bg-slate-50 py-24">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center">
+          <span class="text-blue-600 font-semibold uppercase tracking-widest">
+            How It Works
+          </span>
+
+          <h2 class="text-5xl font-bold mt-5">
+            Launch Your Website in
+            <span class="gradient-text">4 Simple Steps</span>
+          </h2>
+
+          <p class="text-gray-600 mt-6 max-w-2xl mx-auto text-lg">
+            Building your professional website has never been easier. Choose a
+            design, send your content and we'll do the rest.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-4 md:grid-cols-2 gap-8 mt-20">
+          <div
+            class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition"
+          >
+            <div
+              class="w-14 h-14 rounded-full bg-blue-600 text-white flex items-center justify-center text-2xl font-bold"
+            >
+              1
+            </div>
+
+            <h3 class="text-2xl font-bold mt-8">Choose a Template</h3>
+
+            <p class="text-gray-600 mt-4 leading-7">
+              Browse our premium template collection and choose the design that
+              matches your personal brand.
+            </p>
+          </div>
+
+          <div
+            class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition"
+          >
+            <div
+              class="w-14 h-14 rounded-full bg-blue-600 text-white flex items-center justify-center text-2xl font-bold"
+            >
+              2
+            </div>
+
+            <h3 class="text-2xl font-bold mt-8">Share Your Content</h3>
+
+            <p class="text-gray-600 mt-4 leading-7">
+              Send your logo, photos, services and business information.
+            </p>
+          </div>
+
+          <div
+            class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition"
+          >
+            <div
+              class="w-14 h-14 rounded-full bg-blue-600 text-white flex items-center justify-center text-2xl font-bold"
+            >
+              3
+            </div>
+
+            <h3 class="text-2xl font-bold mt-8">We Build</h3>
+
+            <p class="text-gray-600 mt-4 leading-7">
+              Our team customizes your selected template into a beautiful
+              professional website.
+            </p>
+          </div>
+
+          <div
+            class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition"
+          >
+            <div
+              class="w-14 h-14 rounded-full bg-blue-600 text-white flex items-center justify-center text-2xl font-bold"
+            >
+              4
+            </div>
+
+            <h3 class="text-2xl font-bold mt-8">Go Live</h3>
+
+            <p class="text-gray-600 mt-4 leading-7">
+              Your website is published and ready to impress your clients.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEMPLATE GALLERY -->
+
+    <section id="templates" class="py-24">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center">
+          <span class="text-blue-600 font-semibold uppercase tracking-widest">
+            Premium Templates
+          </span>
+
+          <h2 class="text-5xl font-bold mt-5">Explore Our Website Templates</h2>
+
+          <p class="text-gray-600 text-lg mt-6 max-w-3xl mx-auto">
+            Choose from professionally designed templates built for coaches,
+            trainers, consultants, therapists and experts.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10 mt-20">
+          <!-- TEMPLATE CARD -->
+
+          <div
+            class="rounded-3xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-2xl transition duration-300 bg-white"
+          >
+            <img
+              src="https://placehold.co/700x450/e5e7eb/64748b?text=Template+01"
+              class="w-full"
+            />
+
+            <div class="p-8">
+              <span
+                class="text-sm bg-blue-100 text-blue-700 px-3 py-1 rounded-full"
+              >
+                Coach
+              </span>
+
+              <h3 class="text-2xl font-bold mt-5">Premium Coach Website</h3>
+
+              <p class="text-gray-600 mt-4">
+                Elegant landing page perfect for life coaches and mentors.
+              </p>
+
+              <button
+                class="mt-8 w-full bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-xl font-semibold"
+              >
+                Live Preview
+              </button>
+            </div>
+          </div>
+
+          <!-- Duplicate this card for all templates -->
+
+          <div
+            class="rounded-3xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-2xl transition duration-300 bg-white"
+          >
+            <img
+              src="https://placehold.co/700x450/e5e7eb/64748b?text=Template+02"
+              class="w-full"
+            />
+
+            <div class="p-8">
+              <span
+                class="text-sm bg-green-100 text-green-700 px-3 py-1 rounded-full"
+              >
+                Consultant
+              </span>
+
+              <h3 class="text-2xl font-bold mt-5">Business Consultant</h3>
+
+              <p class="text-gray-600 mt-4">
+                Modern corporate style website for professionals.
+              </p>
+
+              <button
+                class="mt-8 w-full bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-xl font-semibold"
+              >
+                Live Preview
+              </button>
+            </div>
+          </div>
+
+          <div
+            class="rounded-3xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-2xl transition duration-300 bg-white"
+          >
+            <img
+              src="https://placehold.co/700x450/e5e7eb/64748b?text=Template+03"
+              class="w-full"
+            />
+
+            <div class="p-8">
+              <span
+                class="text-sm bg-purple-100 text-purple-700 px-3 py-1 rounded-full"
+              >
+                Therapist
+              </span>
+
+              <h3 class="text-2xl font-bold mt-5">Therapy Website</h3>
+
+              <p class="text-gray-600 mt-4">
+                Calm, modern and professional design for therapists.
+              </p>
+
+              <button
+                class="mt-8 w-full bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-xl font-semibold"
+              >
+                Live Preview
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-16">
+          <button
+            class="px-10 py-4 rounded-full bg-slate-900 text-white hover:bg-black transition font-semibold"
+          >
+            View All 15 Templates
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+
+    <section id="pricing" class="bg-slate-900 text-white py-24">
+      <div class="max-w-6xl mx-auto px-6 text-center">
+        <span class="uppercase tracking-widest text-blue-300 font-semibold">
+          Pricing
+        </span>
+
+        <h2 class="text-5xl font-bold mt-5">Professional Website</h2>
+
+        <p class="text-gray-300 text-lg mt-6">
+          Everything you need to establish a strong online presence.
+        </p>
+
+        <div
+          class="max-w-lg mx-auto bg-white text-gray-800 rounded-3xl mt-16 p-10 shadow-2xl"
+        >
+          <h3 class="text-3xl font-bold">Starter Package</h3>
+
+          <div class="text-6xl font-extrabold text-blue-600 mt-8">₹4,999</div>
+
+          <ul class="text-left mt-10 space-y-4 text-lg">
+            <li>✔ Premium Website Template</li>
+            <li>✔ Mobile Responsive Design</li>
+            <li>✔ Up to 5 Pages</li>
+            <li>✔ Contact Form</li>
+            <li>✔ Social Media Integration</li>
+            <li>✔ Basic SEO Setup</li>
+            <li>✔ 7-Day Delivery</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+
+    <section class="py-24">
+      <div class="max-w-5xl mx-auto px-6">
+        <div
+          class="rounded-[40px] bg-gradient-to-r from-blue-600 to-cyan-500 text-white text-center p-16"
+        >
+          <h2 class="text-5xl font-bold">
+            Ready to Build Your Professional Website?
+          </h2>
+
+          <p class="mt-8 text-xl opacity-90 max-w-3xl mx-auto">
+            Explore our premium templates and take the first step towards
+            building a powerful online presence.
+          </p>
+
+          <a
+            href="#templates"
+            class="inline-block mt-10 bg-white text-blue-600 px-10 py-4 rounded-full font-bold hover:scale-105 transition"
+          >
+            Explore Templates
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer id="contact" class="bg-slate-950 text-gray-400 py-16">
+      <div class="max-w-7xl mx-auto px-6 text-center">
+        <h2 class="text-3xl font-bold text-white">MyPresento</h2>
+
+        <p class="max-w-2xl mx-auto mt-6 leading-8">
+          Professional Websites for Coaches, Trainers, Consultants, Therapists
+          and Experts.
+        </p>
+
+        <p class="mt-8">📧 appmypresento@gmail.com</p>
+
+        <div class="border-t border-slate-800 mt-12 pt-8">
+          © 2026 MyPresento. All Rights Reserved.
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

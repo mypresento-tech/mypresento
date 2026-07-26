@@ -1,0 +1,770 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Contact - MyPresento</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      :root {
+        --accent: #f3e308;
+        --light: #b8bfc1;
+        --steel: #6c8494;
+        --navy: #2c4c5c;
+        --bg: #f8f9fa;
+        --text: #111827;
+      }
+
+      body {
+        font-family: "Manrope", sans-serif;
+        background: #f8f9fa;
+        color: #111827;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: "Space Grotesk", sans-serif;
+      }
+
+      .editorial-card {
+        background: white;
+        border: 1px solid rgba(44, 76, 92, 0.12);
+        box-shadow: 0 20px 60px rgba(44, 76, 92, 0.08);
+      }
+
+      .accent-btn {
+        background: #f3e308;
+        color: #111827;
+        font-weight: 700;
+        transition: 0.3s;
+      }
+
+      .accent-btn:hover {
+        transform: translateY(-4px);
+      }
+
+      .nordic-btn {
+        background: #2c4c5c;
+        color: white;
+        transition: 0.3s;
+      }
+
+      .nordic-btn:hover {
+        transform: translateY(-4px);
+      }
+
+      .section-label {
+        letter-spacing: 0.35em;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #2c4c5c;
+      }
+
+      .highlight {
+        background: #f3e308;
+        padding: 0 0.15em;
+      }
+
+      .editorial-grid {
+        background-image:
+          linear-gradient(rgba(44, 76, 92, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(44, 76, 92, 0.05) 1px, transparent 1px);
+        background-size: 80px 80px;
+      }
+
+      /* BOOK CALL PANEL */
+
+      .call-panel {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        max-width: 520px;
+        height: 100vh;
+        background: white;
+        z-index: 10001;
+        transition: 0.4s ease;
+        overflow-y: auto;
+        box-shadow: -10px 0 40px rgba(0, 0, 0, 0.15);
+      }
+
+      .call-panel.active {
+        right: 0;
+      }
+
+      .call-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.65);
+        z-index: 10000;
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.3s ease;
+      }
+
+      .call-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ===================================== -->
+
+    <!-- OVERLAY -->
+
+    <!-- ===================================== -->
+
+    <div id="callOverlay" class="call-overlay"></div>
+
+    <!-- ===================================== -->
+
+    <!-- BOOK CALL PANEL -->
+
+    <!-- ===================================== -->
+
+    <div id="callPanel" class="call-panel">
+      <div class="p-8">
+        <div class="flex items-center justify-between mb-10">
+          <div>
+            <h2 class="text-4xl font-bold mb-2">Book A Call</h2>
+
+            <p class="text-slate-500 text-lg">
+              Let's discuss your transformation journey.
+            </p>
+          </div>
+
+          <button
+            onclick="closeCallPanel()"
+            class="w-12 h-12 border border-slate-200 text-2xl"
+          >
+            ×
+          </button>
+        </div>
+
+        <form id="bookCallForm" class="space-y-5">
+          <input
+            type="text"
+            placeholder="Full Name"
+            class="w-full border border-slate-300 px-5 py-4 outline-none"
+            required
+          />
+
+          <input
+            type="email"
+            placeholder="Email Address"
+            class="w-full border border-slate-300 px-5 py-4 outline-none"
+            required
+          />
+
+          <input
+            type="tel"
+            placeholder="WhatsApp Number"
+            class="w-full border border-slate-300 px-5 py-4 outline-none"
+            required
+          />
+
+          <input
+            type="text"
+            placeholder="Location"
+            class="w-full border border-slate-300 px-5 py-4 outline-none"
+          />
+
+          <select class="w-full border border-slate-300 px-5 py-4 outline-none">
+            <option>India</option>
+            <option>United Arab Emirates</option>
+            <option>United States</option>
+            <option>Canada</option>
+          </select>
+
+          <textarea
+            rows="6"
+            placeholder="Write your query..."
+            class="w-full border border-slate-300 px-5 py-4 outline-none resize-none"
+          ></textarea>
+
+          <button type="submit" class="w-full accent-btn py-5 text-lg">
+            Book A Call
+          </button>
+        </form>
+
+        <div
+          id="callSuccessMessage"
+          class="hidden mt-6 bg-green-50 border border-green-200 text-green-700 p-6"
+        >
+          ✅ Your call booking request has been submitted successfully.
+
+          <br /><br />
+
+          Our team will contact you through your WhatsApp number and registered
+          email ID very soon.
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================== -->
+
+    <!-- HEADER -->
+
+    <!-- ===================================== -->
+
+    <header
+      class="fixed top-0 left-0 w-full bg-white/90 backdrop-blur-xl border-b border-slate-200 z-50"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between"
+      >
+        <h1 class="text-3xl font-bold text-[#2C4C5C]">MyPresento</h1>
+
+        <div class="flex items-center gap-8">
+          <nav class="hidden lg:flex items-center gap-8 text-sm text-slate-600">
+            <a href="index.html">Home</a> <a href="about.html">About</a>
+            <a href="programs.html">Programs</a>
+            <a href="testimonials.html">Testimonials</a>
+
+            <a href="contact.html" class="font-semibold text-[#2C4C5C]">
+              Contact
+            </a>
+          </nav>
+
+          <button onclick="openCallPanel()" class="accent-btn px-6 py-3">
+            Book A Call
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================================== -->
+
+    <!-- HERO -->
+
+    <!-- ===================================== -->
+
+    <section
+      class="pt-40 pb-24 editorial-grid border-b border-slate-200 overflow-hidden"
+    >
+      <div class="max-w-5xl mx-auto px-6 text-center">
+        <div
+          class="inline-flex items-center bg-[#F3E308]/20 border border-[#F3E308]/40 px-5 py-2 text-sm font-semibold mb-8"
+        >
+          💬 Let's Connect
+        </div>
+
+        <h1 class="text-5xl lg:text-7xl font-bold leading-tight mb-8">
+          Contact
+
+          <span class="highlight"> Us </span>
+        </h1>
+
+        <p class="text-xl text-slate-600 leading-relaxed max-w-3xl mx-auto">
+          Reach out for transformational coaching, workshops, emotional healing
+          journeys, and premium mentorship experiences.
+        </p>
+      </div>
+    </section>
+    <!-- ===================================== -->
+
+    <!-- CONTACT SECTION -->
+
+    <!-- ===================================== -->
+
+    <section class="py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-14">
+          <!-- ===================================== -->
+
+          <!-- LEFT -->
+
+          <!-- ===================================== -->
+
+          <div>
+            <div class="mb-10">
+              <p class="section-label mb-4">Get In Touch</p>
+
+              <h2 class="text-5xl font-bold mb-6 text-[#111827]">
+                Let's Start A Conversation
+              </h2>
+
+              <p class="text-slate-600 text-lg leading-relaxed">
+                Whether you're looking for workshops, leadership coaching,
+                emotional healing, or transformational guidance — we're here to
+                support your journey.
+              </p>
+            </div>
+
+            <!-- CONTACT CARDS -->
+
+            <div class="space-y-6">
+              <!-- PHONE -->
+
+              <section
+                class="editorial-card p-8 flex gap-5 items-start hover:shadow-xl transition"
+              >
+                <div
+                  class="w-16 h-16 bg-[#F3E308]/20 flex items-center justify-center text-3xl shrink-0"
+                >
+                  📞
+                </div>
+
+                <div>
+                  <h3 class="text-2xl font-bold mb-2 text-[#111827]">
+                    Phone Number
+                  </h3>
+
+                  <p class="text-slate-600 text-lg">+91 9876543210</p>
+                </div>
+              </section>
+
+              <!-- EMAIL -->
+
+              <section
+                class="editorial-card p-8 flex gap-5 items-start hover:shadow-xl transition"
+              >
+                <div
+                  class="w-16 h-16 bg-[#6C8494]/15 flex items-center justify-center text-3xl shrink-0"
+                >
+                  ✉️
+                </div>
+
+                <div>
+                  <h3 class="text-2xl font-bold mb-2 text-[#111827]">
+                    Email Address
+                  </h3>
+
+                  <p class="text-slate-600 text-lg">hello@coach.com</p>
+                </div>
+              </section>
+
+              <!-- LOCATION -->
+
+              <section
+                class="editorial-card p-8 flex gap-5 items-start hover:shadow-xl transition"
+              >
+                <div
+                  class="w-16 h-16 bg-green-100 flex items-center justify-center text-3xl shrink-0"
+                >
+                  📍
+                </div>
+
+                <div>
+                  <h3 class="text-2xl font-bold mb-2 text-[#111827]">
+                    Location
+                  </h3>
+
+                  <p class="text-slate-600 text-lg">Kochi, Kerala, India</p>
+                </div>
+              </section>
+
+              <!-- SOCIAL -->
+
+              <section
+                class="editorial-card p-8 flex gap-5 items-start hover:shadow-xl transition"
+              >
+                <div
+                  class="w-16 h-16 bg-purple-100 flex items-center justify-center text-3xl shrink-0"
+                >
+                  🌐
+                </div>
+
+                <div>
+                  <h3 class="text-2xl font-bold mb-2 text-[#111827]">
+                    Social Media
+                  </h3>
+
+                  <p class="text-slate-600 text-lg">Instagram: @coachname</p>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <!-- ===================================== -->
+
+          <!-- RIGHT -->
+
+          <!-- ===================================== -->
+
+          <div>
+            <section class="editorial-card p-10 lg:p-12">
+              <div class="mb-10">
+                <p class="section-label mb-4">Enquiry Form</p>
+
+                <h2 class="text-5xl font-bold mb-5 text-[#111827]">
+                  Send An Enquiry
+                </h2>
+
+                <p class="text-slate-600 text-lg">
+                  Fill the form below and our team will contact you soon.
+                </p>
+              </div>
+
+              <!-- FORM -->
+
+              <form id="enquiryForm" class="space-y-6">
+                <input
+                  type="text"
+                  placeholder="Full Name"
+                  class="w-full border border-slate-300 px-5 py-4 outline-none"
+                  required
+                />
+
+                <input
+                  type="email"
+                  placeholder="Email Address"
+                  class="w-full border border-slate-300 px-5 py-4 outline-none"
+                  required
+                />
+
+                <input
+                  type="tel"
+                  placeholder="WhatsApp Number"
+                  class="w-full border border-slate-300 px-5 py-4 outline-none"
+                  required
+                />
+
+                <select
+                  class="w-full border border-slate-300 px-5 py-4 outline-none"
+                >
+                  <option>General Enquiry</option>
+                  <option>Workshop Details</option>
+                  <option>Corporate Training</option>
+                  <option>1:1 Coaching</option>
+                </select>
+
+                <textarea
+                  rows="6"
+                  placeholder="Write your message here..."
+                  class="w-full border border-slate-300 px-5 py-4 outline-none resize-none"
+                ></textarea>
+
+                <button type="submit" class="w-full accent-btn py-5 text-lg">
+                  Send Enquiry
+                </button>
+              </form>
+
+              <!-- SUCCESS MESSAGE -->
+
+              <div
+                id="successMessage"
+                class="hidden mt-6 bg-green-50 border border-green-200 text-green-700 p-6"
+              >
+                ✅ Your enquiry has been submitted successfully.
+
+                <br /><br />
+
+                Our team will contact you through your WhatsApp number or
+                registered email ID very soon.
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ===================================== -->
+
+    <!-- MAP SECTION -->
+
+    <!-- ===================================== -->
+
+    <section class="pb-24 bg-white">
+      <div class="max-w-7xl mx-auto px-6">
+        <section class="editorial-card overflow-hidden">
+          <!-- TOP -->
+
+          <div class="p-10 lg:p-14 border-b border-slate-200">
+            <p class="section-label mb-4">Visit Us</p>
+
+            <h2 class="text-5xl font-bold text-[#111827] mb-5">
+              Visit Our Location
+            </h2>
+
+            <p class="text-slate-600 text-lg leading-relaxed max-w-3xl">
+              Meet us for workshops, transformational events, coaching sessions,
+              and leadership programs.
+            </p>
+          </div>
+
+          <!-- MAP -->
+
+          <div class="h-[500px] w-full">
+            <iframe
+              src="https://maps.google.com/maps?q=Kochi&t=&z=13&ie=UTF8&iwloc=&output=embed"
+              class="w-full h-full border-0 grayscale"
+              loading="lazy"
+            ></iframe>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ===================================== -->
+
+    <!-- CTA SECTION -->
+
+    <!-- ===================================== -->
+
+    <section class="pb-24 bg-white">
+      <div class="max-w-6xl mx-auto px-6">
+        <section
+          class="bg-[#2C4C5C] text-white p-16 lg:p-24 relative overflow-hidden"
+        >
+          <!-- DECORATION -->
+
+          <div
+            class="absolute top-0 right-0 w-80 h-80 bg-[#F3E308] opacity-10"
+          ></div>
+
+          <div
+            class="absolute bottom-0 left-0 w-64 h-64 bg-white opacity-5"
+          ></div>
+
+          <div class="relative z-10 text-center">
+            <p
+              class="uppercase tracking-[4px] text-sm text-[#F3E308] font-semibold mb-5"
+            >
+              READY TO CONNECT?
+            </p>
+
+            <h2 class="text-5xl lg:text-7xl font-bold leading-tight mb-8">
+              Ready To Begin Your
+
+              <span class="text-[#F3E308]"> Transformation Journey? </span>
+            </h2>
+
+            <p
+              class="text-xl text-white/80 leading-relaxed max-w-3xl mx-auto mb-10"
+            >
+              Book a premium consultation call and discover the right
+              transformational experience for your growth journey.
+            </p>
+
+            <button
+              onclick="openCallPanel()"
+              class="accent-btn px-10 py-5 text-lg"
+            >
+              Book A Call
+            </button>
+          </div>
+        </section>
+      </div>
+    </section>
+    <!-- ===================================== -->
+
+    <!-- FOOTER -->
+
+    <!-- ===================================== -->
+
+    <footer class="bg-[#111827] text-white overflow-hidden">
+      <div class="max-w-7xl mx-auto px-6 py-24">
+        <div class="grid lg:grid-cols-4 gap-14 pb-16 border-b border-white/10">
+          <!-- BRAND -->
+
+          <div>
+            <h2 class="text-5xl font-bold text-[#F3E308] mb-6">MyPresento</h2>
+
+            <p class="text-white/70 leading-relaxed text-lg mb-8">
+              Premium transformational coaching websites for executive coaches,
+              leadership mentors, trainers, and transformational experts.
+            </p>
+
+            <div class="flex items-center gap-4">
+              <a
+                href="#"
+                class="w-12 h-12 border border-white/10 flex items-center justify-center hover:bg-[#F3E308] hover:text-black transition"
+              >
+                f
+              </a>
+
+              <a
+                href="#"
+                class="w-12 h-12 border border-white/10 flex items-center justify-center hover:bg-[#F3E308] hover:text-black transition"
+              >
+                in
+              </a>
+
+              <a
+                href="#"
+                class="w-12 h-12 border border-white/10 flex items-center justify-center hover:bg-[#F3E308] hover:text-black transition"
+              >
+                ig
+              </a>
+
+              <a
+                href="#"
+                class="w-12 h-12 border border-white/10 flex items-center justify-center hover:bg-[#F3E308] hover:text-black transition"
+              >
+                yt
+              </a>
+            </div>
+          </div>
+
+          <!-- LINKS -->
+
+          <div>
+            <h3 class="text-2xl font-bold mb-6">Quick Links</h3>
+
+            <ul class="space-y-4 text-white/70">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="programs.html">Programs</a></li>
+              <li><a href="testimonials.html">Testimonials</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+
+          <!-- CONTACT -->
+
+          <div>
+            <h3 class="text-2xl font-bold mb-6">Contact</h3>
+
+            <div class="space-y-4 text-white/70">
+              <p>Email: hello@coach.com</p>
+              <p>Phone: +91 9876543210</p>
+              <p>Instagram: @coachname</p>
+            </div>
+          </div>
+
+          <!-- NEWSLETTER -->
+
+          <div>
+            <h3 class="text-2xl font-bold mb-6">Newsletter</h3>
+
+            <form class="space-y-4">
+              <input
+                type="email"
+                placeholder="Your Email Address"
+                class="w-full bg-white/10 border border-white/10 px-5 py-4 outline-none"
+              />
+
+              <button type="submit" class="accent-btn w-full py-4">
+                Subscribe
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- BOTTOM -->
+
+        <div
+          class="pt-10 flex flex-col lg:flex-row items-center justify-between gap-5 text-white/50"
+        >
+          <p>© 2026 MyPresento. All Rights Reserved.</p>
+
+          <div class="flex gap-6">
+            <a href="#"> Privacy Policy </a>
+
+            <a href="#"> Terms & Conditions </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ===================================== -->
+
+    <!-- BOOK CALL PANEL -->
+
+    <!-- ===================================== -->
+
+    <script>
+      const callPanel = document.getElementById("callPanel");
+
+      const callOverlay = document.getElementById("callOverlay");
+
+      function openCallPanel() {
+        callPanel.classList.add("active");
+
+        callOverlay.classList.add("active");
+
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeCallPanel() {
+        callPanel.classList.remove("active");
+
+        callOverlay.classList.remove("active");
+
+        document.body.style.overflow = "auto";
+      }
+
+      callOverlay.addEventListener("click", closeCallPanel);
+    </script>
+
+    <!-- ===================================== -->
+
+    <!-- BOOK CALL FORM -->
+
+    <!-- ===================================== -->
+
+    <script>
+      const bookCallForm = document.getElementById("bookCallForm");
+
+      const callSuccessMessage = document.getElementById("callSuccessMessage");
+
+      bookCallForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        callSuccessMessage.classList.remove("hidden");
+
+        bookCallForm.reset();
+      });
+    </script>
+
+    <!-- ===================================== -->
+
+    <!-- ENQUIRY FORM -->
+
+    <!-- ===================================== -->
+
+    <script>
+      const enquiryForm = document.getElementById("enquiryForm");
+
+      const successMessage = document.getElementById("successMessage");
+
+      enquiryForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        successMessage.classList.remove("hidden");
+
+        enquiryForm.reset();
+      });
+    </script>
+
+    <!-- ===================================== -->
+
+    <!-- HEADER SHADOW -->
+
+    <!-- ===================================== -->
+
+    <script>
+      const header = document.querySelector("header");
+
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 30) {
+          header.classList.add("shadow-xl");
+        } else {
+          header.classList.remove("shadow-xl");
+        }
+      });
+    </script>
+  </body>
+</html>

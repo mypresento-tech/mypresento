@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Program Detail — Crimson Authority</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: #ffffff;
+        font-family: "Inter", sans-serif;
+        color: #111111;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: "Space Grotesk", sans-serif;
+      }
+
+      .red {
+        color: #d72638;
+      }
+
+      .red-text {
+        background: linear-gradient(135deg, #d72638 0%, #ff5b6b 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .btn {
+        background: #d72638;
+        color: white;
+        transition: 0.3s ease;
+      }
+
+      .btn:hover {
+        background: #b51f2f;
+      }
+
+      .card {
+        background: white;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        transition: 0.4s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+      }
+
+      .dark-section {
+        background: #0e0e0e;
+        color: white;
+      }
+
+      .avatar-stack img {
+        margin-left: -12px;
+        border: 3px solid #111;
+      }
+
+      .avatar-stack img:first-child {
+        margin-left: 0;
+      }
+
+      .grid-lines {
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 80px 80px;
+      }
+
+      /* PANELS */
+
+      .panel {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        max-width: 520px;
+        height: 100vh;
+        background: #0e0e0e;
+        z-index: 10001;
+        transition: all 0.4s ease;
+        overflow-y: auto;
+        box-shadow: -10px 0 40px rgba(0, 0, 0, 0.4);
+      }
+
+      .panel.active {
+        right: 0;
+      }
+
+      .overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 10000;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+      }
+
+      .overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- OVERLAY -->
+
+    <div id="overlay" class="overlay"></div>
+
+    <!-- BOOK A CALL PANEL -->
+
+    <div id="callPanel" class="panel">
+      <div class="p-10 text-white">
+        <div class="flex items-center justify-between mb-12">
+          <div>
+            <h2 class="text-5xl font-bold mb-3">Book A Strategy Call</h2>
+
+            <p class="text-white/60 text-lg">
+              Let’s discuss your next level transformation.
+            </p>
+          </div>
+
+          <button
+            onclick="closeCallPanel()"
+            class="w-14 h-14 bg-white/10 rounded-full text-3xl"
+          >
+            ×
+          </button>
+        </div>
+
+        <form class="space-y-6">
+          <input
+            type="text"
+            placeholder="Full Name"
+            class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 outline-none text-white"
+          />
+
+          <input
+            type="email"
+            placeholder="Email Address"
+            class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 outline-none text-white"
+          />
+
+          <input
+            type="tel"
+            placeholder="WhatsApp Number"
+            class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 outline-none text-white"
+          />
+
+          <textarea
+            rows="6"
+            placeholder="Tell us about your transformation goals..."
+            class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 outline-none text-white resize-none"
+          ></textarea>
+
+          <button
+            type="submit"
+            class="btn px-10 py-5 rounded-2xl uppercase tracking-[3px] text-sm font-semibold w-full"
+          >
+            Apply Now
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- REGISTER PANEL -->
+
+    <div id="registerPanel" class="panel">
+      <div class="p-10 text-white">
+        <div class="flex items-center justify-between mb-12">
+          <div>
+            <h2 class="text-5xl font-bold mb-3">Program Registration</h2>
+
+            <p class="text-white/60 text-lg">Reserve your premium seat now.</p>
+          </div>
+
+          <button
+            onclick="closePanel()"
+            class="w-14 h-14 bg-white/10 rounded-full text-3xl"
+          >
+            ×
+          </button>
+        </div>
+
+        <form id="registrationForm" class="space-y-6">
+          <input
+            type="text"
+            placeholder="Full Name"
+            class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 outline-none text-white"
+          />
+
+          <input
+            type="email"
+            placeholder="Email Address"
+            class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 outline-none text-white"
+          />
+
+          <input
+            type="tel"
+            placeholder="WhatsApp Number"
+            class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 outline-none text-white"
+          />
+
+          <input
+            type="text"
+            placeholder="Location"
+            class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 outline-none text-white"
+          />
+
+          <input
+            type="text"
+            value="Break The LOOP Challenge"
+            readonly
+            class="w-full bg-red-500/10 border border-red-500/20 rounded-2xl px-5 py-4 text-red-400"
+          />
+
+          <select
+            class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 outline-none text-white"
+          >
+            <option class="bg-black">UPI</option>
+            <option class="bg-black">Razorpay</option>
+            <option class="bg-black">Bank Transfer</option>
+          </select>
+
+          <input
+            type="file"
+            class="w-full bg-white/5 border border-dashed border-white/10 rounded-2xl px-5 py-5 text-gray-400"
+          />
+
+          <button
+            type="submit"
+            class="btn w-full py-5 rounded-2xl uppercase tracking-[3px] text-sm font-semibold"
+          >
+            Register Now
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- HEADER -->
+
+    <header
+      class="fixed top-0 left-0 w-full bg-[#0E0E0E]/90 backdrop-blur-lg text-white z-50 border-b border-white/5"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between"
+      >
+        <h1 class="text-3xl font-bold red-text">MyPresento</h1>
+
+        <nav class="hidden lg:flex gap-8 uppercase tracking-wide text-sm">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="programs.html" class="red">Programs</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+
+        <button
+          onclick="openCallPanel()"
+          class="btn px-6 py-3 rounded-full uppercase tracking-wide text-sm font-semibold"
+        >
+          Book A Call
+        </button>
+      </div>
+    </header>
+
+    <!-- HERO -->
+
+    <section class="relative pt-44 pb-32 dark-section overflow-hidden">
+      <div class="absolute inset-0 grid-lines opacity-20"></div>
+
+      <img
+        src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1600&auto=format&fit=crop"
+        class="absolute inset-0 w-full h-full object-cover opacity-20"
+      />
+
+      <div
+        class="absolute top-0 right-0 w-[500px] h-[500px] bg-red-500/20 blur-[140px] rounded-full"
+      ></div>
+
+      <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="grid lg:grid-cols-2 gap-20 items-center">
+          <div>
+            <div
+              class="inline-flex items-center bg-red-500/10 border border-red-500/20 text-red-400 px-5 py-3 uppercase tracking-wide text-xs font-semibold rounded-full mb-8"
+            >
+              🔥 Tickets Are Selling Fast
+            </div>
+
+            <h1 class="text-7xl leading-[0.95] font-bold mb-8">
+              Break The LOOP
+              <span class="red-text">Challenge</span>
+            </h1>
+
+            <p class="text-white/70 text-xl leading-relaxed mb-10">
+              A transformational emotional healing and confidence-building
+              experience designed to help participants overcome fear, anxiety,
+              overthinking, and emotional overwhelm.
+            </p>
+
+            <div
+              class="bg-[#161616] border border-red-500/10 rounded-[35px] p-8 mb-10 flex flex-wrap items-center justify-between gap-6"
+            >
+              <div>
+                <p class="uppercase tracking-[3px] text-xs text-white/50 mb-3">
+                  Recommended By
+                </p>
+
+                <h3 class="text-5xl font-bold red-text">1,248 People</h3>
+              </div>
+
+              <div class="flex items-center avatar-stack">
+                <img
+                  src="https://randomuser.me/api/portraits/women/21.jpg"
+                  class="w-14 h-14 rounded-full object-cover"
+                />
+
+                <img
+                  src="https://randomuser.me/api/portraits/men/32.jpg"
+                  class="w-14 h-14 rounded-full object-cover"
+                />
+
+                <img
+                  src="https://randomuser.me/api/portraits/women/55.jpg"
+                  class="w-14 h-14 rounded-full object-cover"
+                />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-5">
+              <button
+                onclick="openPanel()"
+                class="btn px-8 py-5 rounded-full uppercase tracking-wide text-sm font-semibold"
+              >
+                Book Your Seat
+              </button>
+
+              <button
+                class="border border-red-500/20 text-red-400 px-8 py-5 rounded-full uppercase tracking-wide text-sm font-semibold"
+              >
+                ❤️ Recommend
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <img
+              src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1400&auto=format&fit=crop"
+              class="w-full h-[720px] object-cover rounded-[40px]"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTENT -->
+
+    <section class="py-32 bg-[#F8F8F8]">
+      <div class="max-w-7xl mx-auto px-6 space-y-10">
+        <!-- ABOUT -->
+
+        <div class="card rounded-[40px] p-12">
+          <h2 class="text-6xl font-bold mb-8">About This Program</h2>
+
+          <p class="text-[#666] text-lg leading-relaxed mb-6">
+            Break The LOOP Challenge is a transformational emotional healing and
+            confidence-building experience designed for individuals struggling
+            with emotional overwhelm, fear, anxiety, and overthinking.
+          </p>
+
+          <p class="text-[#666] text-lg leading-relaxed">
+            This experience combines mindset transformation, emotional healing
+            techniques, EFT practices, journaling exercises, guided coaching
+            sessions, and self-awareness methods.
+          </p>
+        </div>
+
+        <!-- DETAILS -->
+
+        <div class="card rounded-[40px] p-12">
+          <h2 class="text-6xl font-bold mb-10">Program Details</h2>
+
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="border border-black/5 rounded-[25px] p-6 bg-white">
+              <p class="uppercase tracking-[3px] text-xs text-[#777] mb-3">
+                Program Date
+              </p>
+              <h3 class="text-2xl font-bold">25 May 2026</h3>
+            </div>
+
+            <div class="border border-black/5 rounded-[25px] p-6 bg-white">
+              <p class="uppercase tracking-[3px] text-xs text-[#777] mb-3">
+                Time
+              </p>
+              <h3 class="text-2xl font-bold">7:00 PM IST</h3>
+            </div>
+
+            <div class="border border-black/5 rounded-[25px] p-6 bg-white">
+              <p class="uppercase tracking-[3px] text-xs text-[#777] mb-3">
+                Mode
+              </p>
+              <h3 class="text-2xl font-bold">Offline Workshop</h3>
+            </div>
+
+            <div class="border border-black/5 rounded-[25px] p-6 bg-white">
+              <p class="uppercase tracking-[3px] text-xs text-[#777] mb-3">
+                Venue
+              </p>
+              <h3 class="text-2xl font-bold">Kochi Marriott Hotel</h3>
+            </div>
+
+            <div class="border border-black/5 rounded-[25px] p-6 bg-white">
+              <p class="uppercase tracking-[3px] text-xs text-[#777] mb-3">
+                Original Price
+              </p>
+              <h3 class="text-2xl text-[#999] line-through">₹1999</h3>
+            </div>
+
+            <div
+              class="border border-red-500/20 bg-red-500/5 rounded-[25px] p-6"
+            >
+              <p class="uppercase tracking-[3px] text-xs text-[#777] mb-3">
+                Offer Price
+              </p>
+              <h3 class="text-5xl font-bold red-text">₹499</h3>
+            </div>
+          </div>
+
+          <div class="mt-10">
+            <button
+              onclick="openPanel()"
+              class="btn px-10 py-5 rounded-full uppercase tracking-wide text-sm font-semibold"
+            >
+              Book Your Seat
+            </button>
+          </div>
+        </div>
+
+        <!-- VENUE -->
+
+        <div class="card rounded-[40px] p-12">
+          <h2 class="text-6xl font-bold mb-8">Venue Details</h2>
+
+          <p class="text-[#666] text-lg leading-relaxed mb-10">
+            The workshop will be hosted at Kochi Marriott Hotel — a premium
+            luxury venue with modern facilities, peaceful ambience, comfortable
+            seating, and a transformational learning environment.
+          </p>
+
+          <div class="grid md:grid-cols-3 gap-6 mb-10">
+            <img
+              src="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1200&auto=format&fit=crop"
+              class="h-80 w-full object-cover rounded-[25px]"
+            />
+
+            <img
+              src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1200&auto=format&fit=crop"
+              class="h-80 w-full object-cover rounded-[25px]"
+            />
+
+            <img
+              src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1200&auto=format&fit=crop"
+              class="h-80 w-full object-cover rounded-[25px]"
+            />
+          </div>
+
+          <button
+            onclick="openPanel()"
+            class="btn px-10 py-5 rounded-full uppercase tracking-wide text-sm font-semibold"
+          >
+            Book Your Seat
+          </button>
+        </div>
+
+        <!-- REVIEWS -->
+
+        <div class="card rounded-[40px] p-12">
+          <div class="flex items-center justify-between flex-wrap gap-6 mb-12">
+            <div>
+              <h2 class="text-6xl font-bold mb-4">
+                Previous Participant Reviews
+              </h2>
+
+              <p class="text-[#777]">
+                Real experiences shared by previous participants.
+              </p>
+            </div>
+
+            <div
+              class="bg-green-500/10 border border-green-500/20 text-green-500 px-6 py-4 rounded-full uppercase tracking-wide text-xs font-semibold"
+            >
+              ⭐ 186 Reviews
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-3 gap-8">
+            <div class="border border-black/5 rounded-[30px] p-8 bg-white">
+              <div class="flex items-center gap-4 mb-6">
+                <img
+                  src="https://randomuser.me/api/portraits/women/45.jpg"
+                  class="w-16 h-16 rounded-full object-cover"
+                />
+
+                <div>
+                  <h3 class="text-2xl font-bold">Neha R</h3>
+
+                  <p class="text-[#777]">Entrepreneur</p>
+                </div>
+              </div>
+
+              <p class="red text-xl mb-4">★★★★★</p>
+
+              <p class="text-[#666] leading-relaxed">
+                “This program completely changed my mindset. I finally
+                understood why I was emotionally stuck.”
+              </p>
+            </div>
+
+            <div class="border border-black/5 rounded-[30px] p-8 bg-white">
+              <div class="flex items-center gap-4 mb-6">
+                <img
+                  src="https://randomuser.me/api/portraits/men/28.jpg"
+                  class="w-16 h-16 rounded-full object-cover"
+                />
+
+                <div>
+                  <h3 class="text-2xl font-bold">Arjun M</h3>
+
+                  <p class="text-[#777]">IT Professional</p>
+                </div>
+              </div>
+
+              <p class="red text-xl mb-4">★★★★★</p>
+
+              <p class="text-[#666] leading-relaxed">
+                “I overcame anxiety, gained confidence, and finally started
+                taking action in my life.”
+              </p>
+            </div>
+
+            <div class="border border-black/5 rounded-[30px] p-8 bg-white">
+              <div class="flex items-center gap-4 mb-6">
+                <img
+                  src="https://randomuser.me/api/portraits/women/22.jpg"
+                  class="w-16 h-16 rounded-full object-cover"
+                />
+
+                <div>
+                  <h3 class="text-2xl font-bold">Sandra Joseph</h3>
+
+                  <p class="text-[#777]">Teacher</p>
+                </div>
+              </div>
+
+              <p class="red text-xl mb-4">★★★★★</p>
+
+              <p class="text-[#666] leading-relaxed">
+                “The emotional healing techniques helped me regain peace after a
+                difficult phase.”
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-10">
+            <button
+              onclick="openPanel()"
+              class="btn px-10 py-5 rounded-full uppercase tracking-wide text-sm font-semibold"
+            >
+              Book Your Seat
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+
+    <section class="py-28 dark-section relative overflow-hidden text-center">
+      <div class="absolute inset-0 grid-lines opacity-10"></div>
+
+      <div
+        class="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-red-500/10 blur-[140px] rounded-full"
+      ></div>
+
+      <div class="max-w-5xl mx-auto px-6 relative z-10">
+        <p class="red uppercase tracking-[5px] text-sm mb-5 font-semibold">
+          Transformation Experience
+        </p>
+
+        <h2 class="text-6xl lg:text-7xl leading-[1] font-bold mb-8">
+          Your Next Level Starts Here
+        </h2>
+
+        <p
+          class="text-white/70 text-xl leading-relaxed mb-12 max-w-3xl mx-auto"
+        >
+          Step into confidence, emotional mastery, executive leadership, and
+          transformational clarity.
+        </p>
+
+        <button
+          onclick="openPanel()"
+          class="btn px-10 py-5 rounded-full uppercase tracking-wide text-sm font-semibold"
+        >
+          Reserve Your Seat
+        </button>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer class="bg-[#111111] text-white py-20 border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-6 text-center">
+        <h2 class="text-5xl font-bold red-text mb-5">MyPresento</h2>
+
+        <p class="text-white/60 max-w-2xl mx-auto leading-relaxed">
+          Premium transformational coaching websites for executive coaches,
+          mentors, leadership trainers, and transformational experts.
+        </p>
+
+        <div class="border-t border-white/10 mt-10 pt-8 text-white/40 text-sm">
+          © 2026 MyPresento. All rights reserved.
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const panel = document.getElementById("registerPanel");
+      const overlay = document.getElementById("overlay");
+
+      function openPanel() {
+        panel.classList.add("active");
+        overlay.classList.add("active");
+
+        document.body.style.overflow = "hidden";
+      }
+
+      function closePanel() {
+        panel.classList.remove("active");
+        overlay.classList.remove("active");
+
+        document.body.style.overflow = "auto";
+      }
+
+      overlay.addEventListener("click", closePanel);
+
+      const callPanel = document.getElementById("callPanel");
+
+      function openCallPanel() {
+        callPanel.classList.add("active");
+        overlay.classList.add("active");
+
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeCallPanel() {
+        callPanel.classList.remove("active");
+        overlay.classList.remove("active");
+
+        document.body.style.overflow = "auto";
+      }
+    </script>
+  </body>
+</html>

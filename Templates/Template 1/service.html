@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Services - MyPresento</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background: #f8f9fc;
+        color: #1a1a1a;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: "Poppins", sans-serif;
+      }
+
+      .gradient-bg {
+        background: linear-gradient(135deg, #5b4bff 0%, #8b7cff 100%);
+      }
+
+      .service-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 25px 60px rgba(91, 75, 255, 0.12);
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ========================================= -->
+    <!-- BOOK A CALL PANEL -->
+    <!-- ========================================= -->
+
+    <!-- Overlay -->
+    <div
+      id="callOverlay"
+      class="fixed inset-0 bg-black/50 z-[9998] opacity-0 invisible transition-all duration-300"
+    ></div>
+
+    <!-- Right Panel -->
+    <div
+      id="callPanel"
+      class="fixed top-0 right-[-100%] w-full max-w-[520px] h-screen bg-white z-[9999] transition-all duration-500 overflow-y-auto shadow-2xl"
+    >
+      <div class="p-8">
+        <!-- Top -->
+        <div class="flex items-center justify-between mb-10">
+          <div>
+            <h2 class="text-4xl font-bold mb-2">Book A Call</h2>
+
+            <p class="text-gray-500 text-lg">
+              Let’s discuss your transformation journey.
+            </p>
+          </div>
+
+          <!-- Close -->
+          <button
+            onclick="closeCallPanel()"
+            class="w-12 h-12 rounded-full bg-gray-100 hover:bg-gray-200 transition text-2xl"
+          >
+            ×
+          </button>
+        </div>
+
+        <!-- Form -->
+        <form class="space-y-6">
+          <div>
+            <label class="block text-sm font-semibold mb-2"> Full Name </label>
+
+            <input
+              type="text"
+              placeholder="Enter your full name"
+              class="w-full border border-gray-200 rounded-2xl px-5 py-4 outline-none focus:border-[#5B4BFF]"
+            />
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold mb-2">
+              Email Address
+            </label>
+
+            <input
+              type="email"
+              placeholder="Enter your email"
+              class="w-full border border-gray-200 rounded-2xl px-5 py-4 outline-none focus:border-[#5B4BFF]"
+            />
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold mb-2">
+              WhatsApp Number
+            </label>
+
+            <input
+              type="tel"
+              placeholder="Enter your number"
+              class="w-full border border-gray-200 rounded-2xl px-5 py-4 outline-none focus:border-[#5B4BFF]"
+            />
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold mb-2"> Your Goal </label>
+
+            <textarea
+              rows="5"
+              placeholder="Tell us about your transformation goals..."
+              class="w-full border border-gray-200 rounded-2xl px-5 py-4 outline-none resize-none focus:border-[#5B4BFF]"
+            ></textarea>
+          </div>
+
+          <button
+            type="submit"
+            class="gradient-bg text-white w-full py-5 rounded-2xl font-semibold tracking-wide"
+          >
+            APPLY NOW
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- HEADER -->
+    <!-- ========================================= -->
+
+    <header
+      class="bg-white/90 backdrop-blur-lg border-b border-gray-100 sticky top-0 z-50"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between"
+      >
+        <h1 class="text-3xl font-bold">MyPresento</h1>
+
+        <nav class="hidden lg:flex items-center gap-8 font-medium">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html" class="text-[#5B4BFF]">Services</a>
+          <a href="programs.html">Programs</a>
+          <a href="testimonials.html">Testimonials</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+
+        <button
+          onclick="openCallPanel()"
+          class="gradient-bg text-white px-6 py-3 rounded-full font-semibold"
+        >
+          Book A Call
+        </button>
+      </div>
+    </header>
+
+    <!-- HERO -->
+
+    <section class="gradient-bg py-20 text-white text-center">
+      <div class="max-w-5xl mx-auto px-6">
+        <p
+          class="uppercase tracking-[4px] text-sm font-semibold mb-5 opacity-90"
+        >
+          Premium Coaching Services
+        </p>
+
+        <h1 class="text-5xl lg:text-7xl font-bold leading-[1.1] mb-8">
+          Services That Create Real Transformation
+        </h1>
+
+        <p class="text-xl text-white/80 leading-relaxed max-w-3xl mx-auto">
+          Helping professionals, leaders, entrepreneurs, and individuals unlock
+          confidence, emotional intelligence, emotional healing, clarity, and
+          transformational growth.
+        </p>
+      </div>
+    </section>
+
+    <!-- ========================================= -->
+    <!-- SERVICES -->
+    <!-- ========================================= -->
+
+    <section id="services" class="pb-32">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center max-w-4xl mx-auto mb-20">
+          <p
+            class="uppercase tracking-[4px] text-sm font-semibold text-[#5B4BFF] mb-5"
+          >
+            WHAT WE OFFER
+          </p>
+
+          <h2 class="text-5xl lg:text-7xl font-bold leading-[1] mb-8">
+            Premium Coaching Services
+          </h2>
+
+          <p class="text-xl text-gray-600 leading-relaxed">
+            Powerful transformational services designed to help individuals,
+            professionals, and leaders achieve clarity, confidence, healing, and
+            growth.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-8">
+          <!-- CARD -->
+
+          <div
+            class="bg-white rounded-[32px] p-10 shadow-lg border border-gray-100 transition duration-500 service-card"
+          >
+            <div
+              class="w-20 h-20 rounded-3xl gradient-bg flex items-center justify-center text-4xl text-white mb-8"
+            >
+              🧠
+            </div>
+
+            <h3 class="text-3xl font-bold mb-6">Confidence Coaching</h3>
+
+            <p class="text-gray-600 leading-relaxed mb-8">
+              Break free from fear, self-doubt, emotional blocks, and limiting
+              beliefs to build deep inner confidence.
+            </p>
+
+            <ul class="space-y-4 text-gray-600 mb-10">
+              <li>✔ Self-confidence building</li>
+              <li>✔ Fear & overthinking support</li>
+              <li>✔ Emotional resilience</li>
+              <li>✔ Clarity & direction</li>
+            </ul>
+
+            <button
+              onclick="openCallPanel()"
+              class="gradient-bg text-white px-7 py-4 rounded-full font-semibold"
+            >
+              Get Started
+            </button>
+          </div>
+
+          <!-- CARD -->
+
+          <div
+            class="bg-white rounded-[32px] p-10 shadow-lg border border-gray-100 transition duration-500 service-card"
+          >
+            <div
+              class="w-20 h-20 rounded-3xl gradient-bg flex items-center justify-center text-4xl text-white mb-8"
+            >
+              👑
+            </div>
+
+            <h3 class="text-3xl font-bold mb-6">Leadership Mentorship</h3>
+
+            <p class="text-gray-600 leading-relaxed mb-8">
+              Executive mentoring programs designed for professionals, managers,
+              and entrepreneurs stepping into leadership.
+            </p>
+
+            <ul class="space-y-4 text-gray-600 mb-10">
+              <li>✔ Leadership presence</li>
+              <li>✔ Executive confidence</li>
+              <li>✔ Emotional intelligence</li>
+              <li>✔ Communication mastery</li>
+            </ul>
+
+            <button
+              onclick="openCallPanel()"
+              class="gradient-bg text-white px-7 py-4 rounded-full font-semibold"
+            >
+              Get Started
+            </button>
+          </div>
+
+          <!-- CARD -->
+
+          <div
+            class="bg-white rounded-[32px] p-10 shadow-lg border border-gray-100 transition duration-500 service-card"
+          >
+            <div
+              class="w-20 h-20 rounded-3xl gradient-bg flex items-center justify-center text-4xl text-white mb-8"
+            >
+              💖
+            </div>
+
+            <h3 class="text-3xl font-bold mb-6">Emotional Healing</h3>
+
+            <p class="text-gray-600 leading-relaxed mb-8">
+              Release emotional overwhelm, anxiety, stress, and emotional pain
+              through guided healing experiences.
+            </p>
+
+            <ul class="space-y-4 text-gray-600 mb-10">
+              <li>✔ EFT healing practices</li>
+              <li>✔ Emotional release</li>
+              <li>✔ Mindset reset</li>
+              <li>✔ Inner peace restoration</li>
+            </ul>
+
+            <button
+              onclick="openCallPanel()"
+              class="gradient-bg text-white px-7 py-4 rounded-full font-semibold"
+            >
+              Get Started
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================= -->
+    <!-- CTA -->
+    <!-- ========================================= -->
+
+    <section class="pb-32">
+      <div class="max-w-6xl mx-auto px-6">
+        <div
+          class="gradient-bg rounded-[50px] p-20 text-center text-white relative overflow-hidden"
+        >
+          <div
+            class="absolute top-0 right-0 w-[300px] h-[300px] bg-white/10 blur-[100px] rounded-full"
+          ></div>
+
+          <div class="relative z-10">
+            <p class="uppercase tracking-[4px] text-sm font-semibold mb-5">
+              READY FOR CHANGE?
+            </p>
+
+            <h2 class="text-5xl lg:text-7xl font-bold leading-[1] mb-8">
+              Your Next Level Starts Today
+            </h2>
+
+            <p
+              class="text-xl text-white/80 leading-relaxed max-w-3xl mx-auto mb-12"
+            >
+              Take the first step toward confidence, emotional freedom,
+              leadership growth, and transformational clarity.
+            </p>
+
+            <button
+              onclick="openCallPanel()"
+              class="bg-white text-[#5B4BFF] px-10 py-5 rounded-full font-semibold"
+            >
+              Book A Strategy Call
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================= -->
+    <!-- FOOTER -->
+    <!-- ========================================= -->
+
+    <footer class="bg-white border-t border-gray-100 py-20">
+      <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-4 gap-14">
+        <div>
+          <h2 class="text-4xl font-bold mb-5">MyPresento</h2>
+
+          <p class="text-gray-600 leading-relaxed">
+            Premium transformational coaching websites for coaches, mentors,
+            trainers, and transformational experts.
+          </p>
+        </div>
+
+        <div>
+          <h3
+            class="uppercase tracking-wide text-sm text-[#5B4BFF] font-semibold mb-5"
+          >
+            Quick Links
+          </h3>
+
+          <ul class="space-y-3 text-gray-600">
+            <li>Home</li>
+            <li>About</li>
+            <li>Services</li>
+            <li>Programs</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3
+            class="uppercase tracking-wide text-sm text-[#5B4BFF] font-semibold mb-5"
+          >
+            Contact
+          </h3>
+
+          <ul class="space-y-3 text-gray-600">
+            <li>hello@coach.com</li>
+            <li>+91 9876543210</li>
+            <li>Kochi, Kerala</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3
+            class="uppercase tracking-wide text-sm text-[#5B4BFF] font-semibold mb-5"
+          >
+            Follow
+          </h3>
+
+          <ul class="space-y-3 text-gray-600">
+            <li>Instagram</li>
+            <li>LinkedIn</li>
+            <li>YouTube</li>
+          </ul>
+        </div>
+      </div>
+
+      <div
+        class="border-t border-gray-100 mt-14 pt-8 text-center text-gray-500 text-sm"
+      >
+        © 2026 MyPresento. All rights reserved.
+      </div>
+    </footer>
+
+    <script>
+      const panel = document.getElementById("callPanel");
+      const overlay = document.getElementById("callOverlay");
+
+      function openCallPanel() {
+        panel.style.right = "0";
+        overlay.classList.remove("opacity-0", "invisible");
+        overlay.classList.add("opacity-100", "visible");
+
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeCallPanel() {
+        panel.style.right = "-100%";
+        overlay.classList.add("opacity-0", "invisible");
+        overlay.classList.remove("opacity-100", "visible");
+
+        document.body.style.overflow = "auto";
+      }
+
+      overlay.addEventListener("click", closeCallPanel);
+    </script>
+  </body>
+</html>
