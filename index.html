@@ -3,547 +3,1943 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MyPresento | Professional Websites for Coaches & Experts</title>
 
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>MyPresento | Professional Websites for Coaches</title>
+
+    <!-- Google Font -->
 
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
 
-    <style>
-      body {
-        font-family: "Inter", sans-serif;
-        scroll-behavior: smooth;
-      }
+    <!-- Bootstrap -->
 
-      .hero-bg {
-        background:
-          radial-gradient(circle at top left, #2563eb22, transparent 40%),
-          radial-gradient(circle at bottom right, #14b8a622, transparent 40%),
-          #ffffff;
-      }
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <!-- Font Awesome -->
 
-      .glass {
-        backdrop-filter: blur(20px);
-        background: rgba(255, 255, 255, 0.75);
-        border: 1px solid rgba(255, 255, 255, 0.4);
-      }
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
 
-      .feature-card {
-        transition: 0.35s;
-      }
+    <!-- CSS -->
 
-      .feature-card:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.08);
-      }
-
-      .gradient-text {
-        background: linear-gradient(90deg, #2563eb, #14b8a6);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-      }
-    </style>
+    <link rel="stylesheet" href="assets/css/style.css" />
   </head>
-  <body class="text-gray-800">
-    <!-- NAVBAR -->
 
-    <nav
-      class="fixed top-0 w-full bg-white/80 backdrop-blur-lg border-b border-gray-100 z-50"
-    >
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="flex justify-between items-center h-20">
-          <div>
-            <h2 class="text-2xl font-extrabold text-blue-600">MyPresento</h2>
-          </div>
+  <body>
+    <!-- =============================
+HEADER
+============================= -->
 
-          <div class="hidden md:flex items-center gap-10">
-            <a href="#" class="hover:text-blue-600">Home</a>
+    <header class="header-area">
+      <div class="container">
+        <nav class="navbar navbar-expand-lg">
+          <a class="navbar-brand" href="#">
+            <img src="assets/images/logo.png" class="logo" alt="MyPresento" />
+          </a>
 
-            <a href="#features" class="hover:text-blue-600">Features</a>
-
-            <a href="#templates" class="hover:text-blue-600">Templates</a>
-
-            <a href="#pricing" class="hover:text-blue-600">Pricing</a>
-
-            <a href="#contact" class="hover:text-blue-600">Contact</a>
-          </div>
-
-          <a
-            href="#templates"
-            class="hidden md:block bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-full font-semibold transition"
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarMenu"
           >
-            Explore Templates
+            <i class="fa-solid fa-bars"></i>
+          </button>
+
+          <div
+            class="collapse navbar-collapse justify-content-end"
+            id="navbarMenu"
+          >
+            <ul class="navbar-nav align-items-lg-center">
+              <li class="nav-item">
+                <a class="nav-link active" href="index.html">Home</a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="templates.html">Templates</a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="Features.html">Features</a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="Pricing.html">Pricing</a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="About.html">About</a>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link" href="Contact.html">Contact</a>
+              </li>
+            </ul>
+
+            <a
+              href="https://wa.me/917012157762"
+              class="btn btn-whatsapp ms-lg-4"
+              target="_blank"
+            >
+              <i class="fa-brands fa-whatsapp"></i>
+
+              Chat on WhatsApp
+            </a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ==========================================
+                HERO SECTION
+=========================================== -->
+    <section class="hero" id="home">
+      <!-- Background -->
+      <div class="hero-bg"></div>
+      <div class="hero-shape hero-shape-1"></div>
+      <div class="hero-shape hero-shape-2"></div>
+
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <!-- ==========================
+                    LEFT CONTENT
+            =========================== -->
+
+          <div class="col-lg-5">
+            <div class="hero-content">
+              <span class="hero-badge">
+                🚀 Designed for Coaches, Trainers & Experts
+              </span>
+
+              <h1 class="hero-title">
+                Build a Website
+                <span>That Builds Trust.</span>
+              </h1>
+
+              <p class="hero-text">
+                Launch a beautiful, high-converting website for your coaching
+                business in just <strong>7 Business Days.</strong>
+
+                Mobile-friendly, SEO-ready and designed to help you attract more
+                clients.
+              </p>
+
+              <!-- CTA -->
+
+              <div class="hero-buttons">
+                <a href="#templates" class="btn btn-primary btn-lg">
+                  Explore Templates
+
+                  <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+
+                <a href="#pricing" class="btn btn-outline-primary btn-lg">
+                  Get Started
+                </a>
+              </div>
+
+              <!-- Features -->
+
+              <div class="hero-features">
+                <div class="feature-item">
+                  <i class="bi bi-check-circle-fill"></i>
+
+                  <span>Mobile Responsive</span>
+                </div>
+
+                <div class="feature-item">
+                  <i class="bi bi-check-circle-fill"></i>
+
+                  <span>WhatsApp Ready</span>
+                </div>
+
+                <div class="feature-item">
+                  <i class="bi bi-check-circle-fill"></i>
+
+                  <span>SEO Friendly</span>
+                </div>
+
+                <div class="feature-item">
+                  <i class="bi bi-check-circle-fill"></i>
+
+                  <span>Hosting Included</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==========================
+                    RIGHT CONTENT
+            =========================== -->
+
+          <div class="col-lg-7">
+            <div class="hero-preview">
+              <!-- Floating Card -->
+
+              <div class="floating-card card-top">
+                <div class="icon">
+                  <i class="bi bi-phone"></i>
+                </div>
+
+                <div>
+                  <strong>100%</strong>
+
+                  <small>Mobile Responsive</small>
+                </div>
+              </div>
+
+              <!-- Floating Card -->
+
+              <div class="floating-card card-right">
+                <div class="icon">
+                  <i class="bi bi-lightning-charge-fill"></i>
+                </div>
+
+                <div>
+                  <strong>7 Days</strong>
+
+                  <small>Fast Delivery</small>
+                </div>
+              </div>
+
+              <!-- Floating Card -->
+
+              <div class="floating-card card-bottom">
+                <div class="icon">
+                  <i class="bi bi-grid-3x3-gap-fill"></i>
+                </div>
+
+                <div>
+                  <strong>15+</strong>
+
+                  <small>Premium Templates</small>
+                </div>
+              </div>
+
+              <!-- Browser Mockup -->
+
+              <div class="browser-window">
+                <div class="browser-header">
+                  <div class="browser-dots">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                  </div>
+
+                  <div class="browser-url">www.mypresento.com</div>
+                </div>
+
+                <div class="browser-body">
+                  <img
+                    src="assets/images/dashboard-preview.png"
+                    alt="MyPresento Website Preview"
+                    class="img-fluid"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==========================
+                HERO STATS
+        =========================== -->
+
+        <div class="hero-stats">
+          <div class="stat-box">
+            <h3>15+</h3>
+
+            <p>Premium Templates</p>
+          </div>
+
+          <div class="stat-box">
+            <h3>7</h3>
+
+            <p>Business Days</p>
+          </div>
+
+          <div class="stat-box">
+            <h3>100%</h3>
+
+            <p>Mobile Responsive</p>
+          </div>
+
+          <div class="stat-box">
+            <h3>30</h3>
+
+            <p>Days Support</p>
+          </div>
+        </div>
+
+        <!-- Scroll -->
+
+        <div class="scroll-down text-center">
+          <a href="#who-we-help">
+            <i class="bi bi-chevron-double-down"></i>
           </a>
         </div>
       </div>
-    </nav>
+    </section>
+    <div class="scroll-down">
+      <a href="#features">
+        <i class="fa-solid fa-chevron-down"></i>
+      </a>
+    </div>
+    <!--<section class="trusted-section">
+      <div class="container">
+        <p>Trusted by Coaches, Trainers, Consultants & Experts</p>
 
-    <!-- HERO -->
+        <div class="trusted-logos">
+          <img src="assets/images/logo1.png" />
 
-    <section class="hero-bg pt-40 pb-24">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="grid lg:grid-cols-2 gap-16 items-center">
-          <div>
-            <span
-              class="bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm font-semibold"
-            >
-              Professional Websites Made Simple
-            </span>
+          <img src="assets/images/logo2.png" />
 
-            <h1 class="text-6xl font-extrabold mt-8 leading-tight">
-              Transform Your
+          <img src="assets/images/logo3.png" />
 
-              <span class="gradient-text"> Expertise </span>
+          <img src="assets/images/logo4.png" />
 
-              Into A Powerful Online Presence
-            </h1>
+          <img src="assets/images/logo5.png" />
+        </div>
+      </div>
+    </section>-->
+    <!-- =========================================
+WHO IS MYPRESENTO FOR
+========================================= -->
 
-            <p class="text-xl text-gray-600 mt-8 leading-9">
-              Build a beautiful, mobile-friendly website designed specifically
-              for Coaches, Trainers, Consultants, Therapists, Speakers and
-              Experts. No coding. No design headaches. Just choose a template
-              and launch your professional brand.
-            </p>
+    <section class="audience-section">
+      <div class="container">
+        <div class="section-title text-center">
+          <span>WHO WE HELP</span>
 
-            <div class="flex flex-wrap gap-5 mt-10">
-              <a
-                href="#templates"
-                class="bg-blue-600 text-white px-8 py-4 rounded-full font-semibold hover:bg-blue-700 transition"
-              >
-                Explore Templates
-              </a>
+          <h2>Built for Professionals Who Want to Grow Online</h2>
 
-              <a
-                href="mailto:appmypresento@gmail.com"
-                class="border border-gray-300 px-8 py-4 rounded-full hover:bg-gray-100 transition"
-              >
-                Contact Us
-              </a>
+          <p>
+            Whether you're just starting or already running a successful
+            business, MyPresento helps you create a premium online presence.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-3 col-md-6">
+            <div class="audience-card">
+              <div class="icon">
+                <i class="fa-solid fa-chalkboard-user"></i>
+              </div>
+
+              <h4>Coaches</h4>
+
+              <p>Build authority, generate leads and sell coaching programs.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="audience-card">
+              <div class="icon">
+                <i class="fa-solid fa-person-chalkboard"></i>
+              </div>
+
+              <h4>Trainers</h4>
+
+              <p>Showcase workshops, courses and collect registrations.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="audience-card">
+              <div class="icon">
+                <i class="fa-solid fa-user-tie"></i>
+              </div>
+
+              <h4>Consultants</h4>
+
+              <p>Build trust and let clients book appointments online.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="audience-card">
+              <div class="icon">
+                <i class="fa-solid fa-stethoscope"></i>
+              </div>
+
+              <h4>Doctors</h4>
+
+              <p>Share your expertise and simplify appointment booking.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="audience-card">
+              <div class="icon">
+                <i class="fa-solid fa-book-open-reader"></i>
+              </div>
+
+              <h4>Authors</h4>
+
+              <p>Promote books, events and build your personal brand.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="audience-card">
+              <div class="icon">
+                <i class="fa-solid fa-microphone"></i>
+              </div>
+
+              <h4>Speakers</h4>
+
+              <p>Showcase events, videos and speaking engagements.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="audience-card">
+              <div class="icon">
+                <i class="fa-solid fa-brain"></i>
+              </div>
+
+              <h4>Therapists</h4>
+
+              <p>Build credibility and allow clients to book easily.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="audience-card">
+              <div class="icon">
+                <i class="fa-solid fa-lightbulb"></i>
+              </div>
+
+              <h4>Experts</h4>
+
+              <p>Turn your knowledge into a scalable online business.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!--=========================================
+WHY CHOOSE MYPRESENTO
+==========================================-->
+
+    <section class="why-section">
+      <div class="container">
+        <div class="row align-items-center">
+          <!-- Left -->
+
+          <div class="col-lg-6">
+            <div class="why-image">
+              <img
+                src="assets/images/why-mypresento.png"
+                alt="Why MyPresento"
+              />
+            </div>
+          </div>
+
+          <!-- Right -->
+
+          <div class="col-lg-6">
+            <div class="section-title text-start">
+              <span>WHY CHOOSE US</span>
+
+              <h2>More Than Just a Website. We Build Your Digital Business.</h2>
+
+              <p>
+                MyPresento isn't just another website company. We help you build
+                your online presence, generate leads, automate your business,
+                and grow with confidence.
+              </p>
             </div>
 
-            <div class="grid grid-cols-3 gap-6 mt-16">
-              <div>
-                <h2 class="text-4xl font-bold text-blue-600">15+</h2>
+            <div class="why-list">
+              <div class="why-item">
+                <i class="fa-solid fa-circle-check"></i>
 
-                <p class="text-gray-600 mt-2">Premium Templates</p>
+                <div>
+                  <h5>Professional Website</h5>
+
+                  <p>Premium designs that build trust instantly.</p>
+                </div>
               </div>
 
-              <div>
-                <h2 class="text-4xl font-bold text-blue-600">7 Days</h2>
+              <div class="why-item">
+                <i class="fa-solid fa-circle-check"></i>
 
-                <p class="text-gray-600 mt-2">Delivery</p>
+                <div>
+                  <h5>Lead Generation</h5>
+
+                  <p>Capture enquiries automatically.</p>
+                </div>
               </div>
 
-              <div>
-                <h2 class="text-4xl font-bold text-blue-600">100%</h2>
+              <div class="why-item">
+                <i class="fa-solid fa-circle-check"></i>
 
-                <p class="text-gray-600 mt-2">Responsive</p>
+                <div>
+                  <h5>WhatsApp Integration</h5>
+
+                  <p>Connect directly with your clients.</p>
+                </div>
+              </div>
+
+              <div class="why-item">
+                <i class="fa-solid fa-circle-check"></i>
+
+                <div>
+                  <h5>Future Ready Platform</h5>
+
+                  <p>Website, CRM, AI & Community in one ecosystem.</p>
+                </div>
+              </div>
+            </div>
+
+            <a href="#contact" class="btn-primary-custom">
+              Start Your Website
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!--=========================================
+EVERYTHING YOU NEED
+==========================================-->
+
+    <section class="features-section py-5" id="features">
+      <div class="container">
+        <div class="section-title text-center">
+          <span>POWERFUL FEATURES</span>
+
+          <h2>Everything You Need To Grow Online</h2>
+
+          <p>
+            Build, manage and grow your business with one powerful platform.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <!-- CARD -->
+
+          <div class="col-lg-3 col-md-6">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fa-solid fa-globe"></i>
+              </div>
+
+              <h4>Professional Website</h4>
+
+              <p>
+                Beautiful responsive websites designed to convert visitors into
+                clients.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fa-solid fa-user-group"></i>
+              </div>
+
+              <h4>Lead Management</h4>
+
+              <p>Capture and manage enquiries from one dashboard.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fa-brands fa-whatsapp"></i>
+              </div>
+
+              <h4>WhatsApp Integration</h4>
+
+              <p>Instantly connect with your visitors and clients.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fa-solid fa-calendar-check"></i>
+              </div>
+
+              <h4>Appointment Booking</h4>
+
+              <p>Allow clients to book meetings online automatically.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fa-solid fa-credit-card"></i>
+              </div>
+
+              <h4>Payment Collection</h4>
+
+              <p>Accept online payments securely from your website.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fa-solid fa-users-gear"></i>
+              </div>
+
+              <h4>Client CRM</h4>
+
+              <p>Track your customers and communication in one place.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fa-solid fa-robot"></i>
+              </div>
+
+              <h4>AI Business Tools</h4>
+
+              <p>Generate content, ideas and marketing faster with AI.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fa-solid fa-chart-line"></i>
+              </div>
+
+              <h4>Analytics Dashboard</h4>
+
+              <p>Track visitors, enquiries and business performance.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="features-section py-5">
+      <div class="container">
+        <div class="section-title text-center mb-5 reveal">
+          <span class="badge-title">POWERFUL FEATURES</span>
+
+          <h2>
+            Everything You Need
+            <span>to Grow Online</span>
+          </h2>
+
+          <p>
+            From beautiful websites to AI-powered business tools, MyPresento
+            gives you everything required to attract, engage and convert more
+            clients.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Website -->
+          <div class="col-lg-8 reveal">
+            <div class="feature-card feature-large">
+              <div class="icon-box">
+                <i class="bi bi-window"></i>
+              </div>
+
+              <h3>Professional Website</h3>
+
+              <p>
+                Beautiful, responsive websites designed to build trust and
+                convert visitors into clients.
+              </p>
+
+              <div class="feature-shape"></div>
+            </div>
+          </div>
+
+          <!-- AI -->
+          <div class="col-lg-4 reveal">
+            <div class="feature-card">
+              <div class="icon-box">
+                <i class="bi bi-stars"></i>
+              </div>
+
+              <h3>AI Business Assistant</h3>
+
+              <p>Generate content, ideas and marketing assets in seconds.</p>
+            </div>
+          </div>
+
+          <!-- WhatsApp -->
+          <div class="col-lg-4 reveal">
+            <div class="feature-card">
+              <div class="icon-box">
+                <i class="bi bi-whatsapp"></i>
+              </div>
+
+              <h3>WhatsApp Integration</h3>
+
+              <p>Capture leads and chat instantly with clients.</p>
+            </div>
+          </div>
+
+          <!-- CRM -->
+          <div class="col-lg-4 reveal">
+            <div class="feature-card">
+              <div class="icon-box">
+                <i class="bi bi-people"></i>
+              </div>
+
+              <h3>Client CRM</h3>
+
+              <p>Organize leads, customers and follow-ups effortlessly.</p>
+            </div>
+          </div>
+
+          <!-- Payments -->
+          <div class="col-lg-4 reveal">
+            <div class="feature-card">
+              <div class="icon-box">
+                <i class="bi bi-credit-card"></i>
+              </div>
+
+              <h3>Online Payments</h3>
+
+              <p>
+                Accept payments securely for your services and digital products.
+              </p>
+            </div>
+          </div>
+
+          <!-- Booking -->
+          <div class="col-lg-6 reveal">
+            <div class="feature-card">
+              <div class="icon-box">
+                <i class="bi bi-calendar-check"></i>
+              </div>
+
+              <h3>Appointment Booking</h3>
+
+              <p>
+                Let clients book meetings automatically without endless
+                back-and-forth conversations.
+              </p>
+            </div>
+          </div>
+
+          <!-- Analytics -->
+          <div class="col-lg-6 reveal">
+            <div class="feature-card">
+              <div class="icon-box">
+                <i class="bi bi-bar-chart"></i>
+              </div>
+
+              <h3>Analytics Dashboard</h3>
+
+              <p>
+                Track visitors, leads, enquiries and business performance from
+                one dashboard.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="process-section py-5">
+      <div class="container">
+        <div class="section-title text-center mb-5 reveal">
+          <span class="badge-title">HOW IT WORKS</span>
+
+          <h2>
+            Launch Your Website
+            <span>in Just 4 Simple Steps</span>
+          </h2>
+
+          <p>
+            Getting started with MyPresento is simple. We handle the technical
+            work while you focus on growing your business.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-3 col-md-6 reveal">
+            <div class="process-card">
+              <div class="step-number">01</div>
+
+              <i class="bi bi-layout-text-window"></i>
+
+              <h4>Choose a Template</h4>
+
+              <p>
+                Select a professionally designed website template that matches
+                your business.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 reveal">
+            <div class="process-card">
+              <div class="step-number">02</div>
+
+              <i class="bi bi-upload"></i>
+
+              <h4>Share Your Content</h4>
+
+              <p>Send us your logo, photos and business details.</p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 reveal">
+            <div class="process-card">
+              <div class="step-number">03</div>
+
+              <i class="bi bi-tools"></i>
+
+              <h4>We Build Everything</h4>
+
+              <p>
+                Our team customizes your website and sets everything up
+                professionally.
+              </p>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6 reveal">
+            <div class="process-card">
+              <div class="step-number">04</div>
+
+              <i class="bi bi-rocket-takeoff"></i>
+
+              <h4>Launch & Grow</h4>
+
+              <p>
+                Go live and start attracting more leads, clients and business.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- =========================================
+     PREMIUM WEBSITE TEMPLATES
+========================================== -->
+
+    <section class="templates-section">
+      <div class="container">
+        <!-- Section Heading -->
+
+        <div class="section-heading text-center reveal">
+          <span class="section-badge">
+            <i class="bi bi-grid-3x3-gap-fill"></i>
+            PREMIUM WEBSITE TEMPLATES
+          </span>
+
+          <h2>
+            Choose a Website That
+            <span>Reflects Your Brand</span>
+          </h2>
+
+          <p>
+            Launch faster with professionally designed templates. Every website
+            is fully customized to match your brand, business goals and content.
+          </p>
+        </div>
+
+        <!-- Templates Grid -->
+
+        <div class="row g-4 mt-2">
+          <!-- Template 1 -->
+
+          <div class="col-lg-4 col-md-6 reveal">
+            <div class="template-card">
+              <div class="template-image">
+                <img
+                  src="assets/images/templates/template-1.jpg"
+                  class="img-fluid"
+                  alt="Life Coach Website"
+                />
+
+                <a
+                  href="https://docs.google.com/forms/d/e/1FAIpQLSfLc0JCjfIQAdiAcaFsul7fApcgBU_eQd1cWRM0TFFEAwrhtg/viewform?usp=pp_url&entry.972151853=Confidence+Coaching"
+                  target="_blank"
+                  class="btn btn-primary"
+                  data-template="Confidence Coaching"
+                >
+                  Use This Template
+                </a>
+                <a
+                  href="#"
+                  target="_blank"
+                  class="btn btn-primary"
+                  data-template="Confidence Coaching"
+                >
+                  Live Preview
+                </a>
+              </div>
+
+              <div class="template-content">
+                <span class="template-category"> Life Coach </span>
+
+                <h4>Confidence Coaching</h4>
+
+                <p>
+                  Clean, modern website designed for life coaches, mentors and
+                  personal brands.
+                </p>
               </div>
             </div>
           </div>
 
-          <div>
-            <div class="glass rounded-3xl p-10 shadow-2xl">
-              <img
-                src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=900&q=80"
-                class="rounded-2xl"
-              />
+          <!-- Template 2 -->
 
-              <div class="mt-8">
-                <h3 class="text-2xl font-bold">Premium Website Templates</h3>
+          <div class="col-lg-4 col-md-6 reveal">
+            <div class="template-card">
+              <div class="template-image">
+                <img
+                  src="assets/images/templates/template-2.jpg"
+                  class="img-fluid"
+                  alt="Life Coach Website"
+                />
 
-                <p class="text-gray-600 mt-3">
-                  Professionally designed websites crafted for modern coaches,
-                  consultants and service professionals.
+                <a
+                  href="https://docs.google.com/forms/d/e/1FAIpQLSfLc0JCjfIQAdiAcaFsul7fApcgBU_eQd1cWRM0TFFEAwrhtg/viewform?usp=pp_url&entry.972151853= data-template=Leadership+Mentor"
+                  target="_blank"
+                  class="btn btn-primary"
+                  data-template="Leadership Mentor"
+                >
+                  Use This Template
+                </a>
+              </div>
+
+              <div class="template-content">
+                <span class="template-category"> Executive Coach </span>
+
+                <h4>Leadership Mentor</h4>
+
+                <p>
+                  Elegant premium design for leadership, executive coaching and
+                  consulting.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Template 3 -->
+
+          <div class="col-lg-4 col-md-6 reveal">
+            <div class="template-card">
+              <div class="template-image">
+                <div class="template-image">
+                  <img
+                    src="assets/images/templates/template-3.jpg"
+                    class="img-fluid"
+                    alt="Life Coach Website"
+                  />
+
+                  <a
+                    href="https://docs.google.com/forms/d/e/1FAIpQLSfLc0JCjfIQAdiAcaFsul7fApcgBU_eQd1cWRM0TFFEAwrhtg/viewform?usp=pp_url&entry.972151853=Emotional+Healing"
+                    target="_blank"
+                    class="btn btn-primary"
+                    data-template="Emotional Healing"
+                  >
+                    Use This Template
+                  </a>
+                </div>
+              </div>
+
+              <div class="template-content">
+                <span class="template-category"> Healing Coach </span>
+
+                <h4>Emotional Healing</h4>
+
+                <p>
+                  Soft and calming design created for healers, therapists and
+                  wellness professionals.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Template 4 -->
+
+          <div class="col-lg-4 col-md-6 reveal">
+            <div class="template-card">
+              <div class="template-image">
+                <div class="template-image">
+                  <img
+                    src="assets/images/templates/template-4.jpg"
+                    class="img-fluid"
+                    alt="Life Coach Website"
+                  />
+
+                  <a
+                    href="https://docs.google.com/forms/d/e/1FAIpQLSfLc0JCjfIQAdiAcaFsul7fApcgBU_eQd1cWRM0TFFEAwrhtg/viewform?usp=pp_url&entry.972151853=Personal+Growth"
+                    target="_blank"
+                    class="btn btn-primary"
+                    data-template="Personal Growth"
+                  >
+                    Use This Template
+                  </a>
+                </div>
+              </div>
+
+              <div class="template-content">
+                <span class="template-category"> Transformation Coach </span>
+
+                <h4>Personal Growth</h4>
+
+                <p>
+                  Perfect for transformational coaching, mindset and personal
+                  development.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Template 5 -->
+
+          <div class="col-lg-4 col-md-6 reveal">
+            <div class="template-card">
+              <div class="template-image">
+                <div class="template-image">
+                  <img
+                    src="assets/images/templates/template-5.jpg"
+                    class="img-fluid"
+                    alt="Life Coach Website"
+                  />
+
+                  <a
+                    href="https://docs.google.com/forms/d/e/1FAIpQLSfLc0JCjfIQAdiAcaFsul7fApcgBU_eQd1cWRM0TFFEAwrhtg/viewform?usp=pp_url&entry.972151853=Luxury+Mentor"
+                    target="_blank"
+                    class="btn btn-primary"
+                    data-template="Luxury Mentor"
+                  >
+                    Use This Template
+                  </a>
+                </div>
+              </div>
+
+              <div class="template-content">
+                <span class="template-category"> Premium Gold </span>
+
+                <h4>Luxury Mentor</h4>
+
+                <p>
+                  Sophisticated website built for premium coaching and
+                  consulting brands.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Template 6 -->
+
+          <div class="col-lg-4 col-md-6 reveal">
+            <div class="template-card">
+              <div class="template-image">
+                <div class="template-image">
+                  <img
+                    src="assets/images/templates/template-6.jpg"
+                    class="img-fluid"
+                    alt="Life Coach Website"
+                  />
+
+                  <a
+                    href="https://docs.google.com/forms/d/e/1FAIpQLSfLc0JCjfIQAdiAcaFsul7fApcgBU_eQd1cWRM0TFFEAwrhtg/viewform?usp=pp_url&entry.972151853=Powerful+Leadership"
+                    target="_blank"
+                    class="btn btn-primary"
+                    data-template="Powerful Leadership"
+                  >
+                    Use This Template
+                  </a>
+                </div>
+              </div>
+
+              <div class="template-content">
+                <span class="template-category"> Leadership Mentor </span>
+
+                <h4>Powerful Leadership</h4>
+
+                <p>
+                  Bold modern design for mentors, business leaders and executive
+                  coaches.
                 </p>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- WHY -->
+        <!-- Bottom CTA -->
 
-    <section class="py-24">
-      <div class="max-w-6xl mx-auto px-6 text-center">
-        <span class="text-blue-600 font-semibold uppercase tracking-widest">
-          Why MyPresento
-        </span>
+        <div class="templates-footer text-center reveal">
+          <h4>+9 More Premium Templates Available</h4>
 
-        <h2 class="text-5xl font-bold mt-6">
-          Your Website. Your Brand. Your Identity.
-        </h2>
-
-        <p class="text-gray-600 max-w-3xl mx-auto mt-8 text-lg leading-8">
-          Your website is often the first impression people have of your
-          business. MyPresento helps professionals create an online presence
-          that builds trust, attracts clients and showcases expertise
-          beautifully.
-        </p>
-      </div>
-    </section>
-
-    <!-- FEATURES -->
-
-    <section id="features" class="pb-28">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <div class="feature-card p-8 rounded-3xl border">
-            <div class="text-5xl">🎨</div>
-
-            <h3 class="text-2xl font-bold mt-6">Premium Templates</h3>
-
-            <p class="text-gray-600 mt-4">
-              Beautifully designed templates built specifically for coaches,
-              consultants, trainers and experts.
-            </p>
-          </div>
-
-          <div class="feature-card p-8 rounded-3xl border">
-            <div class="text-5xl">📱</div>
-
-            <h3 class="text-2xl font-bold mt-6">Mobile Responsive</h3>
-
-            <p class="text-gray-600 mt-4">
-              Every website looks perfect across desktops, tablets and
-              smartphones.
-            </p>
-          </div>
-
-          <div class="feature-card p-8 rounded-3xl border">
-            <div class="text-5xl">⚡</div>
-
-            <h3 class="text-2xl font-bold mt-6">Fast Delivery</h3>
-
-            <p class="text-gray-600 mt-4">
-              Launch your professional website quickly with our streamlined
-              process.
-            </p>
-          </div>
-
-          <div class="feature-card p-8 rounded-3xl border">
-            <div class="text-5xl">🔍</div>
-
-            <h3 class="text-2xl font-bold mt-6">SEO Ready</h3>
-
-            <p class="text-gray-600 mt-4">
-              Optimized structure to help improve search visibility.
-            </p>
-          </div>
-
-          <div class="feature-card p-8 rounded-3xl border">
-            <div class="text-5xl">🛠️</div>
-
-            <h3 class="text-2xl font-bold mt-6">Easy Customization</h3>
-
-            <p class="text-gray-600 mt-4">
-              Personalize colors, content, branding and services effortlessly.
-            </p>
-          </div>
-
-          <div class="feature-card p-8 rounded-3xl border">
-            <div class="text-5xl">💰</div>
-
-            <h3 class="text-2xl font-bold mt-6">Affordable Pricing</h3>
-
-            <p class="text-gray-600 mt-4">
-              Professional websites without expensive agency costs.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- HOW IT WORKS -->
-
-    <section class="bg-slate-50 py-24">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="text-center">
-          <span class="text-blue-600 font-semibold uppercase tracking-widest">
-            How It Works
-          </span>
-
-          <h2 class="text-5xl font-bold mt-5">
-            Launch Your Website in
-            <span class="gradient-text">4 Simple Steps</span>
-          </h2>
-
-          <p class="text-gray-600 mt-6 max-w-2xl mx-auto text-lg">
-            Building your professional website has never been easier. Choose a
-            design, send your content and we'll do the rest.
-          </p>
-        </div>
-
-        <div class="grid lg:grid-cols-4 md:grid-cols-2 gap-8 mt-20">
-          <div
-            class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition"
-          >
-            <div
-              class="w-14 h-14 rounded-full bg-blue-600 text-white flex items-center justify-center text-2xl font-bold"
-            >
-              1
-            </div>
-
-            <h3 class="text-2xl font-bold mt-8">Choose a Template</h3>
-
-            <p class="text-gray-600 mt-4 leading-7">
-              Browse our premium template collection and choose the design that
-              matches your personal brand.
-            </p>
-          </div>
-
-          <div
-            class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition"
-          >
-            <div
-              class="w-14 h-14 rounded-full bg-blue-600 text-white flex items-center justify-center text-2xl font-bold"
-            >
-              2
-            </div>
-
-            <h3 class="text-2xl font-bold mt-8">Share Your Content</h3>
-
-            <p class="text-gray-600 mt-4 leading-7">
-              Send your logo, photos, services and business information.
-            </p>
-          </div>
-
-          <div
-            class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition"
-          >
-            <div
-              class="w-14 h-14 rounded-full bg-blue-600 text-white flex items-center justify-center text-2xl font-bold"
-            >
-              3
-            </div>
-
-            <h3 class="text-2xl font-bold mt-8">We Build</h3>
-
-            <p class="text-gray-600 mt-4 leading-7">
-              Our team customizes your selected template into a beautiful
-              professional website.
-            </p>
-          </div>
-
-          <div
-            class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition"
-          >
-            <div
-              class="w-14 h-14 rounded-full bg-blue-600 text-white flex items-center justify-center text-2xl font-bold"
-            >
-              4
-            </div>
-
-            <h3 class="text-2xl font-bold mt-8">Go Live</h3>
-
-            <p class="text-gray-600 mt-4 leading-7">
-              Your website is published and ready to impress your clients.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TEMPLATE GALLERY -->
-
-    <section id="templates" class="py-24">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="text-center">
-          <span class="text-blue-600 font-semibold uppercase tracking-widest">
-            Premium Templates
-          </span>
-
-          <h2 class="text-5xl font-bold mt-5">Explore Our Website Templates</h2>
-
-          <p class="text-gray-600 text-lg mt-6 max-w-3xl mx-auto">
-            Choose from professionally designed templates built for coaches,
-            trainers, consultants, therapists and experts.
-          </p>
-        </div>
-
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10 mt-20">
-          <!-- TEMPLATE CARD -->
-
-          <div
-            class="rounded-3xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-2xl transition duration-300 bg-white"
-          >
-            <img
-              src="https://placehold.co/700x450/e5e7eb/64748b?text=Template+01"
-              class="w-full"
-            />
-
-            <div class="p-8">
-              <span
-                class="text-sm bg-blue-100 text-blue-700 px-3 py-1 rounded-full"
-              >
-                Coach
-              </span>
-
-              <h3 class="text-2xl font-bold mt-5">Premium Coach Website</h3>
-
-              <p class="text-gray-600 mt-4">
-                Elegant landing page perfect for life coaches and mentors.
-              </p>
-
-              <button
-                class="mt-8 w-full bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-xl font-semibold"
-              >
-                Live Preview
-              </button>
-            </div>
-          </div>
-
-          <!-- Duplicate this card for all templates -->
-
-          <div
-            class="rounded-3xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-2xl transition duration-300 bg-white"
-          >
-            <img
-              src="https://placehold.co/700x450/e5e7eb/64748b?text=Template+02"
-              class="w-full"
-            />
-
-            <div class="p-8">
-              <span
-                class="text-sm bg-green-100 text-green-700 px-3 py-1 rounded-full"
-              >
-                Consultant
-              </span>
-
-              <h3 class="text-2xl font-bold mt-5">Business Consultant</h3>
-
-              <p class="text-gray-600 mt-4">
-                Modern corporate style website for professionals.
-              </p>
-
-              <button
-                class="mt-8 w-full bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-xl font-semibold"
-              >
-                Live Preview
-              </button>
-            </div>
-          </div>
-
-          <div
-            class="rounded-3xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-2xl transition duration-300 bg-white"
-          >
-            <img
-              src="https://placehold.co/700x450/e5e7eb/64748b?text=Template+03"
-              class="w-full"
-            />
-
-            <div class="p-8">
-              <span
-                class="text-sm bg-purple-100 text-purple-700 px-3 py-1 rounded-full"
-              >
-                Therapist
-              </span>
-
-              <h3 class="text-2xl font-bold mt-5">Therapy Website</h3>
-
-              <p class="text-gray-600 mt-4">
-                Calm, modern and professional design for therapists.
-              </p>
-
-              <button
-                class="mt-8 w-full bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-xl font-semibold"
-              >
-                Live Preview
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="text-center mt-16">
-          <button
-            class="px-10 py-4 rounded-full bg-slate-900 text-white hover:bg-black transition font-semibold"
-          >
-            View All 15 Templates
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- PRICING -->
-
-    <section id="pricing" class="bg-slate-900 text-white py-24">
-      <div class="max-w-6xl mx-auto px-6 text-center">
-        <span class="uppercase tracking-widest text-blue-300 font-semibold">
-          Pricing
-        </span>
-
-        <h2 class="text-5xl font-bold mt-5">Professional Website</h2>
-
-        <p class="text-gray-300 text-lg mt-6">
-          Everything you need to establish a strong online presence.
-        </p>
-
-        <div
-          class="max-w-lg mx-auto bg-white text-gray-800 rounded-3xl mt-16 p-10 shadow-2xl"
-        >
-          <h3 class="text-3xl font-bold">Starter Package</h3>
-
-          <div class="text-6xl font-extrabold text-blue-600 mt-8">₹4,999</div>
-
-          <ul class="text-left mt-10 space-y-4 text-lg">
-            <li>✔ Premium Website Template</li>
-            <li>✔ Mobile Responsive Design</li>
-            <li>✔ Up to 5 Pages</li>
-            <li>✔ Contact Form</li>
-            <li>✔ Social Media Integration</li>
-            <li>✔ Basic SEO Setup</li>
-            <li>✔ 7-Day Delivery</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA -->
-
-    <section class="py-24">
-      <div class="max-w-5xl mx-auto px-6">
-        <div
-          class="rounded-[40px] bg-gradient-to-r from-blue-600 to-cyan-500 text-white text-center p-16"
-        >
-          <h2 class="text-5xl font-bold">
-            Ready to Build Your Professional Website?
-          </h2>
-
-          <p class="mt-8 text-xl opacity-90 max-w-3xl mx-auto">
-            Explore our premium templates and take the first step towards
-            building a powerful online presence.
+          <p>
+            Explore our complete collection of professionally designed websites
+            for every business and industry.
           </p>
 
-          <a
-            href="#templates"
-            class="inline-block mt-10 bg-white text-blue-600 px-10 py-4 rounded-full font-bold hover:scale-105 transition"
-          >
-            Explore Templates
+          <a href="#" class="btn btn-primary btn-lg">
+            View All Templates
+
+            <i class="bi bi-arrow-right ms-2"></i>
           </a>
         </div>
       </div>
     </section>
+    <!-- =========================================
+     PRICING SECTION
+========================================== -->
 
-    <!-- FOOTER -->
+    <section class="pricing-section py-5">
+      <div class="container">
+        <!-- Section Heading -->
 
-    <footer id="contact" class="bg-slate-950 text-gray-400 py-16">
-      <div class="max-w-7xl mx-auto px-6 text-center">
-        <h2 class="text-3xl font-bold text-white">MyPresento</h2>
+        <div class="section-heading text-center reveal">
+          <span class="section-badge">
+            <i class="bi bi-wallet2"></i>
+            SIMPLE & TRANSPARENT PRICING
+          </span>
 
-        <p class="max-w-2xl mx-auto mt-6 leading-8">
-          Professional Websites for Coaches, Trainers, Consultants, Therapists
-          and Experts.
-        </p>
+          <h2>
+            Launch Your Professional Website
+            <span>for Just ₹4,999</span>
+          </h2>
 
-        <p class="mt-8">📧 appmypresento@gmail.com</p>
+          <p>
+            One affordable package with everything you need to build your online
+            presence. No monthly fees. No hidden charges. Just a one-time setup.
+          </p>
+        </div>
 
-        <div class="border-t border-slate-800 mt-12 pt-8">
-          © 2026 MyPresento. All Rights Reserved.
+        <!-- Pricing Row -->
+
+        <div class="row g-4 mt-4">
+          <!-- ==========================
+                 LEFT CARD
+            =========================== -->
+
+          <div class="col-lg-6 reveal">
+            <div class="pricing-card">
+              <div class="pricing-header">
+                <h3>Premium Website Package</h3>
+
+                <div class="price">₹4,999</div>
+
+                <p class="price-subtitle">One-Time Setup</p>
+              </div>
+
+              <div class="included-box">
+                <span class="included-title"> What's Included </span>
+
+                <div class="row">
+                  <div class="col-6">
+                    <ul class="pricing-list">
+                      <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Premium Website Template
+                      </li>
+
+                      <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Up to 5 Pages
+                      </li>
+
+                      <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Mobile Responsive Design
+                      </li>
+
+                      <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        1 Year Secure Hosting
+                      </li>
+
+                      <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Free SSL Certificate
+                      </li>
+
+                      <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Contact Form
+                      </li>
+
+                      <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        WhatsApp Integration
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div class="col-6">
+                    <ul class="pricing-list">
+                      <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Google Maps Integration
+                      </li>
+
+                      <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Basic SEO Setup
+                      </li>
+
+                      <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Fast Loading Website
+                      </li>
+
+                      <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Basic Security Setup
+                      </li>
+
+                      <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        Delivery in 7 Business Days
+                      </li>
+
+                      <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        30 Days Technical Support
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <a
+                href="https://docs.google.com/forms/d/e/1FAIpQLSfLc0JCjfIQAdiAcaFsul7fApcgBU_eQd1cWRM0TFFEAwrhtg/viewform"
+                target="_blank"
+                class="btn btn-primary btn-lg pricing-btn"
+              >
+                Get Started Now
+
+                <i class="bi bi-arrow-right ms-2"></i>
+              </a>
+
+              <div class="pricing-footer">
+                <i class="bi bi-shield-check"></i>
+
+                100% Secure • No Hidden Charges
+              </div>
+            </div>
+          </div>
+
+          <!-- ==========================
+                 RIGHT CARD
+            =========================== -->
+
+          <!-- ==========================
+     RIGHT CARD
+========================== -->
+
+          <div class="col-lg-6 reveal">
+            <div class="addons-card">
+              <div class="addons-header">
+                <h3>Grow Your Business</h3>
+
+                <p>
+                  Start with your professional website today. Expand your
+                  business with powerful features whenever you're ready.
+                </p>
+              </div>
+
+              <div class="addon-item">
+                <i class="bi bi-calendar-event"></i>
+
+                <span>Program Registration</span>
+
+                <span class="addon-badge"> Coming Soon </span>
+              </div>
+
+              <div class="addon-item">
+                <i class="bi bi-credit-card-2-front"></i>
+
+                <span>Payment Collection</span>
+
+                <span class="addon-badge"> Coming Soon </span>
+              </div>
+
+              <div class="addon-item">
+                <i class="bi bi-people"></i>
+
+                <span>Client Management (CRM)</span>
+
+                <span class="addon-badge"> Coming Soon </span>
+              </div>
+
+              <div class="addon-item">
+                <i class="bi bi-robot"></i>
+
+                <span>AI Business Assistant</span>
+
+                <span class="addon-badge"> Coming Soon </span>
+              </div>
+
+              <div class="addon-item">
+                <i class="bi bi-diagram-3"></i>
+
+                <span>Community Platform</span>
+
+                <span class="addon-badge"> Coming Soon </span>
+              </div>
+
+              <div class="addon-item">
+                <i class="bi bi-megaphone"></i>
+
+                <span>Marketing Automation</span>
+
+                <span class="addon-badge"> Coming Soon </span>
+              </div>
+
+              <div class="addon-item">
+                <i class="bi bi-person-workspace"></i>
+
+                <span>Member Dashboard</span>
+
+                <span class="addon-badge"> Coming Soon </span>
+              </div>
+
+              <div class="addon-item">
+                <i class="bi bi-mortarboard"></i>
+
+                <span>Learning Portal</span>
+
+                <span class="addon-badge"> Coming Soon </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+        MEET THE FOUNDER
+========================================== -->
+
+    <section class="founder-section">
+      <div class="container">
+        <div class="founder-card reveal">
+          <div class="row align-items-center g-5">
+            <!-- =====================
+                     Founder Image
+                ====================== -->
+
+            <div class="col-lg-4">
+              <div class="founder-image">
+                <img
+                  src="assets/images/salini-founder-image.png"
+                  class="img-fluid"
+                  alt="Salini M.S"
+                />
+              </div>
+            </div>
+
+            <!-- =====================
+                     Founder Content
+                ====================== -->
+
+            <div class="col-lg-5">
+              <span class="section-badge">
+                <i class="bi bi-person-heart"></i>
+
+                MEET THE FOUNDER
+              </span>
+
+              <h2 class="founder-name">Salini M.S.</h2>
+
+              <div class="founder-designation">Founder • MyPresento</div>
+
+              <div class="founder-credentials">
+                <span>Certified Life Coach</span>
+
+                <span>Certified Ho'oponopono & EFT Healer</span>
+
+                <span>Certified NLP Practitioner</span>
+
+                <span>20+ Years in Software Development</span>
+              </div>
+
+              <p class="founder-description">
+                MyPresento was created with one clear mission — to help coaches,
+                trainers, consultants, therapists and experts build a powerful
+                online presence without the complexity or high cost of
+                traditional web development.
+              </p>
+
+              <p class="founder-description">
+                With over two decades of experience in software development and
+                a passion for coaching and personal transformation, we combine
+                technology with simplicity to help professionals launch premium
+                websites that inspire trust and generate more enquiries.
+              </p>
+            </div>
+
+            <!-- =====================
+                     Stats
+                ====================== -->
+
+            <div class="col-lg-3">
+              <div class="founder-stats">
+                <div class="stat-box">
+                  <div class="stat-icon">
+                    <i class="bi bi-laptop"></i>
+                  </div>
+
+                  <div>
+                    <h3>20+</h3>
+
+                    <p>Years in Software Development</p>
+                  </div>
+                </div>
+
+                <div class="stat-box">
+                  <div class="stat-icon">
+                    <i class="bi bi-grid"></i>
+                  </div>
+
+                  <div>
+                    <h3>15+</h3>
+
+                    <p>Premium Website Templates</p>
+                  </div>
+                </div>
+
+                <div class="stat-box">
+                  <div class="stat-icon">
+                    <i class="bi bi-headset"></i>
+                  </div>
+
+                  <div>
+                    <h3>100%</h3>
+
+                    <p>Dedicated Support</p>
+                  </div>
+                </div>
+
+                <div class="stat-box">
+                  <div class="stat-icon">
+                    <i class="bi bi-bullseye"></i>
+                  </div>
+
+                  <div>
+                    <h3>1</h3>
+
+                    <p>Mission — Your Growth</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+        FAQ SECTION
+========================================== -->
+
+    <section class="faq-section">
+      <div class="container">
+        <!-- Section Heading -->
+
+        <div class="section-heading text-center reveal">
+          <span class="section-badge">
+            <i class="bi bi-patch-question-fill"></i>
+            FREQUENTLY ASKED QUESTIONS
+          </span>
+
+          <h2>
+            Everything You Need to
+            <span>Know Before You Start</span>
+          </h2>
+
+          <p>
+            Have questions? Here are the answers to the most common questions
+            about launching your professional website with MyPresento.
+          </p>
+        </div>
+
+        <!-- FAQ -->
+
+        <div class="faq-wrapper reveal mt-5">
+          <div class="accordion" id="faqAccordion">
+            <!-- FAQ 1 -->
+
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button
+                  class="accordion-button"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#faqOne"
+                >
+                  <i class="bi bi-currency-rupee me-3"></i>
+
+                  How much does the website package cost?
+                </button>
+              </h2>
+
+              <div
+                id="faqOne"
+                class="accordion-collapse collapse show"
+                data-bs-parent="#faqAccordion"
+              >
+                <div class="accordion-body">
+                  Our Premium Website Package is available for a
+                  <strong>one-time setup fee of ₹4,999.</strong>
+                  There are no hidden setup charges, making it an affordable
+                  solution for coaches, trainers, consultants and professionals.
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 2 -->
+
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button
+                  class="accordion-button collapsed"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#faqTwo"
+                >
+                  <i class="bi bi-clock-history me-3"></i>
+
+                  How long does it take to build my website?
+                </button>
+              </h2>
+
+              <div
+                id="faqTwo"
+                class="accordion-collapse collapse"
+                data-bs-parent="#faqAccordion"
+              >
+                <div class="accordion-body">
+                  Most websites are completed within
+                  <strong>7 business days</strong>
+                  after we receive your content and required information.
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 3 -->
+
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button
+                  class="accordion-button collapsed"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#faqThree"
+                >
+                  <i class="bi bi-images me-3"></i>
+
+                  What information do I need to provide?
+                </button>
+              </h2>
+
+              <div
+                id="faqThree"
+                class="accordion-collapse collapse"
+                data-bs-parent="#faqAccordion"
+              >
+                <div class="accordion-body">
+                  Simply share your logo, business details, photos, services,
+                  contact information and any content you'd like to include.
+                  We'll take care of everything else.
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 4 -->
+
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button
+                  class="accordion-button collapsed"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#faqFour"
+                >
+                  <i class="bi bi-phone me-3"></i>
+
+                  Will my website work on mobile devices?
+                </button>
+              </h2>
+
+              <div
+                id="faqFour"
+                class="accordion-collapse collapse"
+                data-bs-parent="#faqAccordion"
+              >
+                <div class="accordion-body">
+                  Yes. Every MyPresento website is fully responsive and
+                  optimized for mobile phones, tablets, laptops and desktops.
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 5 -->
+
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button
+                  class="accordion-button collapsed"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#faqFive"
+                >
+                  <i class="bi bi-pencil-square me-3"></i>
+
+                  Can I update my website later?
+                </button>
+              </h2>
+
+              <div
+                id="faqFive"
+                class="accordion-collapse collapse"
+                data-bs-parent="#faqAccordion"
+              >
+                <div class="accordion-body">
+                  Absolutely. Your website can be updated anytime. We can also
+                  add new features as your business grows.
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 6 -->
+
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button
+                  class="accordion-button collapsed"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#faqSix"
+                >
+                  <i class="bi bi-server me-3"></i>
+
+                  Is hosting included?
+                </button>
+              </h2>
+
+              <div
+                id="faqSix"
+                class="accordion-collapse collapse"
+                data-bs-parent="#faqAccordion"
+              >
+                <div class="accordion-body">
+                  Yes. Your package includes
+                  <strong>1 year of secure hosting</strong>
+                  along with a free SSL certificate.
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 7 -->
+
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button
+                  class="accordion-button collapsed"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#faqSeven"
+                >
+                  <i class="bi bi-grid me-3"></i>
+
+                  Can I choose any website template?
+                </button>
+              </h2>
+
+              <div
+                id="faqSeven"
+                class="accordion-collapse collapse"
+                data-bs-parent="#faqAccordion"
+              >
+                <div class="accordion-body">
+                  Yes. You can choose any template from our premium collection,
+                  and we'll customize it to match your brand, colors and
+                  business.
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 8 -->
+
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button
+                  class="accordion-button collapsed"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#faqEight"
+                >
+                  <i class="bi bi-rocket-takeoff me-3"></i>
+
+                  How do I get started?
+                </button>
+              </h2>
+
+              <div
+                id="faqEight"
+                class="accordion-collapse collapse"
+                data-bs-parent="#faqAccordion"
+              >
+                <div class="accordion-body">
+                  Click the <strong>Get Started</strong> button, complete the
+                  registration form, and we'll contact you to begin building
+                  your website.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- =========================================
+        STILL HAVE QUESTIONS
+========================================== -->
+
+    <section class="support-strip">
+      <div class="container">
+        <div class="support-card reveal">
+          <div class="row align-items-center">
+            <!-- Left -->
+
+            <div class="col-lg-8">
+              <span class="support-badge">
+                <i class="bi bi-chat-dots-fill"></i>
+
+                WE'RE HERE TO HELP
+              </span>
+
+              <h2>Still Have Questions?</h2>
+
+              <p>
+                If you couldn't find the answer you're looking for, our team is
+                happy to help. Reach out anytime and we'll guide you through the
+                process.
+              </p>
+            </div>
+
+            <!-- Right -->
+
+            <div class="col-lg-4 text-lg-end text-center mt-4 mt-lg-0">
+              <a
+                href="https://docs.google.com/forms/d/e/1FAIpQLSfLc0JCjfIQAdiAcaFsul7fApcgBU_eQd1cWRM0TFFEAwrhtg/viewform?usp=dialog"
+                class="btn btn-primary btn-lg support-btn"
+              >
+                Get Started Today
+
+                <i class="bi bi-arrow-right ms-2"></i>
+              </a>
+            </div>
+            <p class="mt-3 mb-0 small">
+              Prefer to chat first?
+
+              <a href="https://wa.me/917012157762"> WhatsApp Us </a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- =========================================
+        FINAL CTA
+========================================== -->
+
+    <section class="final-cta">
+      <div class="container">
+        <div class="final-cta-card reveal">
+          <span class="cta-badge" align="center">
+            <i class="bi bi-stars"></i>
+
+            READY TO GROW YOUR BUSINESS?
+          </span>
+
+          <h2 align="center">
+            Launch Your Professional Website<br />
+            <span>in Just 7 Business Days.</span>
+          </h2>
+
+          <p>
+            Stop waiting for the perfect time. Get a modern, mobile-friendly
+            website that builds trust, attracts more clients and helps your
+            business grow.
+          </p>
+
+          <div class="cta-features">
+            <div>
+              <i class="bi bi-check-circle-fill"></i>
+
+              Premium Design
+            </div>
+
+            <div>
+              <i class="bi bi-check-circle-fill"></i>
+
+              Mobile Responsive
+            </div>
+
+            <div>
+              <i class="bi bi-check-circle-fill"></i>
+
+              Hosting Included
+            </div>
+
+            <div>
+              <i class="bi bi-check-circle-fill"></i>
+
+              Ready in 7 Business Days
+            </div>
+          </div>
+
+          <div class="cta-buttons">
+            <a href="YOUR_GOOGLE_FORM" class="btn btn-light btn-lg">
+              READY TO GROW YOUR BUSINESS?
+              <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+
+            <a
+              href="https://wa.me/917012157762"
+              target="_blank"
+              class="btn btn-outline-light btn-lg"
+            >
+              <i class="bi bi-whatsapp me-2"></i>
+
+              WhatsApp Us
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- =========================================
+        FOOTER
+========================================== -->
+
+    <footer class="footer">
+      <div class="container">
+        <div class="row gy-5">
+          <!-- ======================
+                    Brand
+            ======================= -->
+
+          <div class="col-lg-4">
+            <img
+              src="assets/images/WHITE-LOGO.png"
+              alt="MyPresento"
+              class="footer-logo"
+            />
+
+            <p class="footer-about">
+              MyPresento helps coaches, trainers, consultants, therapists and
+              experts build premium websites that establish credibility, attract
+              clients and grow their business online.
+            </p>
+
+            <div class="footer-social">
+              <a href="#"><i class="bi bi-facebook"></i></a>
+
+              <a href="#"><i class="bi bi-instagram"></i></a>
+
+              <a href="#"><i class="bi bi-linkedin"></i></a>
+
+              <a href="#"><i class="bi bi-youtube"></i></a>
+            </div>
+          </div>
+
+          <!-- ======================
+                    Company
+            ======================= -->
+
+          <div class="col-lg-2 col-md-6">
+            <h5>Company</h5>
+
+            <ul>
+              <li><a href="#about">About</a></li>
+
+              <li><a href="#templates">Templates</a></li>
+
+              <li><a href="#pricing">Pricing</a></li>
+
+              <li><a href="#faq">FAQ</a></li>
+            </ul>
+          </div>
+
+          <!-- ======================
+                    Services
+            ======================= -->
+
+          <div class="col-lg-3 col-md-6">
+            <h5>Services</h5>
+
+            <ul>
+              <li><a href="#">Website Design</a></li>
+
+              <li><a href="#">Landing Pages</a></li>
+
+              <li><a href="#">Business Website</a></li>
+
+              <li><a href="#">Future CRM Platform</a></li>
+            </ul>
+          </div>
+
+          <!-- ======================
+                    Contact
+            ======================= -->
+
+          <div class="col-lg-3">
+            <h5>Contact</h5>
+
+            <ul class="footer-contact">
+              <li>
+                <i class="bi bi-envelope-fill"></i>
+
+                appmypresento@gmail.com
+              </li>
+
+              <li>
+                <i class="bi bi-telephone-fill"></i>
+
+                +91 70121 57762
+              </li>
+
+              <li>
+                <i class="bi bi-whatsapp"></i>
+
+                WhatsApp Support
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <hr />
+
+        <!-- Bottom -->
+
+        <div class="footer-bottom">
+          <div>© 2026 MyPresento. All Rights Reserved.</div>
+
+          <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+
+            <a href="#">Terms & Conditions</a>
+          </div>
         </div>
       </div>
     </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/script.js"></script>
   </body>
 </html>
