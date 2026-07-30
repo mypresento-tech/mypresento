@@ -1,843 +1,675 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<head>
+    <title>Testimonials - Premium Authority</title>
 
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
 
-  <title>Testimonials - Premium Authority</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-  <!-- Tailwind -->
-  <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background: #0b0b0f;
+        color: white;
+        overflow-x: hidden;
+      }
 
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: "Playfair Display", serif;
+      }
 
-  <style>
+      html {
+        scroll-behavior: smooth;
+      }
 
-    body {
-      font-family: 'Inter', sans-serif;
-      background: #0B0B0F;
-      color: white;
-      overflow-x: hidden;
-    }
+      /* ====================================== */
+      /* COLORS */
+      /* ====================================== */
 
-    h1,h2,h3,h4 {
-      font-family: 'Playfair Display', serif;
-    }
+      .gold-gradient {
+        background: linear-gradient(135deg, #d4af37 0%, #f5d061 100%);
+      }
 
-    html {
-      scroll-behavior: smooth;
-    }
+      .gold-text {
+        background: linear-gradient(135deg, #d4af37 0%, #f5d061 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
 
-    /* ====================================== */
-    /* COLORS */
-    /* ====================================== */
+      .luxury-banner {
+        background: linear-gradient(
+          135deg,
+          rgba(124, 58, 237, 0.18),
+          rgba(212, 175, 55, 0.08)
+        );
+      }
 
-    .gold-gradient {
-      background: linear-gradient(135deg,#D4AF37 0%,#F5D061 100%);
-    }
+      .purple-glow {
+        background: radial-gradient(
+          circle,
+          rgba(124, 58, 237, 0.22) 0%,
+          rgba(212, 175, 55, 0.1) 45%,
+          transparent 75%
+        );
+      }
 
-    .gold-text {
-      background: linear-gradient(135deg,#D4AF37 0%,#F5D061 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
+      /* ====================================== */
+      /* COMPONENTS */
+      /* ====================================== */
 
-    .luxury-banner {
-      background:
-      linear-gradient(
-      135deg,
-      rgba(124,58,237,0.18),
-      rgba(212,175,55,0.08)
-      );
-    }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
 
-    .purple-glow {
-      background:
-      radial-gradient(circle,
-      rgba(124,58,237,0.22) 0%,
-      rgba(212,175,55,0.10) 45%,
-      transparent 75%);
-    }
+      .premium-border {
+        border: 1px solid rgba(212, 175, 55, 0.18);
+      }
 
-    /* ====================================== */
-    /* COMPONENTS */
-    /* ====================================== */
+      /* ====================================== */
+      /* BOOK CALL PANEL */
+      /* ====================================== */
 
-    .glass-card {
-      background: rgba(255,255,255,0.05);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(255,255,255,0.08);
-    }
+      .call-panel {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        max-width: 520px;
+        height: 100vh;
+        background: #111827;
+        z-index: 10001;
+        transition: all 0.4s ease;
+        overflow-y: auto;
+        box-shadow: -10px 0 40px rgba(0, 0, 0, 0.5);
+      }
 
-    .premium-border {
-      border: 1px solid rgba(212,175,55,0.18);
-    }
+      .call-panel.active {
+        right: 0;
+      }
 
-    /* ====================================== */
-    /* BOOK CALL PANEL */
-    /* ====================================== */
+      .call-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 10000;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+      }
 
-    .call-panel {
-      position: fixed;
-      top: 0;
-      right: -100%;
-      width: 100%;
-      max-width: 520px;
-      height: 100vh;
-      background: #111827;
-      z-index: 10001;
-      transition: all 0.4s ease;
-      overflow-y: auto;
-      box-shadow: -10px 0 40px rgba(0,0,0,0.5);
-    }
+      .call-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+    </style>
+  </head>
 
-    .call-panel.active {
-      right: 0;
-    }
+  <body>
+    <!-- ====================================== -->
+    <!-- OVERLAY -->
+    <!-- ====================================== -->
 
-    .call-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.7);
-      z-index: 10000;
-      opacity: 0;
-      visibility: hidden;
-      transition: all 0.3s ease;
-    }
+    <div id="callOverlay" class="call-overlay"></div>
 
-    .call-overlay.active {
-      opacity: 1;
-      visibility: visible;
-    }
+    <!-- ====================================== -->
+    <!-- BOOK CALL PANEL -->
+    <!-- ====================================== -->
 
-  </style>
+    <div id="callPanel" class="call-panel">
+      <div class="p-8">
+        <!-- TOP -->
+        <div class="flex items-center justify-between mb-10">
+          <div>
+            <h2 class="text-4xl font-bold mb-2">Book A Call</h2>
 
-</head>
+            <p class="text-gray-400 text-lg">
+              Let’s discuss your transformation journey.
+            </p>
+          </div>
 
-<body>
+          <button
+            onclick="closeCallPanel()"
+            class="w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 transition text-2xl"
+          >
+            ×
+          </button>
+        </div>
 
-  <!-- ====================================== -->
-  <!-- OVERLAY -->
-  <!-- ====================================== -->
+        <!-- FORM -->
+        <form id="bookCallForm" class="space-y-6">
+          <input
+            type="text"
+            placeholder="Full Name"
+            class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 outline-none text-white"
+            required
+          />
 
-  <div id="callOverlay" class="call-overlay"></div>
+          <input
+            type="email"
+            placeholder="Email Address"
+            class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 outline-none text-white"
+            required
+          />
 
-  <!-- ====================================== -->
-  <!-- BOOK CALL PANEL -->
-  <!-- ====================================== -->
+          <input
+            type="tel"
+            placeholder="WhatsApp Number"
+            class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 outline-none text-white"
+            required
+          />
 
-  <div id="callPanel" class="call-panel">
+          <input
+            type="text"
+            placeholder="Location"
+            class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 outline-none text-white"
+          />
 
-    <div class="p-8">
+          <select
+            class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 outline-none text-white"
+          >
+            <option class="bg-black">India</option>
+            <option class="bg-black">United Arab Emirates</option>
+            <option class="bg-black">United States</option>
+          </select>
 
-      <!-- TOP -->
-      <div class="flex items-center justify-between mb-10">
+          <textarea
+            rows="6"
+            placeholder="Write your query..."
+            class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 outline-none resize-none text-white"
+          ></textarea>
 
-        <div>
-
-          <h2 class="text-4xl font-bold mb-2">
+          <button
+            type="submit"
+            class="w-full gold-gradient text-black py-5 rounded-2xl font-bold text-lg"
+          >
             Book A Call
-          </h2>
-
-          <p class="text-gray-400 text-lg">
-            Let’s discuss your transformation journey.
-          </p>
-
-        </div>
-
-        <button
-          onclick="closeCallPanel()"
-          class="w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 transition text-2xl"
-        >
-          ×
-        </button>
-
-      </div>
-
-      <!-- FORM -->
-      <form id="bookCallForm" class="space-y-6">
-
-        <input
-          type="text"
-          placeholder="Full Name"
-          class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 outline-none text-white"
-          required
-        />
-
-        <input
-          type="email"
-          placeholder="Email Address"
-          class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 outline-none text-white"
-          required
-        />
-
-        <input
-          type="tel"
-          placeholder="WhatsApp Number"
-          class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 outline-none text-white"
-          required
-        />
-
-        <input
-          type="text"
-          placeholder="Location"
-          class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 outline-none text-white"
-        />
-
-        <select
-          class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 outline-none text-white"
-        >
-
-          <option class="bg-black">India</option>
-          <option class="bg-black">United Arab Emirates</option>
-          <option class="bg-black">United States</option>
-
-        </select>
-
-        <textarea
-          rows="6"
-          placeholder="Write your query..."
-          class="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 outline-none resize-none text-white"
-        ></textarea>
-
-        <button
-          type="submit"
-          class="w-full gold-gradient text-black py-5 rounded-2xl font-bold text-lg"
-        >
-          Book A Call
-        </button>
-
-      </form>
-
-      <!-- SUCCESS -->
-      <div
-        id="callSuccessMessage"
-        class="hidden mt-6 bg-green-500/10 border border-green-500/20 text-green-400 rounded-2xl p-6"
-      >
-
-        ✅ Your call booking request has been submitted successfully.<br><br>
-
-        Our team will contact you through your WhatsApp number and registered email ID very soon.
-
-      </div>
-
-    </div>
-
-  </div>
-
-  <!-- ====================================== -->
-  <!-- HEADER -->
-  <!-- ====================================== -->
-
-  <header class="fixed top-0 left-0 w-full z-50 border-b border-white/5 bg-black/30 backdrop-blur-xl">
-
-    <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
-
-      <!-- LOGO -->
-      <h1 class="text-3xl font-bold gold-text">
-        MyPresento
-      </h1>
-
-      <div class="flex items-center gap-8">
-
-        <!-- MENU -->
-        <nav class="hidden lg:flex items-center gap-8 text-sm text-gray-300">
-
-          <a href="index.html" class="hover:text-yellow-400 transition">
-            Home
-          </a>
-
-          <a href="about.html" class="hover:text-yellow-400 transition">
-            About
-          </a>
-
-          <a href="programs.html" class="hover:text-yellow-400 transition">
-            Programs
-          </a>
-
-          <a href="testimonials.html" class="text-yellow-400">
-            Testimonials
-          </a>
-
-          <a href="contact.html" class="hover:text-yellow-400 transition">
-            Contact
-          </a>
-
-        </nav>
-
-        <!-- BUTTON -->
-        <button
-          onclick="openCallPanel()"
-          class="gold-gradient text-black px-6 py-3 rounded-2xl font-semibold"
-        >
-          Book A Call
-        </button>
-
-      </div>
-
-    </div>
-
-  </header>
-
-  <!-- ====================================== -->
-  <!-- HERO -->
-  <!-- ====================================== -->
-
-  <section class="relative pt-40 pb-24 overflow-hidden luxury-banner border-b border-white/5">
-
-    <div class="absolute top-[-200px] left-[-150px] w-[500px] h-[500px] purple-glow blur-[120px] rounded-full"></div>
-
-    <div class="max-w-5xl mx-auto px-6 text-center relative z-10">
-
-      <div class="inline-flex items-center bg-yellow-500/10 border border-yellow-500/20 text-yellow-300 px-5 py-2 rounded-full text-sm font-semibold mb-8">
-        ⭐ Trusted By Thousands
-      </div>
-
-      <h1 class="text-5xl lg:text-6xl font-bold leading-tight mb-8">
-
-        Transformation
-        <span class="gold-text">
-          Stories
-        </span>
-
-      </h1>
-
-      <p class="text-xl text-gray-300 leading-relaxed max-w-3xl mx-auto">
-        Real stories from participants who transformed their confidence, mindset, emotional wellbeing, and life journey.
-      </p>
-
-    </div>
-
-  </section>
-
-  <!-- ====================================== -->
-  <!-- TESTIMONIALS -->
-  <!-- ====================================== -->
-
-  <section class="py-24 overflow-hidden">
-
-    <div class="max-w-7xl mx-auto px-6">
-
-      <!-- TOP -->
-      <div class="flex items-center justify-between mb-14 flex-wrap gap-6">
-
-        <div>
-
-          <h2 class="text-4xl font-bold mb-3">
-            Participant Reviews
-          </h2>
-
-          <p class="text-gray-400 text-lg">
-            Genuine feedback shared by real participants.
-          </p>
-
-        </div>
-
-        <!-- NAV -->
-        <div class="flex gap-4">
-
-          <button
-            id="prevReview"
-            class="w-14 h-14 rounded-full glass-card hover:bg-yellow-500 hover:text-black transition text-2xl"
-          >
-            ←
           </button>
+        </form>
 
-          <button
-            id="nextReview"
-            class="w-14 h-14 rounded-full glass-card hover:bg-yellow-500 hover:text-black transition text-2xl"
-          >
-            →
-          </button>
-
-        </div>
-
-      </div>
-
-      <!-- SLIDER -->
-      <div class="overflow-hidden">
-
+        <!-- SUCCESS -->
         <div
-          id="testimonialSlider"
-          class="flex transition-all duration-500 ease-in-out"
+          id="callSuccessMessage"
+          class="hidden mt-6 bg-green-500/10 border border-green-500/20 text-green-400 rounded-2xl p-6"
         >
+          ✅ Your call booking request has been submitted successfully.<br /><br />
 
-          <!-- SLIDE 1 -->
-          <div class="min-w-full">
-
-            <div class="grid lg:grid-cols-3 gap-8">
-
-              <!-- CARD -->
-              <div class="glass-card premium-border rounded-[32px] p-8">
-
-                <div class="flex items-center gap-4 mb-6">
-
-                  <img
-                    src="https://randomuser.me/api/portraits/women/45.jpg"
-                    class="w-16 h-16 rounded-full object-cover"
-                  />
-
-                  <div>
-
-                    <h3 class="font-bold text-2xl">
-                      Neha R
-                    </h3>
-
-                    <p class="text-gray-400">
-                      Entrepreneur
-                    </p>
-
-                  </div>
-
-                </div>
-
-                <p class="text-yellow-400 text-2xl mb-5">
-                  ★★★★★
-                </p>
-
-                <p class="text-gray-300 leading-relaxed text-lg">
-                  “This program completely changed my mindset and confidence.”
-                </p>
-
-              </div>
-
-              <!-- CARD -->
-              <div class="glass-card premium-border rounded-[32px] p-8">
-
-                <div class="flex items-center gap-4 mb-6">
-
-                  <img
-                    src="https://randomuser.me/api/portraits/men/28.jpg"
-                    class="w-16 h-16 rounded-full object-cover"
-                  />
-
-                  <div>
-
-                    <h3 class="font-bold text-2xl">
-                      Arjun M
-                    </h3>
-
-                    <p class="text-gray-400">
-                      IT Professional
-                    </p>
-
-                  </div>
-
-                </div>
-
-                <p class="text-yellow-400 text-2xl mb-5">
-                  ★★★★★
-                </p>
-
-                <p class="text-gray-300 leading-relaxed text-lg">
-                  “I overcame anxiety and finally started taking action in life.”
-                </p>
-
-              </div>
-
-              <!-- CARD -->
-              <div class="glass-card premium-border rounded-[32px] p-8">
-
-                <div class="flex items-center gap-4 mb-6">
-
-                  <img
-                    src="https://randomuser.me/api/portraits/women/22.jpg"
-                    class="w-16 h-16 rounded-full object-cover"
-                  />
-
-                  <div>
-
-                    <h3 class="font-bold text-2xl">
-                      Sandra Joseph
-                    </h3>
-
-                    <p class="text-gray-400">
-                      Teacher
-                    </p>
-
-                  </div>
-
-                </div>
-
-                <p class="text-yellow-400 text-2xl mb-5">
-                  ★★★★★
-                </p>
-
-                <p class="text-gray-300 leading-relaxed text-lg">
-                  “The healing techniques helped me regain peace after years.”
-                </p>
-
-              </div>
-
-            </div>
-
-          </div>
-
-          <!-- SLIDE 2 -->
-          <div class="min-w-full">
-
-            <div class="grid lg:grid-cols-3 gap-8">
-
-              <!-- CARD -->
-              <div class="glass-card premium-border rounded-[32px] p-8">
-
-                <div class="flex items-center gap-4 mb-6">
-
-                  <img
-                    src="https://randomuser.me/api/portraits/women/66.jpg"
-                    class="w-16 h-16 rounded-full object-cover"
-                  />
-
-                  <div>
-
-                    <h3 class="font-bold text-2xl">
-                      Priya Menon
-                    </h3>
-
-                    <p class="text-gray-400">
-                      HR Manager
-                    </p>
-
-                  </div>
-
-                </div>
-
-                <p class="text-yellow-400 text-2xl mb-5">
-                  ★★★★★
-                </p>
-
-                <p class="text-gray-300 leading-relaxed text-lg">
-                  “I learned emotional balance and confidence in both personal and professional life.”
-                </p>
-
-              </div>
-
-              <!-- CARD -->
-              <div class="glass-card premium-border rounded-[32px] p-8">
-
-                <div class="flex items-center gap-4 mb-6">
-
-                  <img
-                    src="https://randomuser.me/api/portraits/men/52.jpg"
-                    class="w-16 h-16 rounded-full object-cover"
-                  />
-
-                  <div>
-
-                    <h3 class="font-bold text-2xl">
-                      Vishnu Raj
-                    </h3>
-
-                    <p class="text-gray-400">
-                      Student
-                    </p>
-
-                  </div>
-
-                </div>
-
-                <p class="text-yellow-400 text-2xl mb-5">
-                  ★★★★★
-                </p>
-
-                <p class="text-gray-300 leading-relaxed text-lg">
-                  “This helped me stop overthinking and become more focused.”
-                </p>
-
-              </div>
-
-              <!-- CARD -->
-              <div class="glass-card premium-border rounded-[32px] p-8">
-
-                <div class="flex items-center gap-4 mb-6">
-
-                  <img
-                    src="https://randomuser.me/api/portraits/women/12.jpg"
-                    class="w-16 h-16 rounded-full object-cover"
-                  />
-
-                  <div>
-
-                    <h3 class="font-bold text-2xl">
-                      Maria George
-                    </h3>
-
-                    <p class="text-gray-400">
-                      Homemaker
-                    </p>
-
-                  </div>
-
-                </div>
-
-                <p class="text-yellow-400 text-2xl mb-5">
-                  ★★★★★
-                </p>
-
-                <p class="text-gray-300 leading-relaxed text-lg">
-                  “I finally started believing in myself again after years.”
-                </p>
-
-              </div>
-
-            </div>
-
-          </div>
-
+          Our team will contact you through your WhatsApp number and registered
+          email ID very soon.
         </div>
-
       </div>
-
     </div>
 
-  </section>
+    <!-- ====================================== -->
+    <!-- HEADER -->
+    <!-- ====================================== -->
 
-  <!-- ====================================== -->
-  <!-- STATS -->
-  <!-- ====================================== -->
+    <header
+      class="fixed top-0 left-0 w-full z-50 border-b border-white/5 bg-black/30 backdrop-blur-xl"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between"
+      >
+        <!-- LOGO -->
+        <h1 class="text-3xl font-bold gold-text">MyPresento</h1>
 
-  <section class="pb-24">
+        <div class="flex items-center gap-8">
+          <!-- MENU -->
+          <nav class="hidden lg:flex items-center gap-8 text-sm text-gray-300">
+            <a href="index.html" class="hover:text-yellow-400 transition">
+              Home
+            </a>
 
-    <div class="max-w-7xl mx-auto px-6">
+            <a href="about.html" class="hover:text-yellow-400 transition">
+              About
+            </a>
+            <a href="services.html" class="hover:text-yellow-400 transition">
+              Services
+            </a>
+            <a href="programs.html" class="hover:text-yellow-400 transition">
+              Programs
+            </a>
 
-      <div class="grid md:grid-cols-4 gap-6">
+            <a
+              href="testimonials.html"
+              class="hover:text-yellow-400 transition"
+            >
+              Testimonials
+            </a>
 
-        <div class="glass-card premium-border rounded-[32px] p-8 text-center">
+            <a href="contact.html" class="hover:text-yellow-400 transition">
+              Contact
+            </a>
+          </nav>
 
-          <h2 class="text-5xl font-bold gold-text mb-4">
-            10K+
-          </h2>
-
-          <p class="text-gray-400">
-            Participants Impacted
-          </p>
-
-        </div>
-
-        <div class="glass-card premium-border rounded-[32px] p-8 text-center">
-
-          <h2 class="text-5xl font-bold gold-text mb-4">
-            186+
-          </h2>
-
-          <p class="text-gray-400">
-            Verified Reviews
-          </p>
-
-        </div>
-
-        <div class="glass-card premium-border rounded-[32px] p-8 text-center">
-
-          <h2 class="text-5xl font-bold gold-text mb-4">
-            4.9★
-          </h2>
-
-          <p class="text-gray-400">
-            Average Rating
-          </p>
-
-        </div>
-
-        <div class="glass-card premium-border rounded-[32px] p-8 text-center">
-
-          <h2 class="text-5xl font-bold gold-text mb-4">
-            92%
-          </h2>
-
-          <p class="text-gray-400">
-            Recommended By Participants
-          </p>
-
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- ====================================== -->
-  <!-- CTA -->
-  <!-- ====================================== -->
-
-  <section class="pb-24">
-
-    <div class="max-w-6xl mx-auto px-6">
-
-      <div class="luxury-banner border border-yellow-500/10 rounded-[40px] p-16 text-center relative overflow-hidden">
-
-        <div class="absolute top-[-100px] right-[-100px] w-[300px] h-[300px] purple-glow blur-[120px] rounded-full"></div>
-
-        <div class="relative z-10">
-
-          <h2 class="text-5xl font-bold leading-tight mb-6">
-
-            Your Transformation Story
-            <span class="gold-text">
-              Could Be Next
-            </span>
-
-          </h2>
-
-          <p class="text-xl text-gray-300 leading-relaxed max-w-3xl mx-auto mb-10">
-            Join thousands of participants who transformed their confidence, mindset, emotional wellbeing, and life journey.
-          </p>
-
+          <!-- BUTTON -->
           <button
             onclick="openCallPanel()"
-            class="gold-gradient text-black px-10 py-5 rounded-2xl font-bold text-lg"
+            class="gold-gradient text-black px-6 py-3 rounded-2xl font-semibold"
           >
             Book A Call
           </button>
+        </div>
+      </div>
+    </header>
 
+    <!-- ====================================== -->
+    <!-- HERO -->
+    <!-- ====================================== -->
+
+    <section
+      class="relative pt-40 pb-24 overflow-hidden luxury-banner border-b border-white/5"
+    >
+      <div
+        class="absolute top-[-200px] left-[-150px] w-[500px] h-[500px] purple-glow blur-[120px] rounded-full"
+      ></div>
+
+      <div class="max-w-5xl mx-auto px-6 text-center relative z-10">
+        <div
+          class="inline-flex items-center bg-yellow-500/10 border border-yellow-500/20 text-yellow-300 px-5 py-2 rounded-full text-sm font-semibold mb-8"
+        >
+          ⭐ Trusted By Thousands
         </div>
 
+        <h1 class="text-5xl lg:text-6xl font-bold leading-tight mb-8">
+          Transformation
+          <span class="gold-text"> Stories </span>
+        </h1>
+
+        <p class="text-xl text-gray-300 leading-relaxed max-w-3xl mx-auto">
+          Real stories from participants who transformed their confidence,
+          mindset, emotional wellbeing, and life journey.
+        </p>
       </div>
+    </section>
 
-    </div>
+    <!-- ====================================== -->
+    <!-- TESTIMONIALS -->
+    <!-- ====================================== -->
 
-  </section>
+    <section class="py-24 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-6">
+        <!-- TOP -->
+        <div class="flex items-center justify-between mb-14 flex-wrap gap-6">
+          <div>
+            <h2 class="text-4xl font-bold mb-3">Participant Reviews</h2>
 
-  <!-- ====================================== -->
-  <!-- FOOTER -->
-  <!-- ====================================== -->
+            <p class="text-gray-400 text-lg">
+              Genuine feedback shared by real participants.
+            </p>
+          </div>
 
-  <footer class="border-t border-white/5 py-16 relative overflow-hidden">
+          <!-- NAV -->
+          <div class="flex gap-4">
+            <button
+              id="prevReview"
+              class="w-14 h-14 rounded-full glass-card hover:bg-yellow-500 hover:text-black transition text-2xl"
+            >
+              ←
+            </button>
 
-    <div class="absolute bottom-[-200px] left-[-100px] w-[450px] h-[450px] purple-glow blur-[140px] rounded-full opacity-60"></div>
+            <button
+              id="nextReview"
+              class="w-14 h-14 rounded-full glass-card hover:bg-yellow-500 hover:text-black transition text-2xl"
+            >
+              →
+            </button>
+          </div>
+        </div>
 
-    <div class="max-w-7xl mx-auto px-6 text-center relative z-10">
+        <!-- SLIDER -->
+        <div class="overflow-hidden">
+          <div
+            id="testimonialSlider"
+            class="flex transition-all duration-500 ease-in-out"
+          >
+            <!-- SLIDE 1 -->
+            <div class="min-w-full">
+              <div class="grid lg:grid-cols-3 gap-8">
+                <!-- CARD -->
+                <div class="glass-card premium-border rounded-[32px] p-8">
+                  <div class="flex items-center gap-4 mb-6">
+                    <img
+                      src="https://randomuser.me/api/portraits/women/45.jpg"
+                      class="w-16 h-16 rounded-full object-cover"
+                    />
 
-      <h2 class="text-4xl font-bold gold-text mb-5">
-        MyPresento
-      </h2>
+                    <div>
+                      <h3 class="font-bold text-2xl">Neha R</h3>
 
-      <p class="text-gray-400 max-w-2xl mx-auto leading-relaxed">
-        Premium transformational coaching websites for executive coaches, mentors, leadership trainers, and transformational experts.
-      </p>
+                      <p class="text-gray-400">Entrepreneur</p>
+                    </div>
+                  </div>
 
-      <div class="border-t border-white/5 mt-10 pt-8 text-gray-500 text-sm">
-        © 2026 MyPresento. All rights reserved.
+                  <p class="text-yellow-400 text-2xl mb-5">★★★★★</p>
+
+                  <p class="text-gray-300 leading-relaxed text-lg">
+                    “This program completely changed my mindset and confidence.”
+                  </p>
+                </div>
+
+                <!-- CARD -->
+                <div class="glass-card premium-border rounded-[32px] p-8">
+                  <div class="flex items-center gap-4 mb-6">
+                    <img
+                      src="https://randomuser.me/api/portraits/men/28.jpg"
+                      class="w-16 h-16 rounded-full object-cover"
+                    />
+
+                    <div>
+                      <h3 class="font-bold text-2xl">Arjun M</h3>
+
+                      <p class="text-gray-400">IT Professional</p>
+                    </div>
+                  </div>
+
+                  <p class="text-yellow-400 text-2xl mb-5">★★★★★</p>
+
+                  <p class="text-gray-300 leading-relaxed text-lg">
+                    “I overcame anxiety and finally started taking action in
+                    life.”
+                  </p>
+                </div>
+
+                <!-- CARD -->
+                <div class="glass-card premium-border rounded-[32px] p-8">
+                  <div class="flex items-center gap-4 mb-6">
+                    <img
+                      src="https://randomuser.me/api/portraits/women/22.jpg"
+                      class="w-16 h-16 rounded-full object-cover"
+                    />
+
+                    <div>
+                      <h3 class="font-bold text-2xl">Sandra Joseph</h3>
+
+                      <p class="text-gray-400">Teacher</p>
+                    </div>
+                  </div>
+
+                  <p class="text-yellow-400 text-2xl mb-5">★★★★★</p>
+
+                  <p class="text-gray-300 leading-relaxed text-lg">
+                    “The healing techniques helped me regain peace after years.”
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- SLIDE 2 -->
+            <div class="min-w-full">
+              <div class="grid lg:grid-cols-3 gap-8">
+                <!-- CARD -->
+                <div class="glass-card premium-border rounded-[32px] p-8">
+                  <div class="flex items-center gap-4 mb-6">
+                    <img
+                      src="https://randomuser.me/api/portraits/women/66.jpg"
+                      class="w-16 h-16 rounded-full object-cover"
+                    />
+
+                    <div>
+                      <h3 class="font-bold text-2xl">Priya Menon</h3>
+
+                      <p class="text-gray-400">HR Manager</p>
+                    </div>
+                  </div>
+
+                  <p class="text-yellow-400 text-2xl mb-5">★★★★★</p>
+
+                  <p class="text-gray-300 leading-relaxed text-lg">
+                    “I learned emotional balance and confidence in both personal
+                    and professional life.”
+                  </p>
+                </div>
+
+                <!-- CARD -->
+                <div class="glass-card premium-border rounded-[32px] p-8">
+                  <div class="flex items-center gap-4 mb-6">
+                    <img
+                      src="https://randomuser.me/api/portraits/men/52.jpg"
+                      class="w-16 h-16 rounded-full object-cover"
+                    />
+
+                    <div>
+                      <h3 class="font-bold text-2xl">Vishnu Raj</h3>
+
+                      <p class="text-gray-400">Student</p>
+                    </div>
+                  </div>
+
+                  <p class="text-yellow-400 text-2xl mb-5">★★★★★</p>
+
+                  <p class="text-gray-300 leading-relaxed text-lg">
+                    “This helped me stop overthinking and become more focused.”
+                  </p>
+                </div>
+
+                <!-- CARD -->
+                <div class="glass-card premium-border rounded-[32px] p-8">
+                  <div class="flex items-center gap-4 mb-6">
+                    <img
+                      src="https://randomuser.me/api/portraits/women/12.jpg"
+                      class="w-16 h-16 rounded-full object-cover"
+                    />
+
+                    <div>
+                      <h3 class="font-bold text-2xl">Maria George</h3>
+
+                      <p class="text-gray-400">Homemaker</p>
+                    </div>
+                  </div>
+
+                  <p class="text-yellow-400 text-2xl mb-5">★★★★★</p>
+
+                  <p class="text-gray-300 leading-relaxed text-lg">
+                    “I finally started believing in myself again after years.”
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
+    </section>
 
-    </div>
+    <!-- ====================================== -->
+    <!-- STATS -->
+    <!-- ====================================== -->
 
-  </footer>
+    <section class="pb-24">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid md:grid-cols-4 gap-6">
+          <div class="glass-card premium-border rounded-[32px] p-8 text-center">
+            <h2 class="text-5xl font-bold gold-text mb-4">10K+</h2>
 
-  <!-- ====================================== -->
-  <!-- SCRIPT -->
-  <!-- ====================================== -->
+            <p class="text-gray-400">Participants Impacted</p>
+          </div>
 
-  <script>
+          <div class="glass-card premium-border rounded-[32px] p-8 text-center">
+            <h2 class="text-5xl font-bold gold-text mb-4">186+</h2>
 
-    // ======================================
-    // TESTIMONIAL SLIDER
-    // ======================================
+            <p class="text-gray-400">Verified Reviews</p>
+          </div>
 
-    const slider = document.getElementById('testimonialSlider');
-    const nextBtn = document.getElementById('nextReview');
-    const prevBtn = document.getElementById('prevReview');
+          <div class="glass-card premium-border rounded-[32px] p-8 text-center">
+            <h2 class="text-5xl font-bold gold-text mb-4">4.9★</h2>
 
-    let currentSlide = 0;
-    const totalSlides = 2;
+            <p class="text-gray-400">Average Rating</p>
+          </div>
 
-    function updateSlider() {
+          <div class="glass-card premium-border rounded-[32px] p-8 text-center">
+            <h2 class="text-5xl font-bold gold-text mb-4">92%</h2>
 
-      slider.style.transform =
-        `translateX(-${currentSlide * 100}%)`;
+            <p class="text-gray-400">Recommended By Participants</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    }
+    <!-- ====================================== -->
+    <!-- CTA -->
+    <!-- ====================================== -->
 
-    nextBtn.addEventListener('click', () => {
+    <section class="pb-24">
+      <div class="max-w-6xl mx-auto px-6">
+        <div
+          class="luxury-banner border border-yellow-500/10 rounded-[40px] p-16 text-center relative overflow-hidden"
+        >
+          <div
+            class="absolute top-[-100px] right-[-100px] w-[300px] h-[300px] purple-glow blur-[120px] rounded-full"
+          ></div>
 
-      currentSlide++;
+          <div class="relative z-10">
+            <h2 class="text-5xl font-bold leading-tight mb-6">
+              Your Transformation Story
+              <span class="gold-text"> Could Be Next </span>
+            </h2>
 
-      if(currentSlide >= totalSlides) {
-        currentSlide = 0;
+            <p
+              class="text-xl text-gray-300 leading-relaxed max-w-3xl mx-auto mb-10"
+            >
+              Join thousands of participants who transformed their confidence,
+              mindset, emotional wellbeing, and life journey.
+            </p>
+
+            <button
+              onclick="openCallPanel()"
+              class="gold-gradient text-black px-10 py-5 rounded-2xl font-bold text-lg"
+            >
+              Book A Call
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================== -->
+    <!-- FOOTER -->
+    <!-- ====================================== -->
+
+    <footer class="border-t border-white/5 py-16 relative overflow-hidden">
+      <div
+        class="absolute bottom-[-200px] left-[-100px] w-[450px] h-[450px] purple-glow blur-[140px] rounded-full opacity-60"
+      ></div>
+
+      <div class="max-w-7xl mx-auto px-6 text-center relative z-10">
+        <h2 class="text-4xl font-bold gold-text mb-5">MyPresento</h2>
+
+        <p class="text-gray-400 max-w-2xl mx-auto leading-relaxed">
+          Premium transformational coaching websites for executive coaches,
+          mentors, leadership trainers, and transformational experts.
+        </p>
+
+        <div class="border-t border-white/5 mt-10 pt-8 text-gray-500 text-sm">
+          © 2026 MyPresento. All rights reserved.
+        </div>
+      </div>
+    </footer>
+
+    <!-- ====================================== -->
+    <!-- SCRIPT -->
+    <!-- ====================================== -->
+
+    <script>
+      // ======================================
+      // TESTIMONIAL SLIDER
+      // ======================================
+
+      const slider = document.getElementById("testimonialSlider");
+      const nextBtn = document.getElementById("nextReview");
+      const prevBtn = document.getElementById("prevReview");
+
+      let currentSlide = 0;
+      const totalSlides = 2;
+
+      function updateSlider() {
+        slider.style.transform = `translateX(-${currentSlide * 100}%)`;
       }
 
-      updateSlider();
+      nextBtn.addEventListener("click", () => {
+        currentSlide++;
 
-    });
+        if (currentSlide >= totalSlides) {
+          currentSlide = 0;
+        }
 
-    prevBtn.addEventListener('click', () => {
+        updateSlider();
+      });
 
-      currentSlide--;
+      prevBtn.addEventListener("click", () => {
+        currentSlide--;
 
-      if(currentSlide < 0) {
-        currentSlide = totalSlides - 1;
+        if (currentSlide < 0) {
+          currentSlide = totalSlides - 1;
+        }
+
+        updateSlider();
+      });
+
+      // AUTO SLIDE
+
+      setInterval(() => {
+        currentSlide++;
+
+        if (currentSlide >= totalSlides) {
+          currentSlide = 0;
+        }
+
+        updateSlider();
+      }, 5000);
+
+      // ======================================
+      // BOOK CALL PANEL
+      // ======================================
+
+      const callPanel = document.getElementById("callPanel");
+      const callOverlay = document.getElementById("callOverlay");
+
+      function openCallPanel() {
+        callPanel.classList.add("active");
+        callOverlay.classList.add("active");
+
+        document.body.style.overflow = "hidden";
       }
 
-      updateSlider();
+      function closeCallPanel() {
+        callPanel.classList.remove("active");
+        callOverlay.classList.remove("active");
 
-    });
-
-    // AUTO SLIDE
-
-    setInterval(() => {
-
-      currentSlide++;
-
-      if(currentSlide >= totalSlides) {
-        currentSlide = 0;
+        document.body.style.overflow = "auto";
       }
 
-      updateSlider();
+      callOverlay.addEventListener("click", closeCallPanel);
 
-    }, 5000);
+      // ======================================
+      // BOOK CALL FORM
+      // ======================================
 
-    // ======================================
-    // BOOK CALL PANEL
-    // ======================================
+      const bookCallForm = document.getElementById("bookCallForm");
+      const callSuccessMessage = document.getElementById("callSuccessMessage");
 
-    const callPanel = document.getElementById('callPanel');
-    const callOverlay = document.getElementById('callOverlay');
+      bookCallForm.addEventListener("submit", function (e) {
+        e.preventDefault();
 
-    function openCallPanel() {
+        callSuccessMessage.classList.remove("hidden");
 
-      callPanel.classList.add('active');
-      callOverlay.classList.add('active');
-
-      document.body.style.overflow = 'hidden';
-
-    }
-
-    function closeCallPanel() {
-
-      callPanel.classList.remove('active');
-      callOverlay.classList.remove('active');
-
-      document.body.style.overflow = 'auto';
-
-    }
-
-    callOverlay.addEventListener('click', closeCallPanel);
-
-    // ======================================
-    // BOOK CALL FORM
-    // ======================================
-
-    const bookCallForm = document.getElementById('bookCallForm');
-    const callSuccessMessage = document.getElementById('callSuccessMessage');
-
-    bookCallForm.addEventListener('submit', function(e) {
-
-      e.preventDefault();
-
-      callSuccessMessage.classList.remove('hidden');
-
-      bookCallForm.reset();
-
-    });
-
-  </script>
-
-</body>
-
+        bookCallForm.reset();
+      });
+    </script>
+  </body>
 </html>
